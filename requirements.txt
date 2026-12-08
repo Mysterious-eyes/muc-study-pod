@@ -1,0 +1,6 @@
+# 平台 + 嵌入的 PaperNest 共用一套依赖
+-r papernest/requirements.txt
+# 校园统一认证：SM2 加密口令（与学校登录页同算法）、会话 Cookie 加密保存
+gmssl==3.2.2
+cryptography>=42
+pytest>=8

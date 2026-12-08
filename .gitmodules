@@ -1,0 +1,4 @@
+[submodule "papernest"]
+	path = papernest
+	url = https://github.com/2513177689/papernest
+	branch = embeddable-redesign

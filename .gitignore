@@ -1,0 +1,9 @@
+data/
+web/dist/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+# papernest/ 是舍友的独立仓库，作为 git 子模块引用（见 .gitmodules）

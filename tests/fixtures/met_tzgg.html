@@ -1,0 +1,469 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html><head>
+
+
+    
+        <title>通知公告-信息化建设管理处</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="通知公告">
+<META Name="keywords" Content="信息化建设管理处" />
+
+
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=1200">
+        <meta name="description" content="信息化建设管理处">
+        <link href="../css/common.css" rel="stylesheet" type="text/css">
+        <link href="../css/style.css" rel="stylesheet" type="text/css">
+        <link href="../css/two-stage.css" rel="stylesheet" type="text/css">
+       
+
+    <!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="../_sitegray/_sitegray_d.css" />
+<script language="javascript" src="../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307e784654525a5742000200024253 -->
+<link rel="stylesheet" type="text/css" href="../tzgg_list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1054,'/tzgg_list.jsp',-1,1499287648)</script>
+</head>
+
+    <body>
+        <div class="bjddfx">
+            <div class="bjddfx-C clearfix">
+                
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="../index.htm" title="信息化建设管理处" class="fl"><img src="../images/logo-red.png" class="bjddfx-logo" /></a>
+                
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><style>
+    #appu1 .qwss{
+        height: 31px;
+        font-size: 12px;
+        min-width: 190px;
+        max-width: 600px;
+        width: 60%;
+        margin-top: -15px;
+        outline: none;
+        padding-left: 10px;
+        border-radius: 2px;
+        border: 1px solid #e4e7ed;}
+    #appu1 .tj{
+        padding-left: 6px;
+        letter-spacing: 5px;
+        color: white;
+        min-width: 53px;
+        max-width: 150px;
+        height: 32px;
+        border: 0;
+        border-radius: 2px;
+        background-color: #1890FF;
+        position: relative;
+        top: 1px;
+        width: 20%;
+        margin-top: -15px;}
+</style>
+<div id="divu1"></div>
+<script type="text/html" id="htmlu1">
+    <div id="appu1">
+        <div v-if="!isError">
+        
+         <div class="bjddfx-topR fr">
+        <input type="text"  class="soso fl"  autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit"/>
+        <input type="submit" class="soso_sub" value=""  v-on:click="onSubmit()">
+    </div>
+        
+         
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu1").html($("#htmlu1").text());
+</script>
+<script>
+    var appOwner = "1499287648";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu1",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "http://10.119.129.127:8083/" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+            </div>
+        </div>
+        <div class="xxc-nav">
+            <div class="bjddfx-nav">
+                <ul class="clearfix bjddfx-nav-list">
+                        <li class="fl">
+        <a href="../index.htm" title="首页" class="fl">首页</a>
+        <i class="nav-line fr"></i>
+    </li>
+    <li class="fl">
+        <a href="../bmgk/bmjj.htm" title="部门概况" class="fl">部门概况</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../bmgk/bmjj.htm" title="部门简介">部门简介</a>
+
+                    <a href="../bmgk/jgsz.htm" title="机构设置">机构设置</a>
+
+                    <a href="../bmgk/xrld.htm" title="现任领导">现任领导</a>
+
+                    <a href="../bmgk/lrld.htm" title="历任领导">历任领导</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="tzgg.htm" title="通知公告" class="fl">通知公告</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="bmxw1.htm" title="部门新闻">部门新闻</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="../xxhyy/gk.htm" title="信息化应用" class="fl">信息化应用</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../xxhyy/gk.htm" title="概况">概况</a>
+
+                    <a href="../xxhyy/jcssjs.htm" title="基础设施建设">基础设施建设</a>
+
+                    <a href="../xxhyy/wlaqfw.htm" title="网络安全服务">网络安全服务</a>
+
+                    <a href="../xxhyy/glxxfw.htm" title="管理信息服务">管理信息服务</a>
+
+                    <a href="../xxhyy/jyjxfw.htm" title="教育教学服务">教育教学服务</a>
+
+                    <a href="../xxhyy/zhxyjs.htm" title="智慧校园建设">智慧校园建设</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="../wlaq.htm" title="网络安全" class="fl">网络安全</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../wlaq/aqcs.htm" title="安全常识">安全常识</a>
+
+                    <a href="../wlaq/djbh.htm" title="等级保护">等级保护</a>
+
+                    <a href="../wlaq/aqgj.htm" title="安全工具">安全工具</a>
+
+                    <a href="../wlaq/wlaqhxxhfwz.htm" title="网络安全和信息化服务周">网络安全和信息化服务周</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="../gzzd.htm" title="规章制度" class="fl">规章制度</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../gzzd/gjfg.htm" title="国家法规">国家法规</a>
+
+                    <a href="../gzzd/xxgz.htm" title="学校规章">学校规章</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="../fwzn/jsfw.htm" title="服务指南" class="fl">服务指南</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../fwzn/jsfw.htm" title="教师服务">教师服务</a>
+
+                    <a href="../fwzn/xsfw.htm" title="学生服务">学生服务</a>
+
+                    <a href="../fwzn/bmfw.htm" title="部门服务">部门服务</a>
+
+                    <a href="../fwzn/cjwt.htm" title="常见问题">常见问题</a>
+            </div>
+    </li>
+    <li class="fl">
+        <a href="../xzzq.htm" title="下载专区" class="fl">下载专区</a>
+        <i class="nav-line fr"></i>
+            <div class="nav-drop-down">
+
+                    <a href="../xzzq/sqbg.htm" title="申请表格">申请表格</a>
+
+                    <a href="../xzzq/zyxz.htm" title="资源下载">资源下载</a>
+
+                    <a href="../xzzq/yhsc.htm" title="用户手册">用户手册</a>
+            </div>
+    </li>
+
+                </ul>
+            </div>
+        </div>
+        <div class="L-banner L-banner6"></div>
+                     
+        <div class="notice-cont">
+        
+         <div class="content-l fl">
+                <div class="nav-l-title">
+                    <p class="nav-title-txt1">
+                
+通知公告</p></div>
+                
+            </div>
+        
+          <div>  <script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script>    <div class="notice-list" id="line_u4_0">
+        <dl class="clearfix">
+            <dt class="fl">
+                        <p class="notice-time">
+                            <b class="notice-date-day">01</b>
+                            <span class="notice-date-year">2026-12</span>
+                        </p>
+                    </dt>
+            <dd class="fr">
+                <p class="Notice-list-title">
+                    <a href="../info/1054/3029.htm" target="_blank" title="关于开展WPS智慧办公与AI应用专题培训的通知">关于开展WPS智慧办公与AI应用专题培训的通知</a>
+                </p>
+                <p class="Notice-zhaiyao">各位老师、各位同学：为深入贯彻落实国家教育数字化战略行动部署，切实提升我校师生数字化办公与教学能力，推动人工智能技术与教育教学、科研学习的深度融合，学校特举办“WPS智慧办公与AI应用”专题培训。本次培训将聚焦日常管理、教学、科研与学习中的高频场景，帮助师生快速掌握智能办公新技能，赋能高效学习与智慧教学。现将有关事项通知如下：一、培训内容1....</p>
+            </dd>
+        </dl>
+    </div>
+    <div class="notice-list" id="line_u4_1">
+        <dl class="clearfix">
+            <dt class="fl">
+                        <p class="notice-time">
+                            <b class="notice-date-day">19</b>
+                            <span class="notice-date-year">2026-11</span>
+                        </p>
+                    </dt>
+            <dd class="fr">
+                <p class="Notice-list-title">
+                    <a href="../info/1054/2999.htm" target="_blank" title="关于规范校园网上网账号管理的通知">关于规范校园网上网账号管理的通知</a>
+                </p>
+                <p class="Notice-zhaiyao">各单位、各部门、各位老师、同学：为落实网络安全等级保护、网络实名制相关法律法规要求，保障师生上网切身利益，防范账号盗用、转借共用、违规上网等安全风险，现就进一步规范校园网上网账号管理有关事项通知如下：一、账号管理基本原则校园网上网账号实行实名登记、一人一号、专人专用、谁使用谁负责管理原则，账号为用户本人网络身份标识，账号下所有上网行为...</p>
+            </dd>
+        </dl>
+    </div>
+    <div class="notice-list" id="line_u4_2">
+        <dl class="clearfix">
+            <dt class="fl">
+                        <p class="notice-time">
+                            <b class="notice-date-day">05</b>
+                            <span class="notice-date-year">2026-11</span>
+                        </p>
+                    </dt>
+            <dd class="fr">
+                <p class="Notice-list-title">
+                    <a href="../info/1054/2989.htm" target="_blank" title="关于校内云盘下线停用的通知">关于校内云盘下线停用的通知</a>
+                </p>
+                <p class="Notice-zhaiyao">各单位、各部门，各位老师：我校现有校内云盘运营服务合同已到期，该云盘系统将于2026年11月10日正式停止服务。为不影响各位老师继续使用校园云服务，可将相关数据迁移至学校资源门户，资源门户支持个人结构化、非结构化数据存储，可承接原有云盘文件存储需求。系统停用后，云盘内全部数据将无法访问、不可恢复，请各位老师务必尽快完成备份或迁移工作。资料下载...</p>
+            </dd>
+        </dl>
+    </div>
+    <div class="notice-list" id="line_u4_3">
+        <dl class="clearfix">
+            <dt class="fl">
+                        <p class="notice-time">
+                            <b class="notice-date-day">26</b>
+                            <span class="notice-date-year">2026-10</span>
+                        </p>
+                    </dt>
+            <dd class="fr">
+                <p class="Notice-list-title">
+                    <a href="../info/1054/2979.htm" target="_blank" title="关于海淀校区校园网升级改造相关工作的通知">关于海淀校区校园网升级改造相关工作的通知</a>
+                </p>
+                <p class="Notice-zhaiyao">各单位、各部门、各位老师、同学：为夯实校园数字化基础，全面提升海淀校区教学、科研、办公及生活区网络承载能力，改善师生网络使用体验，我处将组织实施海淀校区校园网络基础设施升级改造，对骨干网络、楼宇综合布线、有线及无线网络设备进行替换升级。为保障工程安全有序推进，最大限度降低施工对教学科研、办公及学生住宿秩序的影响，现将有关事项通知如下：...</p>
+            </dd>
+        </dl>
+    </div>
+    <div class="notice-list" id="line_u4_4">
+        <dl class="clearfix">
+            <dt class="fl">
+                        <p class="notice-time">
+                            <b class="notice-date-day">10</b>
+                            <span class="notice-date-year">2026-10</span>
+                        </p>
+                    </dt>
+            <dd class="fr">
+                <p class="Notice-list-title">
+                    <a href="../info/1054/2969.htm" target="_blank" title="关于面向在职教职工开通校园虚拟卡及校园卡小程序的通知">关于面向在职教职工开通校园虚拟卡及校园卡小程序的通知</a>
+                </p>
+                <p class="Notice-zhaiyao">全体教职工：为持续推进智慧校园建设，优化校园服务体系、提升校园卡服务便捷度，我校已全面完成校园卡系统升级改造，目前学生校园虚拟卡及校园卡小程序已正式上线运行，反响较好。根据学校统一工作部署，自2026年10月10日起，正式面向在职教职工开放校园虚拟卡及校园卡小程序相关服务。现将有关事项通知如下：一、开通对象与开通时间（一）开通对象学校在编在岗...</p>
+            </dd>
+        </dl>
+    </div>
+<div class="pageNumber page clearfix">
+    <INPUT TYPE="hidden" NAME="actiontype" VALUE=""><input type="hidden" name="_scode_" value="1796123821586"><input type="hidden" name="urltype" value="tree.TreeTempUrl"><input type="hidden" name="wbtreeid" value="1054"><input type="hidden" name="outFlag" value="false">
+<style type="text/css">
+.headStyle3nymv5ml06, .headStyle3nymv5ml06 td, .headStyle3nymv5ml06 div {font-size: 12px;font-family:宋体; color: #000000; margin-left: auto; margin-right: auto; line-height:14px;}
+.defaultButtonStyle {font-size: 12px;font-family:宋体; height:20px;color: #000000;BORDER: #AFD5F5 1px solid; margin: 0px;padding: 0px; FILTER:progid:DXImageTransform.Microsoft.Gradient(GradientType=0,StartColorStr=#ffffff, EndColorStr=#BDDBF7);  CURSOR: pointer; line-height:14px;background:-webkit-gradient(linear, 0 0, 0 100%, from(#ffffff), to(#BDDBF7));background: -moz-linear-gradient( top,#ffffff,#BDDBF7);background:-ms-linear-gradient(top,#ffffff 0%,#bddbf7 100%);}
+.defaultinputStyle {font-size: 12px;font-family:宋体; height:20px; border:1px solid #AFD5F5; line-height:14px;}
+.colHeader {font-size: 12px;font-family:宋体; line-height:14px;}
+.headStyle3nymv5ml06 a, .pageList .this-page {font-size: 12px;font-family:宋体; display:inline-block; height:14px; padding: 2px 4px; border: solid 1px #AFD5F5; background: #fff; text-decoration: none; MARGIN-RIGHT: 1px;line-height:14px;}
+.headStyle3nymv5ml06 a:visited {font-size: 12px;font-family:宋体; color: #000000; text-decoration: none; line-height:14px;}
+.headStyle3nymv5ml06 .PrevDisabled {font-size: 12px;font-family:宋体; display:inline-block;height:14px;  margin-right: 3px; padding: 2px 4px; background: #fff;color:#ccc;border: solid 1px #AFD5F5; line-height:14px;}
+.headStyle3nymv5ml06 .SelectList {font-size: 12px;font-family:宋体;line-height:14px;}
+.headStyle3nymv5ml06 .Prev { font-size: 12px;font-family:宋体; margin-right: 3px; padding: 2px 4px;line-height:14px;}
+.headStyle3nymv5ml06 .break {font-size: 12px;font-family:宋体; border: none; text-decoration: none; line-height:14px;}
+.headStyle3nymv5ml06 .NextDisabled { font-size: 12px;font-family:宋体;display:inline-block; height:14px; margin-left: 2px; padding: 2px 4px;background: #fff;color:#ccc;border: solid 1px #AFD5F5; line-height:14px;}
+.headStyle3nymv5ml06 .Next { font-size: 12px;font-family:宋体; margin-left: 2px; padding: 2px 4px;line-height:14px;}
+.headStyle3nymv5ml06 .this-page {font-size: 12px;font-family:宋体;display:inline-block;height:14px;padding: 2px 4px; border: solid 1px #AFD5F5; background: #E1F0FD; font-weight: bold; color:black; MARGIN-RIGHT: 1px;line-height:14px;}
+.headStyle3nymv5ml06 a:hover {font-size: 12px;font-family:宋体;color: black; background: #EFF7FE; border-color: #AFD5F5; text-decoration: none;line-height:14px;}
+.headStyle3nymv5ml06 a:link {font-size: 12px;font-family:宋体;color: #000000; text-decoration: none;line-height:14px;}
+.headStyle3nymv5ml06 a:active { font-size: 12px;font-family:宋体;color: black; text-decoration: none; background: #EFF7FE; line-height:14px;}
+</style><script language="javascript" src="/system/resource/js/gotopage.js"></script><script type="text/javascript">function a222295_gopage_fun(){_simple_list_gotopage_fun(15,'a222295GOPAGE',2)}</script><table cellspacing="0" cellpadding="0" border="0"><TR><td colspan="0"><table cellspacing="0" class="headStyle3nymv5ml06" width="100%" cellpadding="1"><tr valign="middle"><TD nowrap align="left" width="1%" id="fanye222295">共72条&nbsp;&nbsp;1/15&nbsp;</td><td nowrap align="left"><div><span class="PrevDisabled">首页</span><span class="PrevDisabled">上页</span><a href="tzgg/14.htm" class="Next">下页</a><a href="tzgg/1.htm" class="Next">尾页</a>&nbsp;&nbsp;<input align="absmiddle" type="button" class="defaultButtonStyle" id="gotopagebut" name="a222295Find" value="转到" onclick="javascript:a222295_gopage_fun()"><INPUT size="2" align="absmiddle" class="defaultInputStyle" NAME="a222295GOPAGE" id="a222295GOPAGE" VALUE="" style="margin-left:1px;margin-right:1px">页</div></td></tr></table></table>
+</div>
+<script type="text/javascript">
+    $(".page").find("style").remove();
+</script><script>_showDynClickBatch(['dynclicks_u4_3029','dynclicks_u4_2999','dynclicks_u4_2989','dynclicks_u4_2979','dynclicks_u4_2969'],[3029,2999,2989,2979,2969],"wbnews", 1499287648)</script></div>
+        </div>
+        <div class="xxc-footer">
+            <div class="footer-cont">
+                <div class="footer-top">
+                    <div class="service-d1">
+	<span class="service-title">网络服务</span>
+	<p class="service-tel">68932559</p>
+</div>
+<div class="service-d2">
+	<span class="service-title">一卡通服务</span>
+	<p class="service-tel">68933381</p>
+</div>
+<div class="service-d3">
+	<span class="service-title">多媒体教室服务</span>
+	<p class="service-tel">68932625</p>
+</div>
+<script>_showDynClickBatch(['dynclicks_u5_1001','dynclicks_u5_1003','dynclicks_u5_1002'],[1001,1003,1002],"wbnews", 1499287648)</script>
+
+                </div>
+                <div class="footer-bottom clearfix">
+                    <div class="footer-bottom-l fl">
+                        <div class="xxc-copy">
+                            <!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p>版权所有 copyright © 2016 中央民族大学<span class="youbian">邮政编码：100081</span></p>
+                        </div>
+                        <div class="xxc-address">
+                            <script language="javascript" src="/system/resource/js/news/mp4video.js"></script>
+<p>地址：北京市海淀区中关村南大街27号</p>
+                        </div>
+                    </div>
+                    <div class="footer-bottom-r fr">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+         <script type="text/javascript" src="../js/jquery.min.js"></script>
+<script type="text/javascript" src="../js/jquery.SuperSlide.js"></script>
+        <script>
+            $(function() {
+                // 导航
+                $('.clearfix>li').each(function() {
+                    $(this).css('list-style-type', 'none');
+                });
+
+                // 栏目页左侧导航
+                $('.nav-l-list>li').each(function() {
+                    $(this).css('list-style-type', 'none');
+                });
+
+                // 首页中部
+                $('.hd-list>li').each(function() {
+                    $(this).css('list-style-type', 'none');
+                });
+            })
+        </script>
+        
+        <script type="text/javascript" src="../js/style.js"></script>
+        <script type="text/javascript" src="../code/jia.js" charset="utf-8"></script>
+        <script type="text/javascript">
+            jQuery(".picScroll-left").slide({
+                titCell: ".hd ul",
+                mainCell: ".bd ul",
+                autoPage: true,
+                effect: "left",
+                vis: 6,
+                trigger: "click"
+            });
+        </script>
+
+    
+
+
+
+
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

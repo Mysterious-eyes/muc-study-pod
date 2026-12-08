@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<title>培养工作-中央民族大学研究生院</title><meta name="pageType" content="2">
+<meta name="pageTitle" content="培养工作">
+<META Name="keywords" Content="中央民族大学研究生院,培养工作" />
+
+<link rel="stylesheet" href="style/public.css" />
+<link rel="stylesheet" href="style/master.css" />
+
+<!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="_sitegray/_sitegray_d.css" />
+<script language="javascript" src="_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307e784654525a5742000200024253 -->
+<link rel="stylesheet" type="text/css" href="list.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1044,'/list.jsp',-1,1499287447)</script>
+</head>
+<body>
+<!--top-->
+<div class="topWrap">
+    <div class="top cleafix">
+        <span class="topLeft fl"><script language="javascript" src="/system/resource/js/news/mp4video.js"></script>
+<p>您好，欢迎访问中央民族大学研究生院！</p></span>
+        <div class="topRight fr"><script language="javascript" src="/system/resource/js/dynclicks.js"></script><script language="javascript" src="/system/resource/js/openlink.js"></script></div>
+    </div>
+</div>
+
+<!--header-->
+<div class="header cleafix">
+    
+
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+<a href="index.htm" title="研究生院" class="logo"><img src="images/logo.jpg"></a>
+    
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script><style>
+    #appu3 .qwss{
+        height: 31px;
+        font-size: 12px;
+        min-width: 190px;
+        max-width: 600px;
+        width: 60%;
+        margin-top: -15px;
+        outline: none;
+        padding-left: 10px;
+        border-radius: 2px;
+        border: 1px solid #e4e7ed;}
+    #appu3 .tj{
+        padding-left: 6px;
+        letter-spacing: 5px;
+        color: white;
+        min-width: 53px;
+        max-width: 150px;
+        height: 32px;
+        border: 0;
+        border-radius: 2px;
+        background-color: #1890FF;
+        position: relative;
+        top: 1px;
+        width: 20%;
+        margin-top: -15px;}
+</style>
+<div id="divu3"></div>
+<script type="text/html" id="htmlu3">
+    <div id="appu3">
+        <div v-if="!isError">
+        
+        <div class="search">
+        <span><input   type="image"  src="images/search.png"   v-on:click="onSubmit()"/></span>
+        <input type="text" placeholder="请输入关键字进行搜索"  class="searchText"  autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit"  />
+</div>
+         
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu3").html($("#htmlu3").text());
+</script>
+<script>
+    var appOwner = "1499287447";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu3",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "http://10.119.129.127:8083/" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>
+</div>
+
+<!--nav-->
+<div class="nav">
+    <div class="innav">
+        <ul class="cleafix">
+<li><a class="link" href="index.htm">本站首页</a>
+
+</li>
+<li class="mainMenu"><a class="link" href="yjsygk.htm">研究生院概况</a>
+
+      <div id="nav">
+      <a href="yjsygk/yjsyjj.htm">
+   研究生院简介
+
+      </a>               
+      <a href="yjsygk/xrld.htm">
+   现任领导
+
+      </a>               
+      <a href="yjsygk/bmsz.htm">
+   部门设置
+
+      </a>               
+</div> 
+</li>
+<li class="mainMenu"><a class="link" href="https://grs.muc.edu.cn/yjsyzsw/">招生工作</a>
+
+</li>
+<li class="mainMenu"><a class="link cur" href="pygz.htm">培养工作</a>
+
+      <div id="nav">
+      <a href="pygz/jxgl.htm">
+   教学管理
+
+      </a>               
+      <a href="pygz/kcjs.htm">
+   课程建设
+
+      </a>               
+      <a href="pygz/yjsgjh.htm">
+   研究生国际化
+
+      </a>               
+      <a href="pygz/gzzd.htm">
+   规章制度
+
+      </a>               
+      <a href="pygz/cywdxz.htm">
+   常用文档下载
+
+      </a>               
+</div> 
+</li>
+<li class="mainMenu"><a class="link" href="xj_xs_gz.htm">学籍（学生）工作</a>
+
+      <div id="nav">
+      <a href="xj_xs_gz/xjgl.htm">
+   学籍管理
+
+      </a>               
+      <a href="xj_xs_gz/xshd.htm">
+   学生活动
+
+      </a>               
+      <a href="xj_xs_gz/gzzd.htm">
+   规章制度
+
+      </a>               
+      <a href="xj_xs_gz/cywdxz.htm">
+   常用文档下载
+
+      </a>               
+</div> 
+</li>
+<li class="mainMenu"><a class="link" href="xwgz.htm">学位工作</a>
+
+      <div id="nav">
+      <a href="xwgz/xwsq.htm">
+   学位申请
+
+      </a>               
+      <a href="xwgz/lwps.htm">
+   论文评审
+
+      </a>               
+      <a href="xwgz/yxlwpx.htm">
+   优秀论文评选
+
+      </a>               
+      <a href="xwgz/dslx.htm">
+   导师遴选
+
+      </a>               
+      <a href="xwgz/dsfs.htm">
+   导师复审
+
+      </a>               
+      <a href="xwgz/xwsqd.htm">
+   学位授权点
+
+      </a>               
+      <a href="xwgz/xwpdwyh.htm">
+   学位评定委员会
+
+      </a>               
+      <a href="xwgz/tdxl.htm">
+   同等学力
+
+      </a>               
+      <a href="xwgz/gzzd.htm">
+   规章制度
+
+      </a>               
+      <a href="xwgz/cywdxz.htm">
+   常用文档下载
+
+      </a>               
+</div> 
+</li>
+<li class="mainMenu marr"><a class="link" href="zlglyzyxwjygz.htm">质量管理与专业学位教育工作</a>
+
+</li>
+</ul>
+    </div>
+</div>
+
+    <div class="n_ban">
+            
+                
+                        <img src="images/nytp.jpg" border="0">
+                
+        
+</div>
+
+<!--内页主体部分-->
+<div class="vsb-box cleafix">
+    <div class="vsb-container mainCon" containerid="2" columns="4">
+        <div class="n_tit cleafix">
+   <img src="images/ico7.png" /> 
+                <a href="index.htm">本站首页</a>
+                >
+                <a href="pygz.htm">培养工作</a>
+</div>
+
+        <div class="vsb-space n_left" columns="1">
+            <div class="sideMenu" style="margin:0 auto">
+<ul>
+	
+		<li><a href="pygz/jxgl.htm">教学管理</a>
+</li>
+
+		<li><a href="pygz/kcjs.htm">课程建设</a>
+</li>
+
+		<li><a href="pygz/yjsgjh.htm">研究生国际化</a>
+</li>
+
+		<li><a href="pygz/gzzd.htm">规章制度</a>
+</li>
+
+		<li><a href="pygz/cywdxz.htm">常用文档下载</a>
+</li>
+</ul>
+</div>
+        </div>
+        <div class="vsb-space n_right" columns="3">
+            <h2><span>
+培养工作</span></h2>
+            <script language="javascript" src="/system/resource/js/centerCutImg.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><ul class="tit-list">
+            <li id="line_u9_0">
+            <a href="https://graduate.smartedu.cn" target="_blank" title="国家研究生智慧教育平台"><span>2026-04-23</span>国家研究生智慧教育平台</a>
+           </li>
+        <li id="line_u9_1">
+            <a href="info/1058/7894.htm" target="_blank" title="中央民族大学研究生课程教学大纲（模板）"><span>2026-04-23</span>中央民族大学研究生课程教学大纲（模板）</a>
+           </li>
+        <li id="line_u9_2">
+            <a href="info/1122/7814.htm" target="_blank" title="关于启动2026年国家建设高水平大学公派研究生项目校内遴选工作的通知"><span>2026-04-21</span>关于启动2026年国家建设高水平大学公派研究生项目校内遴选工作的通知</a>
+           </li>
+        <li id="line_u9_3">
+            <a href="info/1122/4596.htm" target="_blank" title="【公派留学】关于2020年墨西哥政府奖学金研究生项目遴选通知"><span>2019-09-18</span>【公派留学】关于2020年墨西哥政府奖学金研究生项目遴选通知</a>
+           </li>
+        <li id="line_u9_4">
+            <a href="info/1122/4550.htm" target="_blank" title="关于公布2019年国家公派研究生项目录取人员及后续工作的通知"><span>2019-06-20</span>关于公布2019年国家公派研究生项目录取人员及后续工作的通知</a>
+           </li>
+    </UL>
+    <div align="center" style="margin-top:10px"><INPUT TYPE="hidden" NAME="actiontype" VALUE=""><input type="hidden" name="_scode_" value="1796030857332"><input type="hidden" name="urltype" value="tree.TreeTempUrl"><input type="hidden" name="wbtreeid" value="1044"><input type="hidden" name="outFlag" value="false">
+<style type="text/css">
+.headStyle11mvtz9l50, .headStyle11mvtz9l50 td, .headStyle11mvtz9l50 div {font-size: 12px;font-family:宋体; color: #000000; margin-left: auto; margin-right: auto; line-height:14px;}
+.defaultButtonStyle {font-size: 12px;font-family:宋体; height:20px;color: #000000;BORDER: #AFD5F5 1px solid; margin: 0px;padding: 0px; FILTER:progid:DXImageTransform.Microsoft.Gradient(GradientType=0,StartColorStr=#ffffff, EndColorStr=#BDDBF7);  CURSOR: pointer; line-height:14px;background:-webkit-gradient(linear, 0 0, 0 100%, from(#ffffff), to(#BDDBF7));background: -moz-linear-gradient( top,#ffffff,#BDDBF7);background:-ms-linear-gradient(top,#ffffff 0%,#bddbf7 100%);}
+.defaultinputStyle {font-size: 12px;font-family:宋体; height:20px; border:1px solid #AFD5F5; line-height:14px;}
+.colHeader {font-size: 12px;font-family:宋体; line-height:14px;}
+.headStyle11mvtz9l50 a, .pageList .this-page {font-size: 12px;font-family:宋体; display:inline-block; height:14px; padding: 2px 4px; border: solid 1px #AFD5F5; background: #fff; text-decoration: none; MARGIN-RIGHT: 1px;line-height:14px;}
+.headStyle11mvtz9l50 a:visited {font-size: 12px;font-family:宋体; color: #000000; text-decoration: none; line-height:14px;}
+.headStyle11mvtz9l50 .PrevDisabled {font-size: 12px;font-family:宋体; display:inline-block;height:14px;  margin-right: 3px; padding: 2px 4px; background: #fff;color:#ccc;border: solid 1px #AFD5F5; line-height:14px;}
+.headStyle11mvtz9l50 .SelectList {font-size: 12px;font-family:宋体;line-height:14px;}
+.headStyle11mvtz9l50 .Prev { font-size: 12px;font-family:宋体; margin-right: 3px; padding: 2px 4px;line-height:14px;}
+.headStyle11mvtz9l50 .break {font-size: 12px;font-family:宋体; border: none; text-decoration: none; line-height:14px;}
+.headStyle11mvtz9l50 .NextDisabled { font-size: 12px;font-family:宋体;display:inline-block; height:14px; margin-left: 2px; padding: 2px 4px;background: #fff;color:#ccc;border: solid 1px #AFD5F5; line-height:14px;}
+.headStyle11mvtz9l50 .Next { font-size: 12px;font-family:宋体; margin-left: 2px; padding: 2px 4px;line-height:14px;}
+.headStyle11mvtz9l50 .this-page {font-size: 12px;font-family:宋体;display:inline-block;height:14px;padding: 2px 4px; border: solid 1px #AFD5F5; background: #E1F0FD; font-weight: bold; color:black; MARGIN-RIGHT: 1px;line-height:14px;}
+.headStyle11mvtz9l50 a:hover {font-size: 12px;font-family:宋体;color: black; background: #EFF7FE; border-color: #AFD5F5; text-decoration: none;line-height:14px;}
+.headStyle11mvtz9l50 a:link {font-size: 12px;font-family:宋体;color: #000000; text-decoration: none;line-height:14px;}
+.headStyle11mvtz9l50 a:active { font-size: 12px;font-family:宋体;color: black; text-decoration: none; background: #EFF7FE; line-height:14px;}
+</style><script language="javascript" src="/system/resource/js/gotopage.js"></script><script type="text/javascript">function a169340_gopage_fun(){_simple_list_gotopage_fun(1,'a169340GOPAGE',2)}</script><table cellspacing="0" cellpadding="0" border="0"><TR><td colspan="0"><table cellspacing="0" class="headStyle11mvtz9l50" width="100%" cellpadding="1"><tr valign="middle"><TD nowrap align="left" width="1%" id="fanye169340">共5条&nbsp;&nbsp;1/1&nbsp;</td><td nowrap align="left"><div><span class="PrevDisabled">首页</span><span class="PrevDisabled">上页</span><span class="NextDisabled">下页</span><span class="NextDisabled">尾页</span></div></td></tr></table></table></div><script>_showDynClickBatch(['dynclicks_u9_7904','dynclicks_u9_7894','dynclicks_u9_7814','dynclicks_u9_4596','dynclicks_u9_4550'],[7904,7894,7814,4596,4550],"wbnews", 1499287447)</script>
+        </div>
+    </div>
+    
+</div>
+
+
+<!--footer-->
+<div class="footer">
+    <div class="footThree">
+        <div class="footMain cleafix">
+            <ul class="foottl">
+                <li>
+                        <a href="yjsygk.htm" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29542)">研究生院概况</a>
+    <a href="http://182.92.155.200/yjsyzsw/index.htm" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29543)">招生工作</a>
+    <a href="pygz.htm" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29544)">培养工作</a>
+
+                </li>
+                <li>
+                        <a href="&lt;span style='color:red;font-size:9pt'&gt;转换链接错误&lt;/span&gt;" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29503)">学生工作</a>
+    <a href="xj_xs_gz.htm" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29505)">学籍工作</a>
+    <a href="xwgz.htm" onfocus="undefined" onclick="_addDynClicks(&#34;wburl&#34;, 1499287447, 29504)">学位工作</a>
+
+                </li>
+            </ul>
+            <div class="foott-logo">
+                            
+                
+                        <a href="index.htm" onfocus="undefined" title="" onclick="_addDynClicks(&#34;wbimage&#34;, 1499287447, 31263)" target="_blank">
+                            <img src="images/logo2.png" border="0">
+                        </a>  
+                
+        
+
+                
+<p>@ Copyright 2006 All rights reserved. | 中央民族大学研究生院版权所有</p>
+            </div>
+            <div class="foottr">
+                
+<p>地址：北京中关村南大街27号</p> 
+<p>邮编：100081</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/jquery.SuperSlide.js"></script>
+<script type="text/javascript" src="js/index.js"></script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
