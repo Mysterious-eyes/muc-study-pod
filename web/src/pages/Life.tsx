@@ -73,9 +73,9 @@ function LifeStats({u}: {u: Utilities}) {
   const card = u.ecard.data;
   if (!net && kwh === undefined && !card) return null;
   return <div className="sp-life-stats">
-    {net && <div className="sp-stat-tile dark"><small>校园网余额</small><strong>{yuan(net.balance)}<em>元</em></strong><span>状态 {net.status || '未知'}{net.arrears ? ` · ${net.arrears === '否' ? '未欠费' : '欠费'}` : ''}</span></div>}
-    {kwh !== undefined && <div className={'sp-stat-tile ' + (level === 'critical' || u.power.low ? 'red' : 'yellow')}><small>宿舍剩余电量</small><strong>{kwh}<em>度</em></strong><span>{est && est.days_left !== null ? `约还能用 ${est.days_left} 天` : '多查几天就能估算还能用几天'}</span></div>}
-    {card && <div className="sp-stat-tile blue"><small>校园卡余额</small><strong>{yuan(card.balance)}<em>元</em></strong><span>本月消费 {yuan(card.month.expense)} 元</span></div>}
+    {net && <div className="sp-stat-tile tone-inverse"><small>校园网余额</small><strong>{yuan(net.balance)}<em>元</em></strong><span>状态 {net.status || '未知'}{net.arrears ? ` · ${net.arrears === '否' ? '未欠费' : '欠费'}` : ''}</span></div>}
+    {kwh !== undefined && <div className={'sp-stat-tile ' + (level === 'critical' || u.power.low ? 'tone-danger' : 'tone-accent')}><small>宿舍剩余电量</small><strong>{kwh}<em>度</em></strong><span>{est && est.days_left !== null ? `约还能用 ${est.days_left} 天` : '多查几天就能估算还能用几天'}</span></div>}
+    {card && <div className="sp-stat-tile tone-info"><small>校园卡余额</small><strong>{yuan(card.balance)}<em>元</em></strong><span>本月消费 {yuan(card.month.expense)} 元</span></div>}
     {p && p.mode !== 'unlimited' && p.free_gb !== null && <div className="sp-stat-tile"><small>免费额度剩余</small><strong>{p.free_left_gb ?? '–'}<em>GB</em></strong><span>共 {p.free_gb} GB{p.checkout_date ? ` · ${p.checkout_date} 结算` : ''}</span></div>}
   </div>;
 }
