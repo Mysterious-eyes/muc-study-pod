@@ -6,6 +6,7 @@
 - notices.indexable  {notices: [...]}  回放的通知 → knowledge 补建索引
 - campus.linked      {user_id}         同学用学号登录/绑定校园账号 → notices 读门户通知、schedule 同步课表、utilities 查网费
 - notify             {user_id, title, body, url, ref}  任意模块的单条提醒（如电量不足）→ alerts 按渠道投递
+- platform.llm       {available}       管理员在后台改了平台大模型 → 论文模块换掉手里的平台模型配置
 """
 from __future__ import annotations
 

@@ -16,7 +16,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .kernel import auth, campus, db
+from .kernel import admin, auth, campus, db
 from .kernel.bus import EventBus
 from .kernel.config import PLATFORM_NAME, ROOT, Settings
 from .kernel.llm import LLM
@@ -46,6 +46,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     campus.init(settings.data_dir)
     auth.secure_cookie = settings.public_origin.startswith('https://')
     kernel = Kernel(settings, EventBus(), LLM(settings.llm_base_url, settings.llm_api_key, settings.llm_model))
+    admin.init(kernel)  # 管理员在后台改过的大模型配置优先于 .env
     for name in settings.modules:
         kernel.register(importlib.import_module(f'server.modules.{name}').create())
 
@@ -62,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title=PLATFORM_NAME, lifespan=lifespan, docs_url='/api/docs', openapi_url='/api/openapi.json')
     app.state.kernel = kernel
     app.include_router(auth.router)
+    app.include_router(admin.router)
     for m in kernel.ordered():
         if m.router:
             app.include_router(m.router)

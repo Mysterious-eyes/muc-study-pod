@@ -1,0 +1,32 @@
+<view class="page">
+  <view wx:if="{{msg}}" class="msg {{msgOk ? 'ok' : 'err'}}">{{msg}}</view>
+  <view wx:if="{{inUse}}" class="card now {{inUse.own ? 'own' : ''}}">
+    <view class="faint">论文模块现在使用</view>
+    <view class="now-name">{{inUse.own ? '你自己配置的 ' + inUse.name : '平台模型'}}<text class="faint"> {{inUse.model}}</text></view>
+    <view wx:if="{{inUse.own}}" class="muted">只影响论文模块，平台其他功能仍用平台模型。清除这个密钥后自动回到平台模型。</view>
+    <view wx:else class="muted">{{host && host.available ? '翻译、概览、全文解读和导图都直接用平台的模型，不用填密钥。' : '平台还没有配置大模型，可以在下面给论文模块单独配置。'}}</view>
+    <button wx:if="{{inUse.own}}" class="btn small top" disabled="{{!!busy}}" bindtap="useHost">改回平台模型</button>
+  </view>
+
+  <view wx:if="{{p}}" class="card">
+    <view class="card-title">单独配置（可选）</view>
+    <view class="muted">选服务商、填自己的密钥并保存，论文模块就单独用它。不填就一直用平台模型。</view>
+    <picker range="{{names}}" value="{{index}}" bindchange="onPick">
+      <view class="input center">服务商：{{p.name}} ▾</view>
+    </picker>
+    <view wx:if="{{p.id === 'custom'}}">
+      <view class="label">接口地址</view>
+      <input class="input" value="{{baseUrl}}" data-field="baseUrl" bindinput="onField" placeholder="https://…/v1"/>
+    </view>
+    <view class="label">API Key</view>
+    <input class="input" password value="{{apiKey}}" data-field="apiKey" bindinput="onField" placeholder="{{p.has_key ? '已保存，留空保持不变' : '填写服务商开放平台的密钥'}}"/>
+    <view class="label">模型名称</view>
+    <input class="input" value="{{model}}" data-field="model" bindinput="onField" placeholder="服务商的模型 ID"/>
+    <view class="row gap wrap">
+      <button class="btn primary small" disabled="{{!!busy}}" bindtap="save">{{busy === 'save' ? '保存中…' : '保存此配置'}}</button>
+      <button wx:if="{{p.has_key}}" class="btn small" disabled="{{!!busy}}" bindtap="test">{{busy === 'test' ? '测试中…' : '测试连接'}}</button>
+      <button wx:if="{{p.has_key}}" class="btn small danger" disabled="{{!!busy}}" bindtap="clearKey">清除此密钥</button>
+    </view>
+    <view class="faint top">{{p.help}} 密钥只在服务器上加密保存。测试连接会发起一次真实调用。</view>
+  </view>
+</view>

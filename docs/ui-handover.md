@@ -90,6 +90,8 @@
 | 论文研读 | `Papers.tsx`（嵌入 PaperNest） | `pages/papers`（列表）、`pages/paper`（详情） |
 | 校园智能体 | `Agent.tsx` | `pages/agent` |
 | 我的 | `Me.tsx` | `pages/me`（从首页头像进入） |
+| 管理后台（仅管理员） | `Admin.tsx`（侧栏金色虚线入口，或“我的”页顶部入口） | `pages/admin`（从“我的”页进入） |
+| 论文模块的大模型 | PaperNest 的“模型与设置”（`papernest/frontend/src/Settings.tsx`） | `pages/papermodel`（从“论文”页顶部进入） |
 | 登录 | `Login.tsx` | `pages/login` |
 
 网页版左侧是侧边栏，宽度 ≤ 860px 时变成底部标签栏；小程序底部固定 5 个标签：首页、通知、论文、生活舱、智能体。
@@ -107,6 +109,7 @@
 | `.sp-weather` | `pages/index` 的 `.weather` | 天气卡（雾蓝，网页版带浑仪线描插画） |
 | `.sp-score`、`.sp-ring` | `pages/notices` 的 `.score` | 相关度：圆环，70 分以上用主色强调 |
 | `.sp-avatar` | `pages/me` 的 `.avatar` | 头像：深色圆形底、金色字 |
+| `.sp-admin-hero`、`.sp-admin-badge`、`.sp-admin-entry` | `pages/admin` 的 `.hero`、`.admin-badge`，`pages/me` 的 `.admin-entry` | 管理员专用的地方统一用金色描边和金色徽章，和普通页面区分开 |
 | `.sp-cc`（`--cc-i` 序号） | `theme.courseStyle(i)` | 课程配色 |
 | `.sp-life-tickets`、`.sp-ticket` | `pages/index` 的生活舱卡片 | 首页生活舱小卡 |
 | `.k-<类型>` | `.k-<类型>` | 日程类型标签，类名两端相同 |
@@ -184,6 +187,7 @@
   - 在 `papernest/frontend/src/` 里写样式照常写，不用自己加前缀；
   - 平台的样式不要依赖论文模块的样式，平台自己的按钮、列表要把 `justify-content`、`text-align` 这些写全；
   - 想覆盖论文模块里的某个样式，选择器要写成 `.sp-papers .pn-root .xxx`，否则优先级不够。
+  - PDF 阅读器自带的 `pdf_viewer.css`（来自 pdfjs-dist）不加前缀，它有几个通用类名，其中 `.dialog` 会把字体设成系统字体，**系统深色模式下把文字设成近白色**。论文模块的弹窗在 `theme.css` 里写明了 `color` 和 `font-family`（`.dialog[role="dialog"]`）。以后在论文模块里新加弹窗、浮层，也要自己写文字颜色，别依赖继承，否则 Mac 开深色模式时会看不见字。
 - 宽度 ≤ 860px 是手机布局，≤ 1100px 有一些两列变一列的调整，改布局时两个断点都要看。
 
 ---

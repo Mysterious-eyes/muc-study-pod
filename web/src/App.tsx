@@ -1,5 +1,5 @@
 import {lazy, Suspense, useCallback, useEffect, useState} from 'react';
-import {BookOpen, CalendarDays, House, LoaderCircle, Megaphone, Sparkles, UserRound, Zap} from 'lucide-react';
+import {BookOpen, CalendarDays, House, LoaderCircle, Megaphone, ShieldCheck, Sparkles, UserRound, Zap} from 'lucide-react';
 import {api, setToken, profileText, type Platform, type User} from './api';
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -13,8 +13,9 @@ import Logo from './components/Logo';
 
 // 论文模块体积较大（PDF.js），按需加载
 const Papers = lazy(() => import('./pages/Papers'));
+const Admin = lazy(() => import('./pages/Admin'));
 
-export type Route = '/' | '/notices' | '/schedule' | '/life' | '/papers' | '/agent' | '/me';
+export type Route = '/' | '/notices' | '/schedule' | '/life' | '/papers' | '/agent' | '/me' | '/admin';
 const NAV: {path: Route; label: string; short: string; icon: typeof House; module?: string}[] = [
   {path: '/', label: '首页', short: '首页', icon: House},
   {path: '/notices', label: '校园通知', short: '通知', icon: Megaphone, module: 'notices'},
@@ -23,6 +24,7 @@ const NAV: {path: Route; label: string; short: string; icon: typeof House; modul
   {path: '/papers', label: '论文研读', short: '论文', icon: BookOpen, module: 'papers'},
   {path: '/agent', label: '校园智能体', short: '智能体', icon: Sparkles, module: 'agent'},
   {path: '/me', label: '我的', short: '我的', icon: UserRound},
+  {path: '/admin', label: '管理后台', short: '管理', icon: ShieldCheck},  // 只有管理员看得到
 ];
 const current = (): Route => (NAV.find(n => n.path !== '/' && location.pathname.startsWith(n.path))?.path ?? '/');
 
@@ -64,7 +66,7 @@ export default function App() {
   if (!user) return <Login onDone={refresh}/>;
 
   const enabled = new Set(platform?.modules.map(m => m.id));
-  const items = NAV.filter(n => !n.module || enabled.has(n.module));
+  const items = NAV.filter(n => (!n.module || enabled.has(n.module)) && (n.path !== '/admin' || user.admin));
   const papers = platform?.modules.find(m => m.id === 'papers');
 
   return <div className={'sp-app' + (route === '/papers' ? ' is-papers' : '') + (route === '/agent' ? ' is-agent' : '')}>
@@ -76,7 +78,7 @@ export default function App() {
         {enabled.has('alerts') && <Bell nav={nav}/>}
       </div>
       <nav className="sp-nav">
-        {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''}
+        {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={(route === n.path ? 'active' : '') + (n.path === '/admin' ? ' sp-nav-admin' : '')}
           aria-current={route === n.path ? 'page' : undefined} onClick={e => { e.preventDefault(); nav(n.path); }}>
           <n.icon size={18}/><span>{n.label}</span>
           {n.path === '/notices' && counts ? <em title="为你筛选出的通知">{counts.for_me}</em> : route === n.path ? <i className="sp-nav-star" aria-hidden="true">✦</i> : null}
@@ -98,11 +100,14 @@ export default function App() {
         <Papers user={user} apiBase={papers.apiBase || '/api/papernest'} onLost={() => setUser(null)}/>
       </Suspense>}
       {route === '/agent' && <Agent user={user} nav={nav}/>}
-      {route === '/me' && <Me user={user} platform={platform} onChange={refresh} onLogout={async () => { await api('/auth/logout', 'POST'); await refresh(); nav('/'); }}/>}
+      {route === '/me' && <Me user={user} platform={platform} onChange={refresh} onAdmin={() => nav('/admin')} onLogout={async () => { await api('/auth/logout', 'POST'); await refresh(); nav('/'); }}/>}
+      {route === '/admin' && <Suspense fallback={<div className="sp-loading"><LoaderCircle className="sp-spin"/>正在加载管理后台…</div>}>
+        <Admin user={user} platform={platform} onChange={refresh}/>
+      </Suspense>}
     </main>
 
     <nav className="sp-tabbar" aria-label="主导航">
-      {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''} onClick={e => { e.preventDefault(); nav(n.path); }}>
+      {items.filter(n => n.path !== '/me' && n.path !== '/admin').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''} onClick={e => { e.preventDefault(); nav(n.path); }}>
         <n.icon size={21}/><span>{n.short}</span>
       </a>)}
     </nav>

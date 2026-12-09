@@ -89,6 +89,18 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 
+def seal_text(text: str) -> str:
+    """用平台密钥加密一段文字（例如管理员填的大模型密钥）。"""
+    return _fernet.encrypt(text.encode()).decode()
+
+
+def open_text(blob: str) -> str:
+    try:
+        return _fernet.decrypt(blob.encode()).decode()
+    except (InvalidToken, ValueError):
+        return ''
+
+
 def _seal(cookies: list[dict]) -> str:
     return _fernet.encrypt(json.dumps(cookies).encode()).decode()
 

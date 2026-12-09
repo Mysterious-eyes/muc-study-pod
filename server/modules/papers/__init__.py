@@ -1,7 +1,9 @@
 """论文研读模块：嵌入舍友开发的 PaperNest（papernest/ 子目录，独立仓库）。
 
-平台只做四件事：把平台身份交给 PaperNest、把平台统一的大模型交给 PaperNest（翻译、概览、解读、导图共用，
-同学不用再各自填密钥）、挂载它的路由、把它的论文库包装成智能体工具。
+平台只做这几件事：把平台身份交给 PaperNest、把平台统一的大模型交给 PaperNest（翻译、概览、解读、导图默认共用，
+同学不用各自填密钥；想单独用自己的模型可以在论文模块的设置里配，清除后回到平台模型）、挂载它的路由、
+把它的论文库包装成智能体工具、给管理后台提供论文数据的存储管理（storage.py）。
+管理员在后台换了平台模型时，通过事件总线的 platform.llm 通知这里，立即换给 PaperNest。
 PaperNest 自身的代码不依赖本平台，仍可单独运行。
 """
 from __future__ import annotations
@@ -11,6 +13,8 @@ import sys
 from server.kernel import auth
 from server.kernel.config import PLATFORM_NAME, ROOT
 from server.kernel.module import AgentTool, Kernel, Module
+
+from . import storage
 
 PAPERNEST = ROOT / 'papernest'
 _pn = None
@@ -70,6 +74,14 @@ async def brief(user: dict) -> dict:
 
 
 async def startup(kernel: Kernel):
+    def follow_platform_llm():
+        _pn.configure_llm(kernel.llm.host_config(PLATFORM_NAME))
+
+    async def on_llm_changed(_payload: dict):
+        follow_platform_llm()
+
+    follow_platform_llm()  # 管理员在后台保存过的配置优先于 .env，启动时同步一次
+    kernel.bus.subscribe('platform.llm', on_llm_changed)
     await _pn.startup()
 
 
@@ -105,5 +117,9 @@ def create() -> Module:
             AgentTool('recent_paper_notes', '我最近在论文里做的笔记和摘录。',
                       {'type': 'object', 'properties': {'limit': {'type': 'integer'}}}, tool_recent_notes),
         ])
-    module.on_app = _pn.install_handlers  # 外部论文源出错时给出可读提示
+    def on_app(app):
+        _pn.install_handlers(app)  # 外部论文源出错时给出可读提示
+        app.include_router(storage.build(_pn, settings.data_dir / 'backups'))  # 管理后台：论文数据存储
+
+    module.on_app = on_app
     return module

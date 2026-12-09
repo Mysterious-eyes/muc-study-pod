@@ -9,6 +9,8 @@
     "pages/agent/agent",
     "pages/notice/notice",
     "pages/me/me",
+    "pages/admin/admin",
+    "pages/papermodel/papermodel",
     "pages/login/login"
   ],
   "window": {

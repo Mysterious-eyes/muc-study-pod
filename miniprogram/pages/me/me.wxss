@@ -8,3 +8,13 @@
 .note.unread .t { color: var(--sp-primary-dark); font-weight: 600; }
 .t { font-size: 28rpx; color: var(--sp-ink); }
 .pre { white-space: pre-wrap; }
+.admin-badge { margin-left: 12rpx; font-size: 20rpx; font-weight: 700; padding: 2rpx 14rpx; border-radius: 999rpx; background: var(--sp-star-gold); color: var(--sp-yellow-ink); vertical-align: middle; }
+/* 管理员入口：砚墨底 + 金色描边，一眼和普通卡片区分开 */
+.admin-entry {
+  display: flex; align-items: center; margin-bottom: 22rpx; padding: 28rpx 30rpx; border-radius: var(--sp-radius);
+  border: 2rpx solid var(--sp-star-gold); color: var(--sp-on-inverse);
+  background: linear-gradient(135deg, var(--sp-inverse) 0%, var(--sp-hero-mid) 70%, var(--sp-hero-end) 100%);
+}
+.admin-title { font-size: 30rpx; font-weight: 700; }
+.admin-sub { font-size: 22rpx; color: var(--sp-on-inverse-muted); margin-top: 4rpx; }
+.admin-arrow { font-size: 40rpx; color: var(--sp-star-gold); margin-left: 16rpx; }

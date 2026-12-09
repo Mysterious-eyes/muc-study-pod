@@ -1,0 +1,27 @@
+/* 管理后台：金色描边和徽章，与普通页面一眼区分开（与网页版一致） */
+.hero {
+  padding: 34rpx 32rpx; margin-bottom: 22rpx; border-radius: var(--sp-radius); border: 2rpx solid var(--sp-star-gold);
+  background: linear-gradient(135deg, var(--sp-inverse) 0%, var(--sp-hero-mid) 55%, var(--sp-hero-end) 100%); color: var(--sp-on-inverse);
+}
+.admin-badge { display: inline-block; font-size: 22rpx; font-weight: 700; padding: 4rpx 18rpx; border-radius: 999rpx; background: var(--sp-star-gold); color: var(--sp-yellow-ink); }
+.hero-title { font-size: 40rpx; font-weight: 750; margin: 16rpx 0 6rpx; }
+.hero-sub { font-size: 24rpx; color: var(--sp-on-inverse-muted); }
+.admin-card { border-top: 6rpx solid var(--sp-star-gold); }
+.gap-top { margin-top: 14rpx; }
+.label { margin-top: 6rpx; }
+.msg { padding: 18rpx 24rpx; border-radius: var(--sp-radius-sm); font-size: 24rpx; margin-bottom: 20rpx; word-break: break-all; }
+.msg.ok { background: var(--sp-green-soft); color: var(--sp-green); }
+.msg.err { background: var(--sp-red-soft); color: var(--sp-red); }
+.stats { gap: 12rpx; margin: 18rpx 0 8rpx; }
+.stat-chip { padding: 12rpx 18rpx; border-radius: 14rpx; background: var(--sp-bg); border: 2rpx solid var(--sp-line); font-size: 22rpx; color: var(--sp-muted); }
+.stat-chip .v { font-size: 30rpx; font-weight: 750; color: var(--sp-ink); margin-right: 6rpx; }
+.space { padding: 18rpx 0; border-top: 2rpx solid var(--sp-line); }
+.space.idle .b { color: var(--sp-faint); }
+.who { flex: 1; min-width: 0; }
+.b { font-weight: 650; color: var(--sp-ink); font-size: 27rpx; }
+.small-text { font-size: 24rpx; word-break: break-all; }
+.admin-mark { margin-left: 10rpx; font-size: 20rpx; font-weight: 650; color: var(--sp-amber); }
+.drop { font-size: 24rpx; color: var(--sp-red); padding: 6rpx 0 6rpx 20rpx; }
+.sub { font-size: 28rpx; font-weight: 650; color: var(--sp-ink); margin: 26rpx 0 8rpx; padding-top: 20rpx; border-top: 2rpx solid var(--sp-line); }
+.backup { padding: 16rpx 0; border-top: 2rpx dashed var(--sp-line); }
+.flex { flex: 1; min-width: 0; }
