@@ -19,7 +19,7 @@ from .classify import classify, find_times
 from .extract import extract_detail, extract_items, next_page_url
 from .sources import SOURCES
 
-log = logging.getLogger('xueban.notices')
+log = logging.getLogger('studypod.notices')
 UA = 'Mozilla/5.0 (compatible; MUCLearningPod/0.2; student study platform, low-frequency)'
 HOST_GAP = 1.5
 DETAIL_LIMIT = 12

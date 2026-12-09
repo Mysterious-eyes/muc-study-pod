@@ -1,0 +1,18 @@
+.pick { flex: 1; }
+.center { text-align: center; line-height: 84rpx; padding: 0 8rpx; font-size: 24rpx; }
+.center-text { text-align: center; }
+.green { color: var(--green); margin-bottom: 8rpx; }
+.day { font-weight: 600; color: var(--ink); margin-bottom: 8rpx; }
+.item { display: flex; gap: 16rpx; padding: 14rpx 0; border-top: 2rpx dashed var(--line); align-items: flex-start; }
+.item:first-of-type { border-top: none; }
+.item.done .t { text-decoration: line-through; color: var(--faint); }
+.k { flex-shrink: 0; font-size: 20rpx; font-weight: 600; padding: 2rpx 12rpx; border-radius: 8rpx; margin-top: 6rpx; background: var(--primary-soft); color: var(--primary-dark); }
+.k-class { background: #e6f5ef; color: #0f7a5c; }
+.k-homework { background: var(--amber-soft); color: var(--amber); }
+.k-exam { background: var(--red-soft); color: var(--red); }
+.k-paper { background: var(--green-soft); color: var(--green); }
+.k-notice { background: var(--blue-soft); color: var(--blue); }
+.k-event { background: #e3f5fb; color: #0c7593; }
+.body { flex: 1; min-width: 0; }
+.t { font-size: 28rpx; color: var(--ink); }
+.overdue { border: 2rpx solid #f6c8c0; }

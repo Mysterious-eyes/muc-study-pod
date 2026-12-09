@@ -1,7 +1,9 @@
 """平台账号：一个账号贯穿所有模块（PaperNest 嵌入后用平台身份，不再单独登录）。
 
 - 密码用 scrypt 加盐哈希；会话令牌只存哈希
-- 会话 Cookie HttpOnly；写请求需带 X-Hub-Token（防 CSRF）
+- 网页：会话 Cookie HttpOnly；写请求需带 X-Hub-Token（防 CSRF）
+- 微信小程序：请求不带 Cookie，登录时加 X-Client: miniprogram 头，响应里返回会话令牌，
+  之后放在 Authorization: Bearer 头里（小程序存在本地缓存）；写请求同样带 X-Hub-Token
 - 第一个注册的账号自动成为管理员（可手动刷新通知抓取）
 - 也可以直接用学号 + 统一认证密码登录（/api/auth/campus），平台据此代为读取门户通知、网费、课表；
   密码只用于这一次登录，见 kernel/campus.py
@@ -22,7 +24,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 
 from . import campus, db
 
-COOKIE = 'xueban_session'
+COOKIE = 'studypod_session'
 TOKEN_HEADER = 'x-hub-token'
 SESSION_DAYS = 30
 LEVELS = ('本科', '硕士', '博士')
@@ -74,9 +76,15 @@ def public_user(u: dict) -> dict:
             'profile': json.loads(u['profile'] or '{}'), 'campus': u.get('campus_status') or ''}
 
 
+def session_token(request: Request) -> str:
+    """网页用 Cookie，小程序用 Authorization: Bearer。"""
+    auth = request.headers.get('authorization', '')
+    return request.cookies.get(COOKIE) or (auth[7:].strip() if auth.lower().startswith('bearer ') else '')
+
+
 def identity(request: Request) -> dict | None:
     """返回 {id, name, admin, profile, csrf} 或 None。"""
-    token = request.cookies.get(COOKIE)
+    token = session_token(request)
     if not token:
         return None
     th = hashlib.sha256(token.encode()).hexdigest()
@@ -88,13 +96,19 @@ def identity(request: Request) -> dict | None:
     return {**public_user(dict(r)), 'csrf': r['csrf']}
 
 
-def _start_session(response: Response, user_id: str) -> None:
+def _client_token(request: Request, token: str) -> dict:
+    """只有小程序（X-Client: miniprogram）才在响应里拿到会话令牌；网页只用 HttpOnly Cookie。"""
+    return {'session': token} if request.headers.get('x-client') == 'miniprogram' else {}
+
+
+def _start_session(response: Response, user_id: str) -> str:
     token = secrets.token_urlsafe(32)
     with db.connect() as c:
         c.execute('DELETE FROM sessions WHERE expires<?', (_now().isoformat(),))
         c.execute('INSERT INTO sessions VALUES(?,?,?,?)', (hashlib.sha256(token.encode()).hexdigest(), user_id,
                   secrets.token_urlsafe(24), (_now() + timedelta(days=SESSION_DAYS)).isoformat()))
     response.set_cookie(COOKIE, token, max_age=SESSION_DAYS * 86400, httponly=True, samesite='lax', secure=secure_cookie)
+    return token
 
 
 def clean_profile(raw: dict) -> dict:
@@ -151,8 +165,7 @@ async def register(request: Request, response: Response):
         first = c.execute('SELECT COUNT(*) FROM users').fetchone()[0] == 0
         c.execute('INSERT INTO users(id, name, pw, admin, profile, created) VALUES(?,?,?,?,?,?)', (uid, name, _hash(password), int(first),
                   json.dumps(clean_profile(body.get('profile') or {}), ensure_ascii=False), _now().isoformat()))
-    _start_session(response, uid)
-    return {'ok': True}
+    return {'ok': True, **_client_token(request, _start_session(response, uid))}
 
 
 @router.post('/login')
@@ -162,8 +175,7 @@ async def login(request: Request, response: Response):
         r = c.execute('SELECT * FROM users WHERE name=?', (str(body.get('name', '')).strip(),)).fetchone()
     if not r or not _verify(str(body.get('password', '')), r['pw']):
         raise HTTPException(400, '用户名或密码不正确')
-    _start_session(response, r['id'])
-    return {'ok': True}
+    return {'ok': True, **_client_token(request, _start_session(response, r['id']))}
 
 
 # ---------- 校园统一身份认证 ----------
@@ -223,12 +235,11 @@ async def campus_login(request: Request, response: Response):
     uid = _campus_user(student_id, res['owner'], current)
     campus.link(uid, student_id, res['owner'], res['cookies'])
     suggest_profile(uid, college=res['owner'].get('college', ''))
-    if not current:
-        _start_session(response, uid)
+    session = _start_session(response, uid) if not current else ''
     kernel = getattr(request.app.state, 'kernel', None)
     if kernel:  # 事件驱动：门户通知、课表、网费各自订阅，登录接口不关心谁在用
         asyncio.create_task(kernel.bus.publish('campus.linked', {'user_id': uid}))
-    return {'ok': True, 'name': res['owner'].get('name', '')}
+    return {'ok': True, 'name': res['owner'].get('name', ''), **(_client_token(request, session) if session else {})}
 
 
 @router.get('/campus/status')
@@ -247,7 +258,7 @@ async def campus_unlink(request: Request):
 
 @router.post('/logout')
 async def logout(request: Request, response: Response):
-    token = request.cookies.get(COOKIE)
+    token = session_token(request)
     if token:
         with db.connect() as c:
             c.execute('DELETE FROM sessions WHERE token=?', (hashlib.sha256(token.encode()).hexdigest(),))

@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/notices/notices",
+    "pages/schedule/schedule",
+    "pages/life/life",
+    "pages/papers/papers",
+    "pages/paper/paper",
+    "pages/agent/agent",
+    "pages/notice/notice",
+    "pages/me/me",
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarTitleText": "民大智学舱",
+    "navigationBarBackgroundColor": "#3445c4",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f5fa",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7b8299",
+    "selectedColor": "#3445c4",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {"pagePath": "pages/index/index", "text": "首页"},
+      {"pagePath": "pages/notices/notices", "text": "通知"},
+      {"pagePath": "pages/papers/papers", "text": "论文"},
+      {"pagePath": "pages/life/life", "text": "生活舱"},
+      {"pagePath": "pages/agent/agent", "text": "智能体"}
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

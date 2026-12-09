@@ -2,7 +2,7 @@
 
     python -m server.main            # 默认 http://127.0.0.1:8780
 
-按 XUEBAN_MODULES 装配模块；每个模块都是 server/modules/<id> 下的一个包，导出 create() -> Module。
+按 STUDYPOD_MODULES 装配模块；每个模块都是 server/modules/<id> 下的一个包，导出 create() -> Module。
 """
 from __future__ import annotations
 
@@ -22,8 +22,21 @@ from .kernel.config import PLATFORM_NAME, ROOT, Settings
 from .kernel.llm import LLM
 from .kernel.module import Kernel
 
-log = logging.getLogger('xueban')
+log = logging.getLogger('studypod')
 PUBLIC_API = {'/api/auth/session', '/api/auth/login', '/api/auth/register', '/api/auth/campus', '/api/platform'}
+
+
+class MethodOverride:
+    """微信小程序的 wx.request 不支持 PATCH：用 POST + X-HTTP-Method-Override: PATCH 代替（只认 PATCH，CSRF 校验照常）。"""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] == 'http' and scope['method'] == 'POST' and \
+                dict(scope.get('headers') or []).get(b'x-http-method-override', b'').upper() == b'PATCH':
+            scope = dict(scope, method='PATCH')
+        await self.app(scope, receive, send)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -76,6 +89,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if path.startswith('/api'):
             response.headers.setdefault('Cache-Control', 'no-store')
         return response
+
+    app.add_middleware(MethodOverride)
 
     @app.exception_handler(ValueError)
     async def value_error(request: Request, exc: ValueError):

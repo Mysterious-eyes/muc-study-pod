@@ -1,0 +1,41 @@
+<view class="page" wx:if="{{n}}">
+  <view class="card">
+    <view class="faint">{{n.dept || n.source_name}} · {{n.published || '日期待补充'}}</view>
+    <view class="h">{{n.title}}</view>
+    <view class="row wrap">
+      <text wx:if="{{n.dueText}}" class="badge red">{{n.dueText}}</text>
+      <text wx:if="{{n.eventText}}" class="badge blue">{{n.eventText}}</text>
+    </view>
+    <view class="row gap acts">
+      <button wx:if="{{canSchedule}}" class="btn small {{scheduled ? 'primary' : ''}}" bindtap="toggleSchedule">{{scheduled ? '已加入日程' : '加入日程'}}</button>
+      <button class="btn small {{n.starred ? 'primary' : ''}}" bindtap="star">{{n.starred ? '已收藏' : '收藏'}}</button>
+      <button class="btn small" bindtap="copyLink">复制原文链接</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">为什么{{n.for_me ? '推荐给你' : '被过滤'}}？相关度 {{n.score}}</view>
+    <view class="why">
+      <view class="wrow"><text>基础分</text><text class="b">50</text></view>
+      <view wx:for="{{reasons}}" wx:key="index" class="wrow {{item.kind === 'llm' ? 'llm' : ''}}">
+        <text class="wtext">{{item.text}}</text><text class="{{item.cls}}">{{item.sign}}</text>
+      </view>
+      <view class="wrow total"><text>合计（≥ 55 且非教职工通知会推荐给你）</text><text class="b">{{n.score}}</text></view>
+    </view>
+    <view class="row gap">
+      <button class="btn small {{n.feedback === 'useful' ? 'primary' : ''}}" data-v="useful" bindtap="feedback">有用</button>
+      <button class="btn small {{n.feedback === 'irrelevant' ? 'primary' : ''}}" data-v="irrelevant" bindtap="feedback">与我无关</button>
+    </view>
+  </view>
+
+  <view wx:if="{{summary || llm}}" class="card">
+    <view class="card-title">AI 要点</view>
+    <view wx:if="{{summary}}" class="pre">{{summary}}</view>
+    <button wx:else class="btn small" bindtap="aiSummary" disabled="{{busy}}">{{busy ? '生成中…' : '生成要点（谁、做什么、何时截止）'}}</button>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{!paragraphs.length}}" class="muted">正文需要到原网页查看（可能是公众号文章或外部链接），可以复制原文链接在浏览器打开。</view>
+    <view wx:for="{{paragraphs}}" wx:key="index" class="para">{{item}}</view>
+  </view>
+</view>

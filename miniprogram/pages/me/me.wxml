@@ -1,0 +1,42 @@
+<view class="page" wx:if="{{user}}">
+  <view class="card row">
+    <view class="avatar">{{user.display ? user.display[0] : '我'}}</view>
+    <view class="flex">
+      <view class="name">{{user.display || user.name}}</view>
+      <view class="faint">{{profile.level || ''}} {{profile.campus ? profile.campus + '校区' : ''}} {{profile.college || ''}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">校园账号</text>
+      <text wx:if="{{account}}" class="badge {{account.status === 'ok' ? 'green' : 'amber'}}">{{account.status === 'ok' ? '已连接' : '登录已过期'}}</text></view>
+    <view wx:if="{{account}}" class="muted">学号 {{account.student_id}} · {{account.college || '—'}} · 最近访问学校系统 {{account.checked || '—'}}</view>
+    <view wx:else class="muted">还没有绑定。用学号登录后，可以读取门户通知、课表、网费、电量和校园卡。</view>
+    <button class="btn small top-gap" bindtap="relogin">{{account ? '重新登录' : '用学号登录'}}</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">身份与偏好</view>
+    <view class="faint">只用于给通知打分排序</view>
+    <view class="row gap top-gap">
+      <picker range="{{levels}}" value="{{levelIndex}}" bindchange="onLevel" class="flex"><view class="input center">{{profile.level || '身份'}}</view></picker>
+      <picker range="{{campuses}}" value="{{campusIndex}}" bindchange="onCampus" class="flex"><view class="input center">{{profile.campus || '校区'}}</view></picker>
+    </view>
+    <input class="input" value="{{profile.grade}}" data-field="grade" bindinput="onField" type="number" placeholder="入学年份，如 2026"/>
+    <input class="input" value="{{profile.college}}" data-field="college" bindinput="onField" placeholder="学院"/>
+    <button class="btn primary block" bindtap="save">保存</button>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">提醒{{unread ? ' · ' + unread + ' 条未读' : ''}}</text>
+      <text wx:if="{{unread}}" class="faint" bindtap="readAll">全部已读</text></view>
+    <view wx:if="{{!notes.length}}" class="muted">还没有提醒。新通知、电量不足、校园卡余额不足都会出现在这里。</view>
+    <view wx:for="{{notes}}" wx:key="id" class="note {{item.read ? '' : 'unread'}}">
+      <view class="t">{{item.title}}</view>
+      <view class="faint pre">{{item.body}}</view>
+      <view class="faint">{{item.when}}</view>
+    </view>
+  </view>
+
+  <button class="btn block" bindtap="logout">退出登录</button>
+</view>

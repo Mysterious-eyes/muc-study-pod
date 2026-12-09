@@ -46,8 +46,8 @@ export default function App() {
     const back = () => setRoute(current());
     const lost = () => setUser(null);
     window.addEventListener('popstate', back);
-    window.addEventListener('xueban:unauthorized', lost);
-    return () => { window.removeEventListener('popstate', back); window.removeEventListener('xueban:unauthorized', lost); };
+    window.addEventListener('studypod:unauthorized', lost);
+    return () => { window.removeEventListener('popstate', back); window.removeEventListener('studypod:unauthorized', lost); };
   }, []);
   useEffect(() => {
     if (user) api('/notices?limit=1').then(f => setCounts(f.counts)).catch(() => {});
@@ -60,48 +60,48 @@ export default function App() {
     window.scrollTo({top: 0});
   };
 
-  if (user === undefined) return <div className="xb-splash"><Logo size={44}/><LoaderCircle className="xb-spin"/></div>;
+  if (user === undefined) return <div className="sp-splash"><Logo size={44}/><LoaderCircle className="sp-spin"/></div>;
   if (!user) return <Login onDone={refresh}/>;
 
   const enabled = new Set(platform?.modules.map(m => m.id));
   const items = NAV.filter(n => !n.module || enabled.has(n.module));
   const papers = platform?.modules.find(m => m.id === 'papers');
 
-  return <div className={'xb-app' + (route === '/papers' ? ' is-papers' : '') + (route === '/agent' ? ' is-agent' : '')}>
-    <aside className="xb-sidebar">
-      <div className="xb-brand-row">
-        <a className="xb-brand" href="/" onClick={e => { e.preventDefault(); nav('/'); }}>
+  return <div className={'sp-app' + (route === '/papers' ? ' is-papers' : '') + (route === '/agent' ? ' is-agent' : '')}>
+    <aside className="sp-sidebar">
+      <div className="sp-brand-row">
+        <a className="sp-brand" href="/" onClick={e => { e.preventDefault(); nav('/'); }}>
           <Logo size={36}/><span><strong>民大智学舱</strong><small>MUC STUDY POD</small></span>
         </a>
         {enabled.has('alerts') && <Bell nav={nav}/>}
       </div>
-      <nav className="xb-nav">
+      <nav className="sp-nav">
         {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''}
           aria-current={route === n.path ? 'page' : undefined} onClick={e => { e.preventDefault(); nav(n.path); }}>
           <n.icon size={19}/><span>{n.label}</span>
           {n.path === '/notices' && counts ? <em title="为你筛选出的通知">{counts.for_me}</em> : null}
         </a>)}
       </nav>
-      <a className={'xb-me' + (route === '/me' ? ' active' : '')} href="/me" onClick={e => { e.preventDefault(); nav('/me'); }}>
-        <span className="xb-avatar">{user.display.slice(0, 1)}</span>
+      <a className={'sp-me' + (route === '/me' ? ' active' : '')} href="/me" onClick={e => { e.preventDefault(); nav('/me'); }}>
+        <span className="sp-avatar">{user.display.slice(0, 1)}</span>
         <span><strong>{user.display}</strong><small>{user.campus === 'expired' ? '校园账号登录已过期' : profileText(user.profile) || '完善画像，推荐更准'}</small></span>
       </a>
-      <p className="xb-disclaimer">非官方学生项目 · 信息以学校官网为准</p>
+      <p className="sp-disclaimer">非官方学生项目 · 信息以学校官网为准</p>
     </aside>
 
-    <main className="xb-main">
+    <main className="sp-main">
       {route === '/' && <Home user={user} nav={nav} platform={platform} bell={enabled.has('alerts') ? <Bell nav={nav} light/> : null}/>}
       {route === '/notices' && <Notices user={user} llm={!!platform?.llm.available} canSchedule={enabled.has('schedule')}/>}
       {route === '/schedule' && <Schedule user={user} nav={nav}/>}
       {route === '/life' && <Life nav={nav}/>}
-      {route === '/papers' && papers && <Suspense fallback={<div className="xb-loading"><LoaderCircle className="xb-spin"/>正在加载论文研读…</div>}>
+      {route === '/papers' && papers && <Suspense fallback={<div className="sp-loading"><LoaderCircle className="sp-spin"/>正在加载论文研读…</div>}>
         <Papers user={user} apiBase={papers.apiBase || '/api/papernest'} onLost={() => setUser(null)}/>
       </Suspense>}
       {route === '/agent' && <Agent user={user} nav={nav}/>}
       {route === '/me' && <Me user={user} platform={platform} onChange={refresh} onLogout={async () => { await api('/auth/logout', 'POST'); await refresh(); nav('/'); }}/>}
     </main>
 
-    <nav className="xb-tabbar" aria-label="主导航">
+    <nav className="sp-tabbar" aria-label="主导航">
       {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''} onClick={e => { e.preventDefault(); nav(n.path); }}>
         <n.icon size={21}/><span>{n.short}</span>
       </a>)}

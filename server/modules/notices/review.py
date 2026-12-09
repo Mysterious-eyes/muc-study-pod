@@ -21,7 +21,7 @@ from server.kernel.llm import LLMError
 
 from .sources import BY_ID
 
-log = logging.getLogger('xueban.notices.review')
+log = logging.getLogger('studypod.notices.review')
 BAND = (30, 75)        # 规则分落在这个区间才复核（太高、太低的规则已经很有把握）
 WEIGHT = 0.6           # 模型意见的权重
 LIMIT = 25             # 单条最多修正的分数

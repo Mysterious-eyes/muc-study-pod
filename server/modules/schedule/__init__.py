@@ -255,14 +255,14 @@ async def calendar(request: Request):
         else:
             nxt = (date.fromisoformat(i['due']) + timedelta(days=1)).isoformat().replace('-', '')
             start, end = f'DTSTART;VALUE=DATE:{d}', f'DTEND;VALUE=DATE:{nxt}'
-        lines += ['BEGIN:VEVENT', f'UID:{i["id"]}@xueban', f'DTSTAMP:{stamp}', start, end,
+        lines += ['BEGIN:VEVENT', f'UID:{i["id"]}@studypod', f'DTSTAMP:{stamp}', start, end,
                   'SUMMARY:' + _ics_escape(f'[{KINDS.get(i["kind"], "待办")}] {i["title"]}')[:220]]
         if i['url']:
             lines.append(f'URL:{i["url"]}')
         lines += ['BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + _ics_escape(i['title'])[:120], 'END:VALARM', 'END:VEVENT']
     lines.append('END:VCALENDAR')
     return Response('\r\n'.join(lines) + '\r\n', media_type='text/calendar; charset=utf-8',
-                    headers={'Content-Disposition': 'attachment; filename="xueban-schedule.ics"'})
+                    headers={'Content-Disposition': 'attachment; filename="studypod-schedule.ics"'})
 
 
 # ---------- 智能体工具 ----------

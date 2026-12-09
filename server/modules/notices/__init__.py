@@ -17,7 +17,7 @@ from . import crawler, portal, review, store
 from .classify import TAGS, classify, find_times
 from .sources import OFFICIAL_LINKS, PORTAL_SOURCES, SOURCES
 
-log = logging.getLogger('xueban.notices')
+log = logging.getLogger('studypod.notices')
 
 _kernel: Kernel | None = None
 _task: asyncio.Task | None = None
@@ -61,13 +61,13 @@ async def calendar(request: Request):
         day = d['due'].replace('-', '')
         nxt = (date.fromisoformat(d['due']) + timedelta(days=1)).isoformat().replace('-', '')
         title = ('截止：' if d['due_kind'] == 'deadline' else '活动：') + d['title']
-        lines += ['BEGIN:VEVENT', f'UID:{d["id"]}-{d["due_kind"]}@xueban', f'DTSTAMP:{stamp}',
+        lines += ['BEGIN:VEVENT', f'UID:{d["id"]}-{d["due_kind"]}@studypod', f'DTSTAMP:{stamp}',
                   f'DTSTART;VALUE=DATE:{day}', f'DTEND;VALUE=DATE:{nxt}',
                   'SUMMARY:' + title.replace(',', '\\,').replace(';', '\\;')[:200], f'URL:{d["url"]}',
                   'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:明天截止', 'END:VALARM', 'END:VEVENT']
     lines.append('END:VCALENDAR')
     return Response('\r\n'.join(lines) + '\r\n', media_type='text/calendar; charset=utf-8',
-                    headers={'Content-Disposition': 'attachment; filename="xueban-deadlines.ics"'})
+                    headers={'Content-Disposition': 'attachment; filename="studypod-deadlines.ics"'})
 
 
 @router.get('/{notice_id}')
@@ -136,7 +136,7 @@ async def run_review(request: Request):
     if not _user(request).get('admin'):
         raise HTTPException(403, '只有管理员可以手动触发复核')
     if not _kernel or not _kernel.llm.available:
-        raise HTTPException(400, '还没有配置大模型：在项目根目录的 .env 里填写 XUEBAN_LLM_* 后重启')
+        raise HTTPException(400, '还没有配置大模型：在项目根目录的 .env 里填写 STUDYPOD_LLM_* 后重启')
     return {**await review.run(_kernel.llm), **review.stats()}
 
 

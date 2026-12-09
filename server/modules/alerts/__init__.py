@@ -4,7 +4,7 @@
 与这些模块之间没有 import 依赖。
 渠道：
 - 站内通知（默认开启，铃铛里查看）
-- 邮件：部署者配置 SMTP（XUEBAN_SMTP_*）后，学生填自己的邮箱即可
+- 邮件：部署者配置 SMTP（STUDYPOD_SMTP_*）后，学生填自己的邮箱即可
 - 企业微信群机器人：学生自己在群里添加机器人，把 webhook 地址填进来（只允许 qyapi.weixin.qq.com）
 每轮抓取对每位同学最多发一条汇总，避免刷屏。
 """
@@ -27,11 +27,11 @@ from fastapi import APIRouter, HTTPException, Request
 from server.kernel import auth, campus, db
 from server.kernel.module import Kernel, Module
 
-log = logging.getLogger('xueban.alerts')
+log = logging.getLogger('studypod.alerts')
 router = APIRouter(prefix='/api/alerts')
 DEFAULT_RULE = {'tags': [], 'keywords': [], 'min_score': 70, 'email': '', 'wecom': '', 'enabled': True}
 WECOM_HOST = 'qyapi.weixin.qq.com'
-SMTP = {k: os.environ.get('XUEBAN_SMTP_' + k.upper(), '') for k in ('host', 'port', 'user', 'password', 'sender')}
+SMTP = {k: os.environ.get('STUDYPOD_SMTP_' + k.upper(), '') for k in ('host', 'port', 'user', 'password', 'sender')}
 _kernel: Kernel | None = None
 
 

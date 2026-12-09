@@ -1,0 +1,70 @@
+<view class="page" wx:if="{{p}}">
+  <view class="card">
+    <view class="row wrap meta">
+      <text class="badge {{p.pill === '经典精选' ? 'amber' : 'blue'}}">{{p.pill}}</text><text class="faint">{{p.date}}</text>
+      <text wx:if="{{p.pdf}}" class="badge green">PDF 已保存 · {{p.pages}} 页</text>
+    </view>
+    <view class="h">{{p.title}}</view>
+    <view class="muted">{{p.authors}}</view>
+    <view wx:if="{{p.venue}}" class="faint">{{p.venue}}</view>
+    <view class="row wrap status"><text wx:for="{{statuses}}" wx:key="*this" class="chip {{p.status === item ? 'on' : ''}}" data-s="{{item}}" bindtap="setStatus">{{item}}</text></view>
+    <view class="row gap wrap">
+      <button wx:if="{{p.pdf}}" class="btn small primary" bindtap="openPdf" disabled="{{!!busy}}">{{busy === 'pdf' ? '下载中…' : '阅读 PDF'}}</button>
+      <button wx:elif="{{p.canFetch}}" class="btn small primary" bindtap="fetchPdf" disabled="{{!!busy}}">{{busy === 'fetch' ? '获取中…' : '获取全文 PDF'}}</button>
+      <button class="btn small {{p.saved ? 'primary' : ''}}" bindtap="toggleSave" disabled="{{!!busy}}">{{p.saved ? '已收藏' : '收藏'}}</button>
+      <button wx:if="{{p.url}}" class="btn small" bindtap="copyLink">复制链接</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">AI 解读</text><text wx:if="{{!llm}}" class="faint">管理员未配置模型</text></view>
+    <view wx:if="{{summaryHtml}}" class="ai"><view class="label">概览 · {{summaryMeta}}</view><rich-text nodes="{{summaryHtml}}"></rich-text></view>
+    <view wx:if="{{deepHtml}}" class="ai"><view class="label">全文解读 · {{deepMeta}}</view><rich-text nodes="{{deepHtml}}"></rich-text></view>
+    <view class="row gap">
+      <button class="btn small" bindtap="summary" disabled="{{!!busy || !llm}}">{{busy === 'summary' ? '生成中…' : summaryHtml ? '重新生成概览' : '生成概览'}}</button>
+      <button class="btn small" bindtap="deep" disabled="{{!!busy || !llm || !p.pdf}}">{{busy === 'deep' ? '解读中，约半分钟…' : deepHtml ? '重新深入解读' : '深入解读'}}</button>
+    </view>
+    <view wx:if="{{!p.pdf}}" class="faint hint">深入解读需要先保存 PDF 全文。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">摘要</text>
+      <text wx:if="{{p.abstract && llm && !zh}}" class="link" bindtap="translateAbstract">{{busy === 'zh' ? '翻译中…' : '中文摘要 ›'}}</text>
+    </view>
+    <view wx:if="{{zh}}" class="zh"><view class="b">{{zh.brief}}</view><view class="para">{{zh.translation}}</view><view class="divider"></view></view>
+    <view wx:if="{{p.curation}}" class="para cur">{{p.curation}}</view>
+    <view class="para">{{p.abstract || '来源未提供摘要。'}}</view>
+    <view class="row wrap"><text wx:for="{{p.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">问这篇论文</view>
+    <view wx:for="{{answers}}" wx:key="index" class="qa">
+      <view class="q">{{item.q}}</view>
+      <rich-text nodes="{{item.html}}"></rich-text>
+      <view class="faint">依据：{{item.basis}}</view>
+    </view>
+    <input class="input" value="{{question}}" bindinput="onQuestion" confirm-type="send" bindconfirm="ask" placeholder="比如：这篇论文的核心方法是什么？" disabled="{{!llm}}"/>
+    <view class="row gap">
+      <button class="btn small primary" bindtap="ask" disabled="{{!!busy || !llm}}">{{busy === 'ask' ? '思考中…' : '提问'}}</button>
+      <button class="btn small" bindtap="concepts" disabled="{{!!busy || !llm}}">需要哪些前置知识</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">我的笔记</text><text class="faint">{{notes.length}} 条 · 长按删除</text></view>
+    <view wx:for="{{notes}}" wx:key="id" class="note" data-id="{{item.id}}" bindlongpress="removeNote">
+      <view wx:if="{{item.quote}}" class="quote">{{item.quote}}</view>
+      <view wx:if="{{item.area}}" class="faint">［框选的图表或公式，请在网页版查看］</view>
+      <view wx:if="{{item.text}}">{{item.text}}</view>
+      <view class="faint">{{item.page ? '第 ' + item.page + ' 页 · ' : ''}}{{item.when}}</view>
+    </view>
+    <textarea class="area" value="{{noteText}}" bindinput="onNote" placeholder="记下想法、摘录或待办" maxlength="2000" auto-height/>
+    <view class="row gap">
+      <input class="input page-in" type="number" value="{{notePage}}" bindinput="onNotePage" placeholder="页码"/>
+      <button class="btn small primary" bindtap="addNote" disabled="{{!noteText || !!busy}}">保存笔记</button>
+    </view>
+  </view>
+  <view class="faint center">划词翻译、框选摘录和专题导图请在网页版的阅读器里使用。</view>
+</view>

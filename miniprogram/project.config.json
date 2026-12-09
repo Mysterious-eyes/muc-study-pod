@@ -1,0 +1,16 @@
+{
+  "description": "民大智学舱 · 微信小程序",
+  "projectname": "muc-study-pod",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "showShadowRootInWxmlPanel": true
+  },
+  "condition": {}
+}

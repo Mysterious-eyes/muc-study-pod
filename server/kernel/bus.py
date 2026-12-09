@@ -14,7 +14,7 @@ import logging
 from collections import defaultdict
 from typing import Awaitable, Callable
 
-log = logging.getLogger('xueban.bus')
+log = logging.getLogger('studypod.bus')
 Handler = Callable[[dict], Awaitable[None]]
 
 

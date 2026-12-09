@@ -1,16 +1,16 @@
 """平台端到端测试：不联网，用 tests/fixtures 里保存的学校网页。
 
-    ~/.venvs/minda-xueban/bin/python -m pytest -q tests
+    ~/.venvs/muc-study-pod/bin/python -m pytest -q tests
 """
 import os
 import tempfile
 from pathlib import Path
 
-os.environ['XUEBAN_DATA'] = tempfile.mkdtemp(prefix='xueban-tests-')
-os.environ['XUEBAN_CRAWL_ON_START'] = '0'
-os.environ['XUEBAN_CRAWL_MINUTES'] = '0'
-os.environ.pop('XUEBAN_LLM_API_KEY', None)
-os.environ['XUEBAN_DOTENV'] = '0'
+os.environ['STUDYPOD_DATA'] = tempfile.mkdtemp(prefix='studypod-tests-')
+os.environ['STUDYPOD_CRAWL_ON_START'] = '0'
+os.environ['STUDYPOD_CRAWL_MINUTES'] = '0'
+os.environ.pop('STUDYPOD_LLM_API_KEY', None)
+os.environ['STUDYPOD_DOTENV'] = '0'
 
 import pytest
 from fastapi.testclient import TestClient
@@ -253,3 +253,32 @@ def test_knowledge_upload_is_admin_only(client):
     other.post('/api/auth/register', json={'name': '普通同学', 'password': 'password123'}, headers={'X-Hub-Token': t})
     other.headers['X-Hub-Token'] = other.get('/api/auth/session').json()['token']
     assert other.post('/api/knowledge/docs', files={'file': ('x.txt', '内容'.encode() * 20)}).status_code == 403
+
+
+def test_miniprogram_token_session(client):
+    """小程序不带 Cookie：登录时带 X-Client: miniprogram 拿会话令牌，之后用 Bearer；网页登录不返回令牌。"""
+    mp = TestClient(client.app)
+    public = mp.get('/api/auth/session').json()['token']
+    r = mp.post('/api/auth/register', json={'name': '小程序同学', 'password': 'password123'},
+                headers={'X-Hub-Token': public, 'X-Client': 'miniprogram'}).json()
+    assert r['ok'] and len(r['session']) > 20
+    mp.cookies.clear()  # 小程序没有 Cookie
+    auth = {'Authorization': 'Bearer ' + r['session']}
+    s = mp.get('/api/auth/session', headers=auth).json()
+    assert s['user']['name'] == '小程序同学'
+    assert mp.get('/api/notices?limit=1', headers=auth).status_code == 200
+    assert mp.post('/api/schedule', json={'title': '小程序待办', 'due': _future(2)}, headers=auth).status_code == 403  # 没带 CSRF
+    ok = mp.post('/api/schedule', json={'title': '小程序待办', 'due': _future(2)}, headers={**auth, 'X-Hub-Token': s['token']})
+    assert ok.status_code == 200
+    assert mp.get('/api/auth/session', headers={'Authorization': 'Bearer wrong'}).json()['user'] is None
+    item = ok.json()
+    done = mp.post('/api/schedule/' + item['id'], json={'done': True},  # wx.request 没有 PATCH，用 POST 加改写头
+                   headers={**auth, 'X-Hub-Token': s['token'], 'X-HTTP-Method-Override': 'PATCH'})
+    assert done.status_code == 200, done.text
+    assert mp.post('/api/schedule/' + item['id'], json={'done': False},
+                   headers={**auth, 'X-HTTP-Method-Override': 'PATCH'}).status_code == 403  # 改写后仍要 CSRF
+    web = TestClient(client.app)
+    t = web.get('/api/auth/session').json()['token']
+    assert 'session' not in web.post('/api/auth/login', json={'name': '小程序同学', 'password': 'password123'}, headers={'X-Hub-Token': t}).json()
+    assert mp.post('/api/auth/logout', headers={**auth, 'X-Hub-Token': s['token']}).json()['ok']
+    assert mp.get('/api/auth/session', headers=auth).json()['user'] is None  # 退出后令牌作废

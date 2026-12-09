@@ -1,0 +1,24 @@
+<view class="wrap">
+  <scroll-view scroll-y class="list" scroll-into-view="{{bottom}}" scroll-with-animation>
+    <view wx:if="{{!msgs.length}}" class="intro">
+      <view class="h">你好，想了解什么？</view>
+      <view class="muted">我会调用通知、日程、生活舱、论文等模块回答，答案都来自真实数据。{{mode ? '当前模型：' + mode : '离线规则模式'}}</view>
+      <view class="sugs"><text wx:for="{{suggestions}}" wx:key="*this" class="chip" data-q="{{item}}" bindtap="pick">{{item}}</text></view>
+    </view>
+    <view wx:for="{{msgs}}" wx:key="index" class="msg {{item.role}}">
+      <view wx:if="{{item.role === 'user'}}" class="bubble user">{{item.content}}</view>
+      <view wx:else class="bubble bot">
+        <rich-text nodes="{{item.html}}"></rich-text>
+        <view wx:if="{{item.tools}}" class="tools">调用了：{{item.tools}}</view>
+        <view wx:if="{{item.note}}" class="tools">{{item.note}}</view>
+      </view>
+    </view>
+    <view wx:if="{{busy}}" class="msg"><view class="bubble bot faint">正在查询…</view></view>
+    <view id="end" class="end"></view>
+  </scroll-view>
+  <view class="bar">
+    <text wx:if="{{msgs.length}}" class="clear" bindtap="clear">清空</text>
+    <input class="in" value="{{input}}" bindinput="onInput" confirm-type="send" bindconfirm="send" placeholder="问通知、课表、网费、论文…" cursor-spacing="20"/>
+    <button class="btn small primary" bindtap="send" disabled="{{busy}}">发送</button>
+  </view>
+</view>

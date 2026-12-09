@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="tabs">
+    <view wx:for="{{views}}" wx:key="id" class="tab {{view === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setView">{{item.label}}</view>
+  </view>
+  <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+  <block wx:if="{{view !== 'library'}}">
+    <picker wx:if="{{multiDir}}" range="{{dirNames}}" value="{{dirIndex}}" bindchange="pickDirection">
+      <view class="dir">研究方向：<text class="b">{{dirNames[dirIndex]}}</text> ▾</view>
+    </picker>
+    <view wx:elif="{{dirNames.length}}" class="dir">研究方向：<text class="b">{{dirNames[0]}}</text></view>
+    <view wx:else class="card muted">还没有研究方向。请先在网页版“论文研读”里选一个方向（如“检索增强生成”），之后每天会按方向推荐论文。</view>
+  </block>
+  <view wx:if="{{view === 'today' && daily}}" class="faint daily">{{daily}}</view>
+  <view wx:if="{{modes.length}}" class="row wrap"><text wx:for="{{modes}}" wx:key="id" class="chip {{mode === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setMode">{{item.label}}</text></view>
+
+  <block wx:if="{{view === 'library'}}">
+    <input class="input" confirm-type="search" bindconfirm="onSearch" placeholder="搜索标题、摘要、作者和笔记"/>
+    <view class="row wrap"><text wx:for="{{statuses}}" wx:key="*this" class="chip {{status === item ? 'on' : ''}}" data-s="{{item}}" bindtap="setStatus">{{item || '全部'}}</text></view>
+  </block>
+
+  <view wx:if="{{loading && !items.length}}" class="empty">正在整理…</view>
+  <view wx:elif="{{!items.length && emptyText}}" class="empty">{{emptyText}}</view>
+  <view wx:for="{{items}}" wx:key="id" class="card paper {{item.excluded ? 'dim' : ''}}" data-id="{{item.id}}" bindtap="open">
+    <view class="row wrap meta">
+      <text class="badge {{item.pill === '经典精选' ? 'amber' : 'blue'}}">{{item.pill}}</text>
+      <text wx:if="{{item.rank}}" class="badge amber">{{item.rank}}</text>
+      <text class="faint">{{item.date}}</text>
+      <text wx:if="{{item.pdf}}" class="badge green">PDF 已保存</text>
+      <text wx:if="{{item.status}}" class="badge gray">{{item.status}}</text>
+    </view>
+    <view class="title">{{item.title}}</view>
+    <view class="faint">{{item.authors}}</view>
+    <view class="abs"><text wx:if="{{item.ai}}" class="tag ai">AI 概览</text>{{item.text}}</view>
+    <view wx:if="{{item.reason}}" class="reason {{item.excluded ? 'ex' : ''}}"><text class="b">{{item.reasonLabel}}</text> {{item.reason}}</view>
+    <view class="row between foot">
+      <view class="tags"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag">{{t}}</text></view>
+      <view class="row gap">
+        <button class="btn small {{item.saved ? 'primary' : ''}}" data-i="{{index}}" catchtap="save">{{item.saved ? '已收藏' : '收藏'}}</button>
+        <button class="btn small" data-i="{{index}}" catchtap="later">稍后读</button>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{view === 'today' && items.length}}" class="faint center">推荐依据不等同于质量保证。</view>
+</view>

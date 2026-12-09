@@ -128,7 +128,7 @@ class FakeSchool:
             t = parse_qs(request.content.decode())['type'][0]
             rows = {
                 '32': [{'notice_id': 900001, 'notice_title': '关于举办2026年冬季长跑比赛的通知', 'notice_source': 0,
-                        'notice_content': '<p>各位同学：</p><p>学校将举办冬季长跑比赛，报名截止时间为2026年12月20日。</p>',
+                        'notice_content': '<p>各位同学：</p><p>学校将举办冬季长跑比赛，报名截止时间为2026年12月20日。比赛在丰台校区田径场举行，以学院为单位组队报名。</p>',
                         'notice_release_time': '2026-12-08 12:54', 'organization_name': '体育学院', 'notice_stick': 0}],
                 '5': [{'notice_id': 900002, 'notice_title': '关于2027年个人所得税专项附加扣除信息确认提示', 'notice_source': 0,
                        'notice_content': '<p>各位老师：</p><p>2027年度个人所得税专项附加扣除信息确认已经开始，请教职工登录个税APP确认。</p>',

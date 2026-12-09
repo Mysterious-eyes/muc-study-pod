@@ -36,6 +36,9 @@ def init() -> None:
         CREATE TABLE IF NOT EXISTS kb_chunks(id INTEGER PRIMARY KEY AUTOINCREMENT, doc_id TEXT REFERENCES kb_docs(id) ON DELETE CASCADE,
           idx INTEGER, text TEXT);
         ''')
+        if 'restricted' not in {r[1] for r in c.execute('PRAGMA table_info(kb_docs)')}:
+            # 1 = 信息门户里登录才能看的通知：照样收录，但只有绑定了校园账号的同学检索时才会用到
+            c.execute('ALTER TABLE kb_docs ADD COLUMN restricted INTEGER DEFAULT 0')
 
 
 def tokens(text: str) -> list[str]:
@@ -61,7 +64,7 @@ def chunk(text: str, size: int = CHUNK) -> list[str]:
     return [c for c in out if len(c) >= 12]
 
 
-def add_doc(title: str, text: str, kind: str, url: str = '', ref: str = '', published: str = '') -> str | None:
+def add_doc(title: str, text: str, kind: str, url: str = '', ref: str = '', published: str = '', restricted: bool = False) -> str | None:
     global _index
     parts = chunk(text)
     if not parts:
@@ -70,8 +73,9 @@ def add_doc(title: str, text: str, kind: str, url: str = '', ref: str = '', publ
     with db.connect() as c:
         if ref and c.execute('SELECT 1 FROM kb_docs WHERE ref=?', (ref,)).fetchone():
             return None
-        c.execute('INSERT INTO kb_docs VALUES(?,?,?,?,?,?,?,?)', (did, title[:200], kind, url, ref, published, len(parts),
-                                                                datetime.now(timezone.utc).isoformat(timespec='seconds')))
+        c.execute('INSERT INTO kb_docs(id, title, kind, url, ref, published, chunks, created, restricted) VALUES(?,?,?,?,?,?,?,?,?)',
+                  (did, title[:200], kind, url, ref, published, len(parts), datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                   int(restricted)))
         c.executemany('INSERT INTO kb_chunks(doc_id, idx, text) VALUES(?,?,?)', [(did, i, p) for i, p in enumerate(parts)])
     _index = None
     return did
@@ -79,7 +83,7 @@ def add_doc(title: str, text: str, kind: str, url: str = '', ref: str = '', publ
 
 def _build() -> dict:
     with db.connect() as c:
-        rows = [dict(r) for r in c.execute('''SELECT k.id, k.text, d.title, d.url, d.kind, d.published, d.id doc_id
+        rows = [dict(r) for r in c.execute('''SELECT k.id, k.text, d.title, d.url, d.kind, d.published, d.id doc_id, d.restricted
                                               FROM kb_chunks k JOIN kb_docs d ON d.id=k.doc_id''')]
     docs = [Counter(tokens(r['title'] + ' ' + r['text'])) for r in rows]
     df: Counter = Counter()
@@ -89,7 +93,8 @@ def _build() -> dict:
     return {'rows': rows, 'docs': docs, 'df': df, 'avg': (sum(lengths) / len(lengths)) if lengths else 1, 'len': lengths}
 
 
-def search(query: str, k: int = 5) -> list[dict]:
+def search(query: str, k: int = 5, campus: bool = False) -> list[dict]:
+    """campus=True 表示提问的同学绑定了校园账号，可以用到门户里登录才能看的通知。"""
     global _index
     if _index is None:
         _index = _build()
@@ -113,6 +118,8 @@ def search(query: str, k: int = 5) -> list[dict]:
     out, per_doc = [], Counter()
     for s, i in scored:
         r = ix['rows'][i]
+        if r.get('restricted') and not campus:
+            continue
         if per_doc[r['doc_id']] >= 2:  # 同一文档最多两段，答案来源更多样
             continue
         per_doc[r['doc_id']] += 1
@@ -148,9 +155,10 @@ def extract_text(name: str, data: bytes) -> str:
 async def on_notices(payload: dict) -> None:
     for n in payload.get('notices') or []:
         body = (n.get('content') or n.get('summary') or '').strip()
-        if n.get('audience') == 'staff' or len(body) < 40 or n.get('restricted'):
-            continue  # 教职工通知、没有正文的、门户登录后才能看的，都不进所有人共享的问答库
-        add_doc(n['title'], n['title'] + '。' + body, 'notice', n.get('url', ''), ref='notice:' + n['id'], published=n.get('published', ''))
+        if n.get('audience') == 'staff' or len(body) < 40:
+            continue  # 教职工通知和没有正文的（公众号链接等）不进问答库
+        add_doc(n['title'], n['title'] + '。' + body, 'notice', n.get('url', ''), ref='notice:' + n['id'],
+                published=n.get('published', ''), restricted=bool(n.get('restricted')))
 
 
 # ---------- 接口 ----------
@@ -160,7 +168,8 @@ async def docs():
         rows = [dict(r) for r in c.execute("SELECT * FROM kb_docs WHERE kind='upload' ORDER BY created DESC")]
         stats = dict(c.execute("SELECT kind, COUNT(*) FROM kb_docs GROUP BY kind").fetchall())
         chunks = c.execute('SELECT COUNT(*) FROM kb_chunks').fetchone()[0]
-    return {'docs': rows, 'stats': {'notices': stats.get('notice', 0), 'uploads': stats.get('upload', 0), 'chunks': chunks}}
+        portal = c.execute("SELECT COUNT(*) FROM kb_docs WHERE kind='notice' AND restricted=1").fetchone()[0]
+    return {'docs': rows, 'stats': {'notices': stats.get('notice', 0), 'portal': portal, 'uploads': stats.get('upload', 0), 'chunks': chunks}}
 
 
 @router.post('/docs')
@@ -191,12 +200,13 @@ async def delete(request: Request, doc_id: str):
 
 
 @router.get('/search')
-async def search_api(q: str, k: int = 5):
-    return {'results': search(q[:100], min(k, 10))}
+async def search_api(request: Request, q: str, k: int = 5):
+    return {'results': search(q[:100], min(k, 10), campus=bool(request.state.user.get('campus')))}
 
 
 async def tool_search(user: dict, query: str, k: int = 5) -> dict:
-    return {'passages': [{key: r[key] for key in ('title', 'text', 'url', 'kind', 'published', 'score')} for r in search(query, min(int(k), 8))]}
+    hits = search(query, min(int(k), 8), campus=bool(user.get('campus')))
+    return {'passages': [{key: r[key] for key in ('title', 'text', 'url', 'kind', 'published', 'score')} for r in hits]}
 
 
 async def startup(kernel: Kernel):
@@ -209,7 +219,7 @@ async def startup(kernel: Kernel):
 def create() -> Module:
     return Module(
         id='knowledge', name='问答知识库', icon='library', order=35,
-        description='通知正文和学生手册等文档切块建索引，问答时检索原文段落并注明出处。',
+        description='通知正文（含信息门户通知，仅绑定校园账号的同学可检索）和学生手册等文档切块建索引，问答时检索原文段落并注明出处。',
         router=router, startup=startup,
         tools=[AgentTool('search_knowledge', '在校园知识库（学校官网通知正文、学生手册、管理办法等）中检索与问题最相关的原文段落，用于回答政策、条件、流程、时间类问题。',
                          {'type': 'object', 'properties': {'query': {'type': 'string', 'description': '问题或关键词'},
