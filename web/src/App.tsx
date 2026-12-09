@@ -88,7 +88,6 @@ export default function App() {
         <span className="sp-avatar">{user.display.slice(0, 1)}</span>
         <span><strong>{user.display}</strong><small>{user.campus === 'expired' ? '校园账号登录已过期' : profileText(user.profile) || '完善画像，推荐更准'}</small></span>
       </a>
-      <p className="sp-disclaimer">非官方学生项目 · 信息以学校官网为准</p>
     </aside>
 
     <main className="sp-main">

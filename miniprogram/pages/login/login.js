@@ -19,6 +19,12 @@ Page({
     wx.setStorageSync('apiBase', v)
     wx.showToast({ title: '已保存', icon: 'success' })
   },
+  resetServer() {
+    // 清掉这台手机上临时填过的地址，回到 config.js 里的服务器
+    wx.removeStorageSync('apiBase')
+    this.setData({ server: API_BASE, error: '' })
+    wx.showToast({ title: '已恢复默认', icon: 'success' })
+  },
   async submitCampus() {
     const { sid, password, captcha, pending } = this.data
     if (!sid.trim() || !password) return this.setData({ error: '请填写学号和统一认证密码' })

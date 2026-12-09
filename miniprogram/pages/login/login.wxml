@@ -39,7 +39,7 @@
     <view wx:if="{{showServer}}" class="row gap">
       <input class="input flex" value="{{server}}" data-field="server" bindinput="onInput" placeholder="https://你的域名"/>
       <button class="btn small" bindtap="saveServer">保存</button>
+      <button class="btn small" bindtap="resetServer">恢复默认</button>
     </view>
   </view>
-  <view class="faint center">非官方学生项目 · 信息以学校官网为准</view>
 </view>

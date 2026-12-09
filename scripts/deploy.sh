@@ -35,6 +35,7 @@ rsync -az --delete --rsync-path="$SUDO rsync" -e "${SSH[*]}" \
   --exclude '.git' --exclude '/data/' --exclude '/.env' --exclude '/.venv/' --exclude 'node_modules/' \
   --exclude '__pycache__/' --exclude '.pytest_cache/' --exclude '/miniprogram/' --exclude '/tests/' \
   --exclude '/papernest/data/' --exclude '/papernest/tests/' --exclude '/papernest/frontend/dist/' \
+  --exclude '/*.zip' --exclude '/*.patch' \
   "$SRC/" "$TARGET:$APP/"
 
 echo "==> 服务器：安装依赖、配置服务"

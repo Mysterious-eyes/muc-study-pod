@@ -42,7 +42,6 @@ export default function Login({onDone}: {onDone: () => Promise<void>}) {
         <h1>把学校的消息、<br/>你的课表和论文，<br/>放在一个地方。</h1>
       </div>
       <ul>{FEATURES.map(f => <li key={f.title}><span><f.icon size={18}/></span><div><strong>{f.title}</strong><p>{f.text}</p></div></li>)}</ul>
-      <p className="sp-login-note">非官方学生项目。通知来自信息门户和学校各部门网站，以原文为准。</p>
     </section>
     <div className="sp-login-pane">
       <section className="sp-login-card">
