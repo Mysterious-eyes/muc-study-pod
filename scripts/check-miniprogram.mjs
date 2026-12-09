@@ -45,6 +45,7 @@ for (const file of walk(MP)) {
     const r = spawnSync(process.execPath, ['--check', file], {encoding: 'utf8'});
     if (r.status) bad.push(`${rel}: 语法错误 ${r.stderr.split('\n').slice(0, 3).join(' ')}`);
     for (const [, req] of readFileSync(file, 'utf8').matchAll(/require\('([^']+)'\)/g)) {
+      if (/config\.local(\.js)?$/.test(req)) continue;  // 可选的本机配置（不进仓库），config.js 里用 try 引入
       const target = resolve(dirname(file), req.endsWith('.js') ? req : req + '.js');
       if (!existsSync(target)) bad.push(`${rel}: require 的 ${req} 不存在`);
     }

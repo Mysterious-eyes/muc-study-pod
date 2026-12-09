@@ -31,6 +31,8 @@ npm install && npm run build                       # 构建前端到 web/dist
 
 第一个注册的账号自动成为管理员，可以进“管理后台”。启动后会立刻抓一轮通知（约 1–2 分钟），之后每 2 小时一次。
 
+**部署到服务器**：一条命令 `bash scripts/deploy.sh root@服务器IP`，装好 systemd 服务和 Nginx，数据在服务器的 `/var/lib/studypod`。步骤、小程序怎么连、以后怎么加 HTTPS 见 [docs/deploy.md](docs/deploy.md)。
+
 ### 别人部署这份代码
 
 `.env` 不在仓库里，所以别人克隆后用的是自己的配置：大模型接口填他自己的 Key（不填就走规则模式，平台照样能用）；`data/` 里的数据库、加密密钥也都是新生成的。如果别人是用你部署的网站或小程序，那调用的是你服务器上的 Key，Key 不会发到浏览器或手机上。

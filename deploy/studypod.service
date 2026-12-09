@@ -1,0 +1,28 @@
+# 民大智学舱后端的 systemd 服务（deploy/server-setup.sh 会装到 /etc/systemd/system/studypod.service）
+#   systemctl status studypod      看状态
+#   journalctl -u studypod -f      看日志
+#   systemctl restart studypod     改了 /etc/studypod.env 之后重启
+[Unit]
+Description=MUC Study Pod (民大智学舱)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=studypod
+Group=studypod
+WorkingDirectory=/opt/muc-study-pod
+# 配置（监听地址、数据目录、公网地址、可选的大模型密钥）都在这里；代码目录里不放 .env
+EnvironmentFile=/etc/studypod.env
+ExecStart=/opt/muc-study-pod/.venv/bin/python -m server.main
+Restart=on-failure
+RestartSec=5
+# 只允许写数据目录，其余文件系统只读
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/studypod
+
+[Install]
+WantedBy=multi-user.target

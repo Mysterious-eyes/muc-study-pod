@@ -24,10 +24,18 @@
 
 导入（和上传）的是仓库里的 **`miniprogram/` 文件夹**：它里面有 `project.config.json` 和 `app.json`，是一个完整的小程序项目。不要导入仓库根目录，也不要把 `server/`、`web/`、`papernest/` 放进来——那些是后端和网页版，跑在服务器上；小程序只通过网络调用后端接口。改了小程序代码后，在开发者工具里点“上传”即可，后端改动要单独在服务器上更新并重启。
 
+## 填自己的 AppID
+
+AppID 不写死在仓库里，每个人填自己的：
+
+- 在开发者工具右上角 **“详情 → 基本信息 → AppID”** 里点“修改”填上。工具会把它写进 `miniprogram/project.private.config.json`；这个文件的设置优先于 `project.config.json`，并且已经在 `.gitignore` 里，不会提交到 GitHub。
+- 或者自己新建 `miniprogram/project.private.config.json`，内容是 `{"appid": "wx 开头的 AppID"}`，效果一样。
+- 同组同学各用各的 AppID 也不会互相覆盖。仓库里的 `project.config.json` 保持占位的 `touristappid`，不要改。
+
 ## 本地运行
 
 1. 先把后端跑起来（见仓库根目录 README），默认 `http://127.0.0.1:8780`。
-2. 用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)导入 `miniprogram/` 目录。没有小程序账号时 AppID 选“测试号”（`project.config.json` 里是 `touristappid`）。
+2. 用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)导入 `miniprogram/` 目录。没有小程序账号时 AppID 选“测试号”。仓库里的 `project.config.json` 只放占位的 `touristappid`，**不要在里面写自己的 AppID**；见下面“填自己的 AppID”。
 3. 开发者工具右上角“详情 → 本地设置”勾选“不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书”（`project.config.json` 里 `urlCheck` 已设为 `false`）。
 4. 编译后用学号或网页版注册的本地账号登录。
 
@@ -35,11 +43,11 @@
 
 体验版不需要提交微信审核，适合演示（正式发布时，个人主体的小程序不能带 AI 问答这类功能，那是另一回事）。
 
-1. **拿到 AppID**：在[微信公众平台](https://mp.weixin.qq.com/)注册一个小程序（主体选“个人”即可），把 `project.config.json` 里的 `appid` 换成它。测试号不能生成体验版。
+1. **拿到 AppID**：在[微信公众平台](https://mp.weixin.qq.com/)注册一个小程序（主体选“个人”即可），按下面“填自己的 AppID”填进去。测试号不能生成体验版。
 2. **让手机连得上后端**：后端用 `STUDYPOD_HOST=0.0.0.0` 启动，电脑和手机连同一个网络。校园网常常禁止设备互访，演示时用手机热点最稳。
 3. **上传并设为体验版**：开发者工具点“上传”填个版本号；到公众平台“版本管理”里把这个开发版设为体验版，在“成员管理”里添加体验成员（同组同学、老师），大家扫体验版二维码打开。
 4. **打开调试，跳过域名校验**：在手机上打开小程序，点右上角“···”→“开发调试”→“打开调试”，重新进入小程序。开发版和体验版打开调试后不校验服务器域名，所以可以直接用电脑的局域网地址。
-5. **填服务器地址**：登录页底部“服务器”里填电脑的局域网地址，比如 `http://192.168.43.20:8780`（电脑上 `ip addr` 或 `ipconfig` 查）。
+5. **填服务器地址**：后端部署到服务器以后（见 [部署文档](../docs/deploy.md)），在 `miniprogram/` 里新建 `config.local.js`，写 `module.exports = { API_BASE: 'http://服务器IP' }`，再上传；这个文件在 `.gitignore` 里，服务器地址不会进公开仓库。只用自己电脑演示时，也可以在登录页底部“服务器”里填电脑的局域网地址，比如 `http://192.168.43.20:8780`（电脑上 `ip addr` 或 `ipconfig` 查）。
 6. **演示时保护隐私**：投影时用本地演示账号；生活舱点“看看示例”展示示例数据，不要露出真实的学号、宿舍和校园卡流水。
 
 不想上传的话，也可以在开发者工具里点“预览”，用手机扫码打开开发版，同样要先打开调试。
