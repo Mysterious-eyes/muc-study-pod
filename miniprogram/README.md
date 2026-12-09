@@ -14,6 +14,10 @@
 
 和网页版的差别只在手机做不方便的地方：划词翻译、框选摘录、专题导图、设置研究方向、导入 PDF 请用网页版；小程序里的 PDF 用微信自带的文档查看器打开，不记录读到第几页。
 
+## 改界面
+
+样式和网页版共用 `design/tokens.json` 里的设计变量：改配色运行 `node scripts/sync-tokens.mjs`，会生成 `styles/tokens.wxss`、`utils/tokens.js` 并更新 `app.json` 的导航栏和标签栏颜色。页面样式只引用 `--sp-*` 变量；JS 里要用颜色时从 `utils/theme.js` 取。改完运行 `node scripts/check-miniprogram.mjs`。详细说明和两端对照表见 [界面交接文档](../docs/ui-handover.md)。
+
 ## 本地运行
 
 1. 先把后端跑起来（见仓库根目录 README），默认 `http://127.0.0.1:8780`。

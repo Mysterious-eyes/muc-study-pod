@@ -1,47 +1,82 @@
-/* 民大智学舱 · 小程序设计变量（与网页版一致：靛蓝主色 + 朱红点缀） */
+/* 民大智学舱 · 小程序公共样式 —— 仪表盘主题，与网页版一致
+ * 设计变量（--sp-*）在 styles/tokens.wxss，由 design/tokens.json 生成，网页版和小程序共用同一份；
+ * 改配色请改 design/tokens.json，再运行 node scripts/sync-tokens.mjs。这里和各页面的 .wxss 只写组件样式，颜色一律用变量。
+ * 对照：.card ≈ 网页 .sp-panel，.btn ≈ .sp-btn，.tabs ≈ .sp-tabs，.chip ≈ .sp-chips button，.tile ≈ .sp-stat-tile */
+@import "styles/tokens.wxss";
+
 page {
-  --primary: #4459e6; --primary-dark: #3445c4; --primary-soft: #eef0fd; --accent: #f0603a; --accent-soft: #fff0ea;
-  --ink: #151c32; --text: #2b3247; --muted: #5e667d; --faint: #9097ac; --line: #e5e8f1;
-  --green: #118a6b; --green-soft: #e3f6ef; --amber: #b86e00; --amber-soft: #fff4dc; --red: #d93f2b; --red-soft: #fdecea; --blue: #2563eb; --blue-soft: #e8f0ff;
-  background: #f4f5fa; color: var(--text); font-size: 28rpx; line-height: 1.6;
-  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--sp-bg); color: var(--sp-text); font-size: 28rpx; line-height: 1.6; font-family: var(--sp-font);
 }
 .page { padding: 24rpx 24rpx 48rpx; }
-.card { background: #fff; border-radius: 24rpx; padding: 28rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 24rpx rgba(20, 28, 60, .05); }
+
+/* 卡片 */
+.card { background: var(--sp-surface); border-radius: var(--sp-radius); padding: 30rpx; margin-bottom: 24rpx; box-shadow: var(--sp-shadow); }
 .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
-.card-title { font-size: 32rpx; font-weight: 600; color: var(--ink); }
-.muted { color: var(--muted); font-size: 24rpx; }
-.faint { color: var(--faint); font-size: 22rpx; }
+.card-title { font-size: 32rpx; font-weight: 600; color: var(--sp-ink); }
+
+/* 文字 */
+.muted { color: var(--sp-muted); font-size: 24rpx; }
+.faint { color: var(--sp-faint); font-size: 22rpx; }
+.label { font-size: 24rpx; color: var(--sp-muted); }
+
+/* 排版 */
 .row { display: flex; align-items: center; }
 .between { justify-content: space-between; }
 .wrap { flex-wrap: wrap; }
 .gap { gap: 12rpx; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 72rpx; padding: 0 28rpx; border-radius: 16rpx; font-size: 28rpx;
-  background: #fff; color: var(--ink); border: 2rpx solid var(--line); margin: 0; line-height: 72rpx; }
+.divider { height: 2rpx; background: var(--sp-line); margin: 20rpx 0; }
+
+/* 按钮：胶囊形，主按钮用主色 */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 72rpx; padding: 0 32rpx; border-radius: 999rpx; font-size: 28rpx;
+  background: var(--sp-surface); color: var(--sp-ink); border: 2rpx solid var(--sp-line-2); margin: 0; line-height: 72rpx; font-weight: 500; }
 .btn::after { border: none; }
-.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-.btn.small { height: 56rpx; line-height: 56rpx; padding: 0 20rpx; font-size: 24rpx; border-radius: 12rpx; }
+.btn.primary { background: var(--sp-primary); color: var(--sp-on-primary); border-color: var(--sp-primary); }
+.btn.small { height: 56rpx; line-height: 56rpx; padding: 0 24rpx; font-size: 24rpx; }
 .btn.block { display: flex; width: 100%; }
 .btn[disabled] { opacity: .5; }
-.input { background: #f8f9fd; border: 2rpx solid var(--line); border-radius: 16rpx; height: 84rpx; padding: 0 24rpx; font-size: 28rpx; margin: 8rpx 0 20rpx; }
-.label { font-size: 24rpx; color: var(--muted); }
-.chip { display: inline-block; font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 999rpx; background: var(--primary-soft); color: var(--primary-dark); margin: 0 8rpx 8rpx 0; }
-.chip.on { background: var(--primary); color: #fff; }
-.tag { display: inline-block; font-size: 20rpx; padding: 2rpx 12rpx; border-radius: 8rpx; background: #f1f3f9; color: var(--muted); margin-right: 8rpx; }
+
+/* 输入框 */
+.input { background: var(--sp-surface-2); border: 2rpx solid var(--sp-line); border-radius: var(--sp-radius-sm); height: 84rpx; padding: 0 24rpx; font-size: 28rpx; margin: 8rpx 0 20rpx; color: var(--sp-ink); }
+
+/* 筛选小标签：选中后用深色区域的配色 */
+.chip { display: inline-block; font-size: 22rpx; padding: 6rpx 20rpx; border-radius: 999rpx; background: var(--sp-surface); border: 2rpx solid var(--sp-line); color: var(--sp-muted); margin: 0 8rpx 8rpx 0; }
+.chip.on { background: var(--sp-inverse); border-color: var(--sp-inverse); color: var(--sp-on-inverse); }
+
+/* 分类、状态小标记 */
+.tag { display: inline-block; font-size: 20rpx; padding: 2rpx 12rpx; border-radius: 8rpx; background: var(--sp-surface-2); color: var(--sp-muted); margin-right: 8rpx; }
 .badge { display: inline-block; font-size: 20rpx; padding: 2rpx 12rpx; border-radius: 8rpx; margin-right: 8rpx; }
-.badge.red { background: var(--red-soft); color: var(--red); }
-.badge.amber { background: var(--amber-soft); color: var(--amber); }
-.badge.blue { background: var(--blue-soft); color: var(--blue); }
-.badge.gray { background: #eef0f5; color: var(--muted); }
-.badge.green { background: var(--green-soft); color: var(--green); }
-.alert { background: var(--red-soft); color: var(--red); border-radius: 16rpx; padding: 18rpx 24rpx; font-size: 24rpx; margin-bottom: 20rpx; }
-.alert.warn { background: var(--amber-soft); color: var(--amber); }
-.empty { text-align: center; color: var(--faint); padding: 60rpx 0; font-size: 26rpx; }
-.tabs { display: flex; background: #fff; border-radius: 20rpx; padding: 8rpx; margin-bottom: 20rpx; }
-.tabs .tab { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 14rpx; font-size: 26rpx; color: var(--muted); }
-.tabs .tab.on { background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
-.stat { flex: 1; background: #f8f9fd; border-radius: 18rpx; padding: 18rpx; margin-right: 14rpx; }
+.badge.red { background: var(--sp-red-soft); color: var(--sp-red); }
+.badge.amber { background: var(--sp-amber-soft); color: var(--sp-amber); }
+.badge.blue { background: var(--sp-blue-soft); color: var(--sp-blue); }
+.badge.gray { background: var(--sp-surface-2); color: var(--sp-muted); }
+.badge.green { background: var(--sp-green-soft); color: var(--sp-green); }
+
+/* 提示条 */
+.alert { background: var(--sp-red-soft); color: var(--sp-red); border-radius: var(--sp-radius-sm); padding: 18rpx 24rpx; font-size: 24rpx; margin-bottom: 20rpx; }
+.alert.warn { background: var(--sp-amber-soft); color: var(--sp-amber); }
+.empty { text-align: center; color: var(--sp-faint); padding: 60rpx 0; font-size: 26rpx; }
+
+/* 页内标签页：胶囊形，选中用主色 */
+.tabs { display: flex; background: var(--sp-surface); border-radius: 999rpx; padding: 8rpx; margin-bottom: 20rpx; }
+.tabs .tab { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 999rpx; font-size: 26rpx; color: var(--sp-muted); }
+.tabs .tab.on { background: var(--sp-primary); color: var(--sp-on-primary); font-weight: 600; }
+
+/* 小统计格 */
+.stat { flex: 1; background: var(--sp-surface-2); border-radius: var(--sp-radius-sm); padding: 18rpx; margin-right: 14rpx; }
 .stat:last-child { margin-right: 0; }
-.stat .v { font-size: 40rpx; font-weight: 600; color: var(--ink); }
-.stat .v .u { font-size: 22rpx; color: var(--muted); font-weight: 400; margin-left: 4rpx; }
-.divider { height: 2rpx; background: var(--line); margin: 20rpx 0; }
+.stat .v { font-size: 40rpx; font-weight: 600; color: var(--sp-ink); }
+.stat .v .u { font-size: 22rpx; color: var(--sp-muted); font-weight: 400; margin-left: 4rpx; }
+
+/* 大数字色块：与网页版 .sp-stat-tile 的四种语气一致 */
+.tiles { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 24rpx; }
+.tile { box-sizing: border-box; width: calc(50% - 8rpx); display: flex; flex-direction: column; gap: 4rpx; padding: 24rpx 26rpx; border-radius: var(--sp-radius);
+  background: var(--sp-surface); color: var(--sp-ink); }
+.tile .k, .tile .s { font-size: 22rpx; color: var(--sp-muted); }
+.tile .n { font-size: 52rpx; font-weight: 700; line-height: 1.15; }
+.tile .n .u { font-size: 24rpx; font-weight: 500; margin-left: 6rpx; }
+.tile.tone-inverse { background: var(--sp-inverse); color: var(--sp-on-inverse); }
+.tile.tone-inverse .k, .tile.tone-inverse .s { color: var(--sp-on-inverse-muted); }
+.tile.tone-accent { background: var(--sp-tone-accent); color: var(--sp-on-tone-accent); }
+.tile.tone-info { background: var(--sp-tone-info); color: var(--sp-on-tone-info); }
+.tile.tone-danger { background: var(--sp-tone-danger); color: var(--sp-on-tone-danger); }
+.tile.tone-accent .k, .tile.tone-accent .s, .tile.tone-info .k, .tile.tone-info .s, .tile.tone-danger .k, .tile.tone-danger .s { color: inherit; opacity: .8; }

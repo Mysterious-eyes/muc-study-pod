@@ -1,0 +1,71 @@
+/* 由 design/tokens.json 生成，请勿手改。改设计变量：编辑 design/tokens.json，然后运行 node scripts/sync-tokens.mjs */
+:root {
+  /* 调色板 */
+  --sp-bg: #efeee9;
+  --sp-surface: #ffffff;
+  --sp-surface-2: #f6f5f1;
+  --sp-ink: #1c1f26;
+  --sp-text: #2e3138;
+  --sp-muted: #57534e;
+  --sp-faint: #78716c;
+  --sp-line: #e8e6e0;
+  --sp-line-2: #d6d3cc;
+  --sp-primary: #1c1f26;
+  --sp-primary-dark: #000000;
+  --sp-primary-ink: #1c1f26;
+  --sp-primary-soft: #f1f0ec;
+  --sp-primary-soft-2: #e2e0d9;
+  --sp-accent: #c2410c;
+  --sp-accent-soft: #fff1e6;
+  --sp-yellow: #fcd34d;
+  --sp-yellow-ink: #422006;
+  --sp-yellow-soft: #fdf7d8;
+  --sp-olive: #8a6d00;
+  --sp-sky: #cfe3fb;
+  --sp-sky-ink: #172554;
+  --sp-red: #d93f2b;
+  --sp-red-soft: #fdecea;
+  --sp-amber: #b86e00;
+  --sp-amber-soft: #fff4dc;
+  --sp-green: #118a6b;
+  --sp-green-soft: #e3f6ef;
+  --sp-blue: #2563eb;
+  --sp-blue-soft: #e8f0ff;
+  --sp-teal: #0c7593;
+  --sp-teal-soft: #e3f5fb;
+  --sp-violet: #6b3fc4;
+  --sp-violet-soft: #f1eafe;
+  /* 按用途：组件只用这些和调色板 */
+  --sp-inverse: #1c1f26;
+  --sp-on-inverse: #ffffff;
+  --sp-on-inverse-muted: #d6d7d8;
+  --sp-on-inverse-faint: #a4a5a8;
+  --sp-inverse-raised: #373a40;
+  --sp-inverse-overlay-soft: rgba(255, 255, 255, 0.07);
+  --sp-inverse-overlay: rgba(255, 255, 255, 0.12);
+  --sp-inverse-overlay-strong: rgba(255, 255, 255, 0.2);
+  --sp-on-primary: #ffffff;
+  --sp-on-strong: #ffffff;
+  --sp-tone-accent: #fcd34d;
+  --sp-on-tone-accent: #422006;
+  --sp-tone-info: #cfe3fb;
+  --sp-on-tone-info: #172554;
+  --sp-tone-danger: #f4c5bf;
+  --sp-on-tone-danger: #772318;
+  --sp-surface-soft: #fbfaf8;
+  --sp-glass: rgba(255, 255, 255, 0.7);
+  --sp-glass-soft: rgba(255, 255, 255, 0.55);
+  --sp-focus: rgba(28, 31, 38, 0.16);
+  --sp-hero-ring: rgba(252, 211, 77, 0.08);
+  --sp-scrim: rgba(28, 31, 38, 0.38);
+  --sp-lift: rgba(28, 31, 38, 0.14);
+  /* 课程配色（第 i 门课色相 = 起始色相 + i × 137.508°） */
+  --sp-course-hue-start: 145deg; --sp-course-s: 70%; --sp-course-bg-l: 91%; --sp-course-fg-l: 27%; --sp-course-bar-l: 42%;
+  /* 尺寸、阴影、字体 */
+  --sp-radius: 22px;
+  --sp-radius-sm: 12px;
+  --sp-sidebar: 248px;
+  --sp-shadow: 0 1px 2px rgba(28, 31, 38, 0.04);
+  --sp-shadow-lg: 0 6px 16px rgba(28, 31, 38, 0.08), 0 24px 56px rgba(28, 31, 38, 0.14);
+  --sp-font: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

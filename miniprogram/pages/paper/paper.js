@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const md = require('../../utils/md')
+const theme = require('../../utils/theme')
 
 const STATUSES = ['未读', '稍后读', '正在读', '已读']
 
@@ -100,7 +101,7 @@ Page({
   removeNote(e) {
     const id = e.currentTarget.dataset.id
     wx.showModal({
-      title: '删除这条笔记？', content: '删除后网页版里也看不到了。', confirmColor: '#d93f2b',
+      title: '删除这条笔记？', content: '删除后网页版里也看不到了。', confirmColor: theme.color.red,
       success: r => { if (r.confirm) this.run('note', async () => { await api.call('/papernest/notes/' + id, 'DELETE'); await this.loadNotes() }) }
     })
   },

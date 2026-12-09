@@ -1,18 +1,18 @@
 .pick { flex: 1; }
 .center { text-align: center; line-height: 84rpx; padding: 0 8rpx; font-size: 24rpx; }
 .center-text { text-align: center; }
-.green { color: var(--green); margin-bottom: 8rpx; }
-.day { font-weight: 600; color: var(--ink); margin-bottom: 8rpx; }
-.item { display: flex; gap: 16rpx; padding: 14rpx 0; border-top: 2rpx dashed var(--line); align-items: flex-start; }
+.green { color: var(--sp-green); margin-bottom: 8rpx; }
+.day { font-weight: 600; color: var(--sp-ink); margin-bottom: 8rpx; }
+.item { display: flex; gap: 16rpx; padding: 14rpx 0; border-top: 2rpx dashed var(--sp-line); align-items: flex-start; }
 .item:first-of-type { border-top: none; }
-.item.done .t { text-decoration: line-through; color: var(--faint); }
-.k { flex-shrink: 0; font-size: 20rpx; font-weight: 600; padding: 2rpx 12rpx; border-radius: 8rpx; margin-top: 6rpx; background: var(--primary-soft); color: var(--primary-dark); }
-.k-class { background: #e6f5ef; color: #0f7a5c; }
-.k-homework { background: var(--amber-soft); color: var(--amber); }
-.k-exam { background: var(--red-soft); color: var(--red); }
-.k-paper { background: var(--green-soft); color: var(--green); }
-.k-notice { background: var(--blue-soft); color: var(--blue); }
-.k-event { background: #e3f5fb; color: #0c7593; }
+.item.done .t { text-decoration: line-through; color: var(--sp-faint); }
+.k { flex-shrink: 0; font-size: 20rpx; font-weight: 600; padding: 2rpx 12rpx; border-radius: 8rpx; margin-top: 6rpx; background: var(--sp-primary-soft); color: var(--sp-primary-dark); }
+.k-class { background: var(--sp-green-soft); color: var(--sp-green); }  /* 有课表顺序时由 JS 按课程给行内颜色，见 utils/theme.js */
+.k-homework { background: var(--sp-amber-soft); color: var(--sp-amber); }
+.k-exam { background: var(--sp-red-soft); color: var(--sp-red); }
+.k-paper { background: var(--sp-green-soft); color: var(--sp-green); }
+.k-notice { background: var(--sp-blue-soft); color: var(--sp-blue); }
+.k-event { background: var(--sp-teal-soft); color: var(--sp-teal); }
 .body { flex: 1; min-width: 0; }
-.t { font-size: 28rpx; color: var(--ink); }
-.overdue { border: 2rpx solid #f6c8c0; }
+.t { font-size: 28rpx; color: var(--sp-ink); }
+.overdue { border: 2rpx solid var(--sp-tone-danger); }
