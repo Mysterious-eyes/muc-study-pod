@@ -13,14 +13,14 @@
   ],
   "window": {
     "navigationBarTitleText": "民大智学舱",
-    "navigationBarBackgroundColor": "#3445c4",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f4f5fa",
+    "navigationBarBackgroundColor": "#efeee9",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#efeee9",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#7b8299",
-    "selectedColor": "#3445c4",
+    "color": "#78716c",
+    "selectedColor": "#1c1f26",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [

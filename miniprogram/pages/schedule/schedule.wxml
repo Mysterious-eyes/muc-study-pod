@@ -17,7 +17,7 @@
   <view wx:if="{{overdue.length}}" class="card overdue">
     <view class="card-title">逾期未完成 · {{overdue.length}}</view>
     <view wx:for="{{overdue}}" wx:key="id" class="item" data-item="{{item}}" bindtap="itemActions">
-      <view class="k k-{{item.kind}}">{{item.label}}</view>
+      <view class="k k-{{item.kind}}" style="{{item.kstyle}}">{{item.label}}</view>
       <view class="body"><view class="t">{{item.title}}</view><view class="faint">{{item.when}}</view></view>
     </view>
   </view>
@@ -26,7 +26,7 @@
   <view wx:for="{{days}}" wx:for-item="day" wx:key="date" class="card">
     <view class="day">{{day.label}}</view>
     <view wx:for="{{day.items}}" wx:key="id" class="item {{item.done ? 'done' : ''}}" data-item="{{item}}" bindtap="itemActions">
-      <view class="k k-{{item.kind}}">{{item.label}}</view>
+      <view class="k k-{{item.kind}}" style="{{item.kstyle}}">{{item.label}}</view>
       <view class="body">
         <view class="t">{{item.title}}</view>
         <view class="faint">{{item.time}}{{item.time && item.note ? ' · ' : ''}}{{item.note}}</view>

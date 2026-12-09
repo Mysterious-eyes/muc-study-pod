@@ -1,5 +1,6 @@
 const api = require('../../utils/api')
 const f = require('../../utils/format')
+const theme = require('../../utils/theme')
 
 const KIND = { class: '课程', todo: '待办', homework: '作业', exam: '考试', paper: '读论文', notice: '通知截止', event: '活动' }
 const ADDABLE = ['todo', 'homework', 'exam', 'paper']
@@ -24,8 +25,12 @@ Page({
       const today = f.iso(new Date())
       const groups = {}
       const overdue = []
+      // 每门课一种颜色，排序和网页版一样：先课表顺序，再按名字
+      const t0 = tt.timetable
+      const order = theme.courseOrder(t0 && t0.courses ? t0.courses.map(c => c.name) : [], r.items.filter(i => i.kind === 'class').map(i => i.title))
       for (const i of r.items) {
-        const item = { ...i, label: KIND[i.kind] || '待办', own: i.origin === 'mine' && i.kind !== 'class' && !i.notice_id }
+        const n = i.kind === 'class' ? order.indexOf(i.title) : -1
+        const item = { ...i, label: KIND[i.kind] || '待办', own: i.origin === 'mine' && i.kind !== 'class' && !i.notice_id, kstyle: n >= 0 ? theme.courseStyle(n) : '' }
         if (i.due < today) {
           if (item.own && !i.done) overdue.push({ ...item, when: f.shortDay(i.due) })
           continue

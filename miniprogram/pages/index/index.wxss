@@ -1,28 +1,37 @@
-.hero { background: linear-gradient(135deg, #3445c4, #5b6cf0); color: #fff; padding: 28rpx 28rpx 32rpx; border-radius: 0 0 32rpx 32rpx; }
-.date { font-size: 24rpx; opacity: .85; }
-.avatar { width: 64rpx; height: 64rpx; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+/* 顶部深色卡片：与网页版首页 .sp-hero 一致 */
+.hero { position: relative; overflow: hidden; margin: 24rpx 24rpx 0; padding: 32rpx 30rpx 30rpx; border-radius: var(--sp-radius);
+  background: var(--sp-inverse); color: var(--sp-on-inverse); }
+.hero::after { content: ''; position: absolute; right: -90rpx; bottom: -110rpx; width: 320rpx; height: 320rpx; border-radius: 50%;
+  border: 56rpx solid var(--sp-hero-ring); pointer-events: none; }
+.hero > view { position: relative; z-index: 1; }
+.date { font-size: 24rpx; color: var(--sp-on-inverse-muted); }
+.avatar { width: 64rpx; height: 64rpx; border-radius: 50%; background: var(--sp-tone-accent); color: var(--sp-on-tone-accent); display: flex; align-items: center; justify-content: center; font-weight: 600; }
 .hello { font-size: 44rpx; font-weight: 700; margin: 12rpx 0 20rpx; }
-.ask { background: #fff; border-radius: 20rpx; padding: 8rpx 8rpx 8rpx 24rpx; gap: 12rpx; }
-.ask-input { flex: 1; color: var(--ink); font-size: 26rpx; height: 64rpx; }
+.ask { background: var(--sp-surface); border-radius: 999rpx; padding: 8rpx 8rpx 8rpx 28rpx; gap: 12rpx; }
+.ask-input { flex: 1; color: var(--sp-ink); font-size: 26rpx; height: 64rpx; }
 .stats { margin-top: 20rpx; gap: 16rpx; }
-.hstat { flex: 1; background: rgba(255,255,255,.14); border-radius: 18rpx; padding: 16rpx 20rpx; }
+.hstat { flex: 1; background: var(--sp-inverse-overlay-soft); border-radius: var(--sp-radius-sm); padding: 16rpx 20rpx; }
 .hv { font-size: 40rpx; font-weight: 700; }
-.hl { font-size: 22rpx; opacity: .85; }
-.weather .temp { font-size: 64rpx; font-weight: 600; color: var(--ink); line-height: 1.2; }
-.wtext { font-size: 26rpx; color: var(--text); font-weight: 400; margin-left: 12rpx; }
-.aqi { text-align: center; font-size: 22rpx; font-weight: 600; padding: 10rpx 16rpx; border-radius: 16rpx; white-space: pre-line; background: var(--green-soft); color: var(--green); }
-.aqi-fair { background: #fdf7d8; color: #8a6d00; }
-.aqi-light { background: var(--amber-soft); color: var(--amber); }
-.aqi-moderate, .aqi-heavy, .aqi-severe { background: var(--red-soft); color: var(--red); }
-.dress { margin: 16rpx 0 6rpx; font-size: 28rpx; color: var(--ink); }
-.tip { font-size: 24rpx; color: var(--muted); }
+.hl { font-size: 22rpx; color: var(--sp-on-inverse-muted); }
+/* 天气卡：与网页版 .sp-weather 一样用“提示”语气（天蓝） */
+.weather { background: var(--sp-tone-info); color: var(--sp-on-tone-info); }
+.weather .muted, .weather .tip, .weather .dress { color: var(--sp-on-tone-info); }
+.weather .muted, .weather .tip { opacity: .8; }
+.weather .temp { font-size: 64rpx; font-weight: 700; color: var(--sp-on-tone-info); line-height: 1.2; }
+.wtext { font-size: 26rpx; color: inherit; font-weight: 400; margin-left: 12rpx; }
+.aqi { text-align: center; font-size: 22rpx; font-weight: 600; padding: 10rpx 16rpx; border-radius: 16rpx; white-space: pre-line; background: var(--sp-green-soft); color: var(--sp-green); }
+.aqi-fair { background: var(--sp-yellow-soft); color: var(--sp-olive); }
+.aqi-light { background: var(--sp-amber-soft); color: var(--sp-amber); }
+.aqi-moderate, .aqi-heavy, .aqi-severe { background: var(--sp-red-soft); color: var(--sp-red); }
+.dress { margin: 16rpx 0 6rpx; font-size: 28rpx; color: var(--sp-ink); }
+.tip { font-size: 24rpx; color: var(--sp-muted); }
 .v.small { font-size: 32rpx; }
-.v.low { color: var(--red); }
-.classes { background: #f1f8f5; border-radius: 16rpx; padding: 14rpx 18rpx; margin-bottom: 14rpx; }
-.green { color: var(--green); font-weight: 600; }
+.v.low { color: var(--sp-red); }
+.classes { background: var(--sp-green-soft); border-radius: 16rpx; padding: 14rpx 18rpx; margin-bottom: 14rpx; }
+.green { color: var(--sp-green); font-weight: 600; }
 .class-item { margin-top: 6rpx; }
-.b { font-weight: 600; color: var(--ink); }
-.line { padding: 12rpx 0; border-top: 2rpx dashed var(--line); white-space: pre-line; }
-.news { padding: 16rpx 0; border-top: 2rpx dashed var(--line); }
+.b { font-weight: 600; color: var(--sp-ink); }
+.line { padding: 12rpx 0; border-top: 2rpx dashed var(--sp-line); white-space: pre-line; }
+.news { padding: 16rpx 0; border-top: 2rpx dashed var(--sp-line); }
 .news:first-of-type { border-top: none; }
 .center { text-align: center; }

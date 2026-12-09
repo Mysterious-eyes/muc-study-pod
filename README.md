@@ -97,7 +97,7 @@ papernest/  舍友的独立仓库，可单独运行
 ```
 
 - **模块契约**（`server/kernel/module.py`）：`router`（挂到 `/api/<id>`）、`tools`（给智能体的函数）、`brief`（每日简报片段）、`startup/shutdown`。新增功能 = 新增一个模块包，不改内核。
-- **界面样式**：网页版的样式都在 `web/src/styles.css`，配色、圆角、阴影、字体是文件开头 `:root` 里的 `--sp-*` 设计变量（design tokens），组件只引用变量。改界面直接改源码、走 Git 提交；换一套配色只改这些变量。论文模块（PaperNest）的主题变量是 `--pn-*`，在 `papernest/frontend/src/theme.css`。
+- **界面样式**：网页版和小程序共用一份设计变量 `design/tokens.json`（颜色、圆角、阴影、字体），运行 `node scripts/sync-tokens.mjs` 生成 `web/src/tokens.css` 和 `miniprogram/styles/tokens.wxss`；组件样式在 `web/src/styles.css` 和小程序各页面的 `.wxss`，只引用 `--sp-*` 变量。改界面前先看 [界面交接文档](docs/ui-handover.md)，网页版和小程序要一起改。
 - **模块间不互相 import**：智能体和日程只通过内核的工具表调用其他模块；推送和知识库只通过事件总线收到新通知。事件主题列在 `server/kernel/bus.py`。
 - **通知流水线**：列表页 → 通用解析（博达 CMS 的 `line_uN_M` 条目 + 就业网 `<li>`）→ 去重 → 详情页（只取正文容器，跳到公众号的不取）→ 分类打分 → 截止日期抽取 → 入库。同一主机串行且间隔 1.5 秒。
 

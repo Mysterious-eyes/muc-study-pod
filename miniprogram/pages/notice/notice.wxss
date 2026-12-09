@@ -1,12 +1,12 @@
-.h { font-size: 34rpx; font-weight: 700; color: var(--ink); margin: 10rpx 0 14rpx; line-height: 1.5; }
+.h { font-size: 34rpx; font-weight: 700; color: var(--sp-ink); margin: 10rpx 0 14rpx; line-height: 1.5; }
 .acts { margin-top: 16rpx; flex-wrap: wrap; }
-.why { margin: 16rpx 0 20rpx; border-radius: 16rpx; background: #f8f9fd; padding: 8rpx 18rpx; }
-.wrow { display: flex; justify-content: space-between; gap: 16rpx; padding: 10rpx 0; border-bottom: 2rpx dashed var(--line); font-size: 24rpx; }
-.wrow.total { border-bottom: none; font-weight: 600; color: var(--ink); }
+.why { margin: 16rpx 0 20rpx; border-radius: 16rpx; background: var(--sp-surface-2); padding: 8rpx 18rpx; }
+.wrow { display: flex; justify-content: space-between; gap: 16rpx; padding: 10rpx 0; border-bottom: 2rpx dashed var(--sp-line); font-size: 24rpx; }
+.wrow.total { border-bottom: none; font-weight: 600; color: var(--sp-ink); }
 .wtext { flex: 1; }
-.plus { color: var(--green); font-weight: 600; }
-.minus { color: var(--red); font-weight: 600; }
+.plus { color: var(--sp-green); font-weight: 600; }
+.minus { color: var(--sp-red); font-weight: 600; }
 .b { font-weight: 600; }
 .pre { white-space: pre-wrap; font-size: 26rpx; line-height: 1.8; }
-.para { font-size: 28rpx; line-height: 1.9; margin-bottom: 16rpx; color: var(--text); }
-.wrow.llm { background: var(--primary-soft); margin: 0 -18rpx; padding: 10rpx 18rpx; color: var(--primary-dark); }
+.para { font-size: 28rpx; line-height: 1.9; margin-bottom: 16rpx; color: var(--sp-text); }
+.wrow.llm { background: var(--sp-primary-soft); margin: 0 -18rpx; padding: 10rpx 18rpx; color: var(--sp-primary-dark); }

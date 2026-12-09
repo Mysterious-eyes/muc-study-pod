@@ -7,6 +7,15 @@
   <view wx:if="{{v.expired}}" class="alert warn">校园账号登录已过期，下面是上次查到的数据。到“我的”重新登录一次即可。</view>
   <view wx:if="{{busy}}" class="faint center">正在从学校系统读取…</view>
 
+  <!-- 顶部大数字：与网页版生活舱的四个色块一致（深色 / 强调 / 提示 / 警告） -->
+  <view wx:if="{{v.tiles.length}}" class="tiles">
+    <view wx:for="{{v.tiles}}" wx:key="k" class="tile {{item.tone}}">
+      <view class="k">{{item.k}}</view>
+      <view class="n">{{item.n}}<text class="u">{{item.u}}</text></view>
+      <view class="s">{{item.s}}</view>
+    </view>
+  </view>
+
   <view class="card">
     <view class="card-head"><text class="card-title">校园网</text><text class="faint">{{v.net.updated}}</text></view>
     <view wx:if="{{v.netError}}" class="alert warn">{{v.netError}}</view>
@@ -19,12 +28,12 @@
       </view>
       <view wx:if="{{v.net.freeGb}}" class="quota">
         <view class="row between"><text>免费额度 {{v.net.freeGb}} GB</text><text>剩 <text class="b">{{v.net.freeLeft}} GB</text></text></view>
-        <progress percent="{{v.net.freePct}}" stroke-width="8" activeColor="{{v.net.freeColor}}" backgroundColor="#eef0fd" border-radius="8"/>
+        <progress percent="{{v.net.freePct}}" stroke-width="8" activeColor="{{v.net.freeColor}}" backgroundColor="{{c.surface2}}" border-radius="8"/>
         <view class="faint">本期已用 {{v.net.used}}{{v.net.overText}}</view>
       </view>
       <view wx:for="{{v.net.packages}}" wx:key="name" class="quota">
         <view class="row between"><text>流量包 {{item.name}}</text><text>剩 <text class="b">{{item.remain}}</text> / {{item.total}}</text></view>
-        <progress percent="{{item.pct}}" stroke-width="8" activeColor="#4459e6" backgroundColor="#eef0fd" border-radius="8"/>
+        <progress percent="{{item.pct}}" stroke-width="8" activeColor="{{c.primary}}" backgroundColor="{{c.surface2}}" border-radius="8"/>
       </view>
       <view wx:if="{{v.net.mode === 'default_free'}}" class="faint">没有购买其他流量包，按默认免费额度计费。</view>
       <view wx:if="{{v.net.mode === 'with_packages'}}" class="faint">流量包和免费额度分开显示，学校的统计口径里两者可能重叠，不能直接相加。</view>
@@ -58,7 +67,7 @@
     <view wx:if="{{v.cardError}}" class="alert warn">{{v.cardError}}</view>
     <view wx:if="{{!v.card}}" class="muted">还没有数据。</view>
     <block wx:else>
-      <view class="cardface"><view class="faint white">校园卡余额</view><view class="big">{{v.card.balance}}<text class="u white">元</text></view></view>
+      <view class="cardface"><view class="faint face-sub">校园卡余额</view><view class="big">{{v.card.balance}}<text class="u face-sub">元</text></view></view>
       <view class="row">
         <view class="stat"><view class="faint">本月消费</view><view class="v small">{{v.card.expense}}</view></view>
         <view class="stat"><view class="faint">本月入账</view><view class="v small">{{v.card.income}}</view></view>

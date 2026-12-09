@@ -1,6 +1,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App';
+import './tokens.css';  // 设计变量（由 design/tokens.json 生成）
 import './styles.css';
 
 class Boundary extends React.Component<{children: React.ReactNode}, {error: string}> {

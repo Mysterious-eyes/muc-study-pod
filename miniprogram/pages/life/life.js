@@ -1,5 +1,7 @@
 const api = require('../../utils/api')
 const f = require('../../utils/format')
+const theme = require('../../utils/theme')
+const C = theme.color
 
 function view(o) {
   const n = o.network.data
@@ -13,7 +15,7 @@ function view(o) {
       balance: f.money(n.balance), status: n.status || '未知', arrears: n.arrears || '未知', updated: f.stamp(n.updated),
       product: p ? p.name : '', used: p ? p.used : '', freeGb: p && p.free_gb, freeLeft: p && p.free_left_gb,
       freePct: p && p.free_left_pct !== null ? Math.round(p.free_left_pct) : 0, over: p ? p.over_gb : 0,
-      freeColor: !p || p.free_left_pct === null ? '#4459e6' : p.free_left_pct > 35 ? '#118a6b' : p.free_left_pct > 15 ? '#b86e00' : '#d93f2b',
+      freeColor: !p || p.free_left_pct === null ? C.primary : p.free_left_pct > 35 ? C.green : p.free_left_pct > 15 ? C.amber : C.red,
       overText: p && p.over_gb > 0 ? '，已超出 ' + p.over_gb + ' GB' : '',
       packages: p ? p.packages.map(k => ({ ...k, pct: k.remain_pct === null ? 0 : Math.round(k.remain_pct) })) : [],
       mode: p ? p.mode : ''
@@ -31,12 +33,27 @@ function view(o) {
       recent: e.month.recent.slice(0, 12).map(t => ({ ...t, cls: t.amount < 0 ? 'out' : 'in', when: t.time.slice(5, 16), amountText: (t.amount > 0 ? '+' : '') + t.amount.toFixed(2) })),
       updated: f.stamp(e.updated)
     } : null,
-    cardError: o.ecard.error
+    cardError: o.ecard.error,
+    tiles: tiles(n, p, kwh, o, e)
   }
 }
 
+/** 顶部四个大数字，与网页版 Life.tsx 的 LifeStats 一致：只用下面几张卡片已经有的数据 */
+function tiles(n, p, kwh, o, e) {
+  const out = []
+  if (n) out.push({ tone: 'tone-inverse', k: '校园网余额', n: f.money(n.balance), u: '元', s: '状态 ' + (n.status || '未知') + (n.arrears ? (n.arrears === '否' ? ' · 未欠费' : ' · 欠费') : '') })
+  if (kwh !== null && kwh !== undefined) {
+    const critical = (o.power.data ? o.power.data.level === 'critical' : kwh < 20) || o.power.low
+    const left = o.power.estimate && o.power.estimate.days_left !== null ? '约还能用 ' + o.power.estimate.days_left + ' 天' : '多查几天就能估算还能用几天'
+    out.push({ tone: critical ? 'tone-danger' : 'tone-accent', k: '宿舍剩余电量', n: kwh, u: '度', s: left })
+  }
+  if (e) out.push({ tone: 'tone-info', k: '校园卡余额', n: f.money(e.balance), u: '元', s: '本月消费 ' + f.money(e.month.expense) + ' 元' })
+  if (p && p.mode !== 'unlimited' && p.free_gb !== null) out.push({ tone: '', k: '免费额度剩余', n: p.free_left_gb === null ? '–' : p.free_left_gb, u: 'GB', s: '共 ' + p.free_gb + ' GB' + (p.checkout_date ? ' · ' + p.checkout_date + ' 结算' : '') })
+  return out
+}
+
 Page({
-  data: { v: null, busy: false, kwh: '' },
+  data: { v: null, busy: false, kwh: '', c: C },
   async onShow() {
     if (!(await api.requireUser().catch(() => null))) return
     try {

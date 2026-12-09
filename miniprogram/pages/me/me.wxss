@@ -1,10 +1,10 @@
-.avatar { width: 96rpx; height: 96rpx; border-radius: 50%; background: linear-gradient(135deg, #4459e6, #7b8cff); color: #fff;
+.avatar { width: 96rpx; height: 96rpx; border-radius: 50%; background: var(--sp-inverse); color: var(--sp-yellow);
   display: flex; align-items: center; justify-content: center; font-size: 40rpx; font-weight: 600; margin-right: 20rpx; }
 .flex { flex: 1; min-width: 0; }
-.name { font-size: 34rpx; font-weight: 600; color: var(--ink); }
+.name { font-size: 34rpx; font-weight: 600; color: var(--sp-ink); }
 .top-gap { margin-top: 16rpx; }
 .center { text-align: center; line-height: 84rpx; }
-.note { padding: 16rpx 0; border-top: 2rpx dashed var(--line); }
-.note.unread .t { color: var(--primary-dark); font-weight: 600; }
-.t { font-size: 28rpx; color: var(--ink); }
+.note { padding: 16rpx 0; border-top: 2rpx dashed var(--sp-line); }
+.note.unread .t { color: var(--sp-primary-dark); font-weight: 600; }
+.t { font-size: 28rpx; color: var(--sp-ink); }
 .pre { white-space: pre-wrap; }
