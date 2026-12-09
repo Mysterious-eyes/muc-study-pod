@@ -8,7 +8,7 @@
   <view wx:if="{{scope === 'filtered'}}" class="alert warn">这些通知被判断为面向教职工（采购、招聘、职称、项目申报等），或与你的身份、年级、校区关系不大。点开可以标记“有用”。</view>
 
   <view wx:if="{{!items.length && !loading}}" class="empty">没有匹配的通知</view>
-  <view wx:for="{{items}}" wx:key="id" class="card notice {{item.forMe ? '' : 'dim'}}" data-id="{{item.id}}" bindtap="open">
+  <view wx:for="{{items}}" wx:key="id" class="card notice {{item.forMe ? '' : 'dim'}} {{!item.read && item.forMe ? 'unread' : ''}}" hover-class="card-hover" data-id="{{item.id}}" bindtap="open">
     <view class="row between top">
       <view class="meta">
         <text class="badge blue">{{item.src}}</text><text class="faint">{{item.published}}</text>

@@ -145,7 +145,7 @@ function NoticeCard({n, onOpen, onStar, sched, onSchedule}: {n: Notice; onOpen: 
       </div>
     </button>
     <div className="sp-notice-side">
-      <span className="sp-ring" style={{'--v': n.score} as React.CSSProperties} title="与你的相关度（0–100）"><b>{n.score}</b></span>
+      <span className={'sp-ring' + (n.score >= 70 ? ' high' : '')} style={{'--v': n.score} as React.CSSProperties} title="与你的相关度（0–100）"><b>{n.score}</b></span>
       <div className="sp-notice-acts">
         {sched !== null && <button className={'sp-icon' + (sched ? ' on' : '')} onClick={onSchedule} title={sched ? '已加入日程，点击移除' : '把截止/活动时间加入日程'} aria-label={sched ? '从日程移除' : '加入日程'}>{sched ? <CalendarCheck size={17}/> : <CalendarPlus size={17}/>}</button>}
         <button className={'sp-icon' + (n.starred ? ' on' : '')} onClick={onStar} aria-label={n.starred ? '取消收藏' : '收藏'}><Star size={17}/></button>

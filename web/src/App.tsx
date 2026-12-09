@@ -78,8 +78,8 @@ export default function App() {
       <nav className="sp-nav">
         {items.filter(n => n.path !== '/me').map(n => <a key={n.path} href={n.path} className={route === n.path ? 'active' : ''}
           aria-current={route === n.path ? 'page' : undefined} onClick={e => { e.preventDefault(); nav(n.path); }}>
-          <n.icon size={19}/><span>{n.label}</span>
-          {n.path === '/notices' && counts ? <em title="为你筛选出的通知">{counts.for_me}</em> : null}
+          <n.icon size={18}/><span>{n.label}</span>
+          {n.path === '/notices' && counts ? <em title="为你筛选出的通知">{counts.for_me}</em> : route === n.path ? <i className="sp-nav-star" aria-hidden="true">✦</i> : null}
         </a>)}
       </nav>
       <a className={'sp-me' + (route === '/me' ? ' active' : '')} href="/me" onClick={e => { e.preventDefault(); nav('/me'); }}>

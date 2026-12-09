@@ -1,12 +1,20 @@
-.count { margin-left: 6rpx; font-size: 20rpx; background: var(--sp-surface-2); color: var(--sp-muted); padding: 0 10rpx; border-radius: 999rpx; }
-.tab.on .count { background: var(--sp-yellow); color: var(--sp-yellow-ink); }
-.notice.dim { opacity: .72; }
+.count { margin-left: 6rpx; font-size: 20rpx; background: var(--sp-surface-2); color: var(--sp-muted); padding: 0 10rpx; border-radius: 999rpx; font-variant-numeric: tabular-nums; }
+.tab.on .count { background: var(--sp-star-gold); color: var(--sp-yellow-ink); }
+.notice { position: relative; overflow: hidden; }
+.notice.unread::before { content: ''; position: absolute; left: 0; top: 32rpx; bottom: 32rpx; width: 5rpx; border-radius: 0 5rpx 5rpx 0; background: var(--sp-primary); }
+.notice.dim { opacity: .78; }
 .top { align-items: flex-start; }
 .meta { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8rpx; }
-/* 相关度：与网页版 .sp-score 一致，深色方块 + 黄字 */
-.score { width: 64rpx; height: 64rpx; border-radius: 20rpx; background: var(--sp-inverse); display: flex; align-items: center; justify-content: center;
-  font-size: 24rpx; font-weight: 600; color: var(--sp-yellow); flex-shrink: 0; margin-left: 12rpx; }
-.title { font-size: 30rpx; font-weight: 600; color: var(--sp-ink); margin: 12rpx 0 8rpx; line-height: 1.5; }
-.title.read { color: var(--sp-muted); }
+/* 相关度：书院细圆环评分 */
+.score {
+  width: 68rpx; height: 68rpx; border-radius: 50%;
+  background: var(--sp-bg);
+  border: 3rpx solid var(--sp-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 750; color: var(--sp-primary); flex-shrink: 0; margin-left: 12rpx;
+  font-variant-numeric: tabular-nums;
+}
+.title { font-size: 30rpx; font-weight: 650; color: var(--sp-ink); margin: 14rpx 0 8rpx; line-height: 1.5; }
+.title.read { color: var(--sp-muted); font-weight: 500; }
 .tag.ai { background: var(--sp-primary-soft); color: var(--sp-primary-dark); }
-.summary { font-size: 24rpx; color: var(--sp-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 10rpx; }
+.summary { font-size: 24rpx; color: var(--sp-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12rpx; line-height: 1.65; }

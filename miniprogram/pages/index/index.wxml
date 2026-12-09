@@ -1,6 +1,6 @@
 <view class="hero">
   <view class="row between">
-    <text class="date">{{today}}</text>
+    <text class="date">✦ {{today}}</text>
     <view class="avatar" bindtap="goMe">{{user.display ? user.display[0] : '我'}}</view>
   </view>
   <view class="hello">{{hello}}，{{user.display || user.name}}</view>
@@ -17,17 +17,18 @@
 <view class="page">
   <view wx:if="{{weather}}" class="card weather">
     <view class="row between">
-      <view>
-        <view class="temp">{{weather.now.temp}}°<text class="wtext">{{weather.now.text}} · 体感 {{weather.now.feels}}°</text></view>
-        <view class="muted">{{weather.place}} · 湿度 {{weather.now.humidity}}% · {{weather.now.wind_level}} 级风</view>
-      </view>
-      <view wx:if="{{weather.aqi}}" class="aqi aqi-{{weather.aqi.slug}}"><view>AQI {{weather.aqi.value}}</view><view>{{weather.aqi.level}}</view></view>
+      <text class="w-kicker"><text class="w-star">✦</text>{{weather.place}} · 观象与实时气象</text>
+      <view wx:if="{{weather.aqi}}" class="aqi aqi-{{weather.aqi.slug}}">空气{{weather.aqi.level}} · AQI {{weather.aqi.value}}</view>
+    </view>
+    <view class="w-sketch-box">
+      <view class="temp">{{weather.now.temp}}°<text class="wtext">{{weather.now.text}} · 体感 {{weather.now.feels}}°</text></view>
+      <view class="muted">湿度 {{weather.now.humidity}}% · {{weather.now.wind_level}} 级风</view>
     </view>
     <view class="dress"><text class="badge amber">{{weather.dress.level}}</text>{{weather.dress.wear}}</view>
     <view wx:for="{{weather.dress.tips}}" wx:key="*this" class="tip">· {{item}}</view>
   </view>
 
-  <view wx:if="{{fees}}" class="card" bindtap="goLife">
+  <view wx:if="{{fees}}" class="card" hover-class="card-hover" bindtap="goLife">
     <view class="card-head"><text class="card-title">生活舱</text><text class="faint">详情 ›</text></view>
     <view class="row">
       <view class="stat"><view class="faint">校园网</view><view class="v small">{{fees.net}}</view><view class="faint">{{fees.netNote}}</view></view>
@@ -36,7 +37,7 @@
     </view>
   </view>
 
-  <view class="card" bindtap="goSchedule">
+  <view class="card" hover-class="card-hover" bindtap="goSchedule">
     <view class="card-head"><text class="card-title">近期日程</text><text class="faint">日历 ›</text></view>
     <view wx:if="{{classes.length}}" class="classes">
       <view class="faint green">今天的课</view>
@@ -46,7 +47,7 @@
     <view wx:for="{{upcoming}}" wx:key="id" class="line"><view class="faint">{{item.when}}</view><view>{{item.label}} · {{item.title}}</view></view>
   </view>
 
-  <view class="card" bindtap="goPapers">
+  <view class="card" hover-class="card-hover" bindtap="goPapers">
     <view class="card-head"><text class="card-title">论文研读</text><text class="faint">工作台 ›</text></view>
     <view wx:if="{{!reading.length && !toRead.length}}" class="muted">还没有论文。在“论文”页设置研究方向，每天会推荐值得读的论文。</view>
     <view wx:for="{{reading}}" wx:key="id" class="line" catchtap="openPaper" data-id="{{item.id}}"><view class="faint green">继续读{{item.read_page ? ' · 第 ' + item.read_page + ' 页' : ''}}</view><view class="b">{{item.title}}</view></view>

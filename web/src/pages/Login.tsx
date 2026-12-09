@@ -4,6 +4,7 @@ import {api, type Profile} from '../api';
 import Logo from '../components/Logo';
 import ProfileFields from '../components/ProfileFields';
 import CampusLogin from '../components/CampusLogin';
+import {StarChartOverlay, StarSpark} from '../components/WeatherSketch';
 
 const FEATURES = [
   {icon: Filter, title: '只看和你有关的通知', text: '汇总信息门户各通知栏和教务处、研究生院、就业网等官网，过滤掉采购、人事等教职工公告。'},
@@ -34,12 +35,17 @@ export default function Login({onDone}: {onDone: () => Promise<void>}) {
 
   return <div className="sp-login">
     <section className="sp-login-hero">
-      <div className="sp-login-brand"><Logo size={44}/><div><strong>民大智学舱</strong><small>中央民族大学学生的学习平台</small></div></div>
-      <h1>把学校的消息、<br/>你的课表和论文，<br/>放在一个地方。</h1>
+      <StarChartOverlay/>
+      <div className="sp-login-brand"><Logo size={42}/><div><strong>民大智学舱</strong><small>中央民族大学学生的学习平台</small></div></div>
+      <div className="sp-login-copy">
+        <span className="sp-login-kicker"><StarSpark size={11}/>MUC STUDY POD · 书院星穹工作台</span>
+        <h1>把学校的消息、<br/>你的课表和论文，<br/>放在一个地方。</h1>
+      </div>
       <ul>{FEATURES.map(f => <li key={f.title}><span><f.icon size={18}/></span><div><strong>{f.title}</strong><p>{f.text}</p></div></li>)}</ul>
       <p className="sp-login-note">非官方学生项目。通知来自信息门户和学校各部门网站，以原文为准。</p>
     </section>
-    <section className="sp-login-card">
+    <div className="sp-login-pane">
+      <section className="sp-login-card">
       <div className="sp-seg" role="tablist">
         <button role="tab" aria-selected={mode === 'campus'} className={mode === 'campus' ? 'on' : ''} onClick={() => { setMode('campus'); setError(''); }}>学号登录</button>
         <button role="tab" aria-selected={mode !== 'campus'} className={mode !== 'campus' ? 'on' : ''} onClick={() => { setMode('login'); setError(''); }}>本地账号</button>
@@ -60,6 +66,7 @@ export default function Login({onDone}: {onDone: () => Promise<void>}) {
         </form>
         <button className="sp-link" onClick={() => { setMode(register ? 'login' : 'register'); setError(''); }}>{register ? '已有本地账号？去登录' : '没有账号？注册一个本地账号'}</button>
       </>}
-    </section>
+      </section>
+    </div>
   </div>;
 }

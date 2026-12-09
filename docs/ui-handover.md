@@ -30,22 +30,26 @@
 
 `design/tokens.json` 分三层，组件只引用最后的 `var(--sp-*)`，不直接写颜色值：
 
-1. **调色板 `palette`**：具体的颜色，比如 `ink`（墨色）、`yellow`（明黄）、`sky`（天蓝）、`red`、`green`……
+1. **调色板 `palette`**：具体的颜色，比如 `ink`（砚墨）、`primary`（藏青）、`accent`（鎏金，装饰用）和 `accent-ink`（鎏金文字用，更深）、`yellow`（暖金）、`sky`（雾蓝）、`red`、`green`……
 2. **按用途的变量 `role`**：说明“用在哪”，值引用调色板。组件优先用这一层：
 
    | 变量 | 用在哪 |
    | --- | --- |
    | `inverse` / `on-inverse` | 深色区域的背景 / 上面的文字（首页顶部卡片、登录页左侧、选中的导航和筛选标签、手机底栏） |
+   | `hero-mid` / `hero-end` | 深色区域渐变的中段和末端（首页问候卡、主按钮、选中的标签页、头像） |
    | `on-inverse-muted` / `on-inverse-faint` | 深色区域上的次要文字（由上面两个颜色按比例混合算出，会跟着变） |
    | `inverse-overlay-soft` / `inverse-overlay` / `inverse-overlay-strong` | 深色区域里的半透明底色、边框 |
    | `inverse-raised` | 深色区域里比背景稍亮的一块（登录页的标志底色） |
    | `on-primary` | 主色按钮、选中标签页上的文字 |
    | `on-strong` | 强调色、红色小标记上的文字 |
-   | `tone-accent` / `tone-info` / `tone-danger`（及对应的 `on-tone-*`） | 三种提示语气：强调（明黄）、提示（天蓝）、警告（浅红）。生活舱大数字、天气卡、校园卡面都用它们 |
+   | `tone-accent` / `tone-info` / `tone-danger`（及对应的 `on-tone-*`、渐变末端 `tone-*-end`） | 三种提示语气：强调（暖金）、提示（雾蓝）、警告（浅红）。生活舱大数字、天气卡、校园卡面都用它们 |
+   | `star-gold`、`star-glow`、`star-cool`、`star-arc` | 星图装饰：星点、光晕、冷色光晕、星轨虚线（首页问候卡、登录页） |
+   | `astrolabe-bg-1/2`、`astrolabe-sun`、`astrolabe-arc` | 天气卡的“浑仪”线描插画（`web/src/components/WeatherSketch.tsx`） |
+   | `card-border`、`card-border-hover`、`surface-glass`、`glass-border`、`ambient-top` | 卡片细边框及悬停边框、半透明卡片、页面右上角的淡淡环境光 |
    | `surface-soft`、`glass`、`glass-soft` | 卡片上更浅的一层、浅色卡片上的“白玻璃” |
    | `scrim`、`lift`、`focus`、`hero-ring` | 弹层遮罩、小阴影、输入框聚焦光圈、首页顶部的装饰圆环 |
 
-3. **课程配色 `course`、尺寸 `size`、阴影 `shadow`、字体 `font`**。尺寸和阴影分 `web`（px）和 `mini`（rpx）两套写法。
+3. **课程配色 `course`、尺寸 `size`、阴影 `shadow`（`shadow` / `shadow-md` / `shadow-lg` 三档）、字体 `font`**。尺寸和阴影分 `web`（px）和 `mini`（rpx）两套写法。
 
 `tokens.json` 里的写法：
 
@@ -59,15 +63,17 @@
 
 ---
 
-## 3. 现在的视觉风格：仪表盘主题
+## 3. 现在的视觉风格：书院宣纸 × 砚墨星穹
 
-- **底色**暖灰（`bg`），内容放在白色大圆角卡片上（网页 `.sp-panel`，小程序 `.card`），卡片几乎没有阴影。
-- **主色是墨色**（`ink`）：主按钮、选中的标签页是墨色胶囊、白字。
-- **深色区域**：首页顶部是一张墨色大卡片（问候、提问框、三个数字），右下角有淡黄色装饰圆环。
-- **色块**：用明黄、天蓝、浅红三种语气突出重要数字（生活舱顶部、天气、校园卡面），一页里最多用两三块，别铺满。
-- **形状**：按钮、筛选标签、标签页都是胶囊形（全圆角）；卡片大圆角（网页 22px，小程序 32rpx），小部件小圆角（网页 12px，小程序 20rpx）。
+- **底色**是带一点暖意的宣纸白（`bg`），内容放在更白的卡片上（网页 `.sp-panel`，小程序 `.card`），卡片有一圈很淡的细边框（`card-border`）和轻阴影；页面右上角有一层淡淡的环境光。
+- **主色是藏青**（`primary`），深色区域是砚墨（`inverse`）到藏青（`hero-end`）的渐变：主按钮、选中的标签页、头像、首页问候卡都用它。
+- **点缀色是鎏金**（`accent`、`star-gold`）：只用在星形符号（✦）、星图、日期标签、重点数字这些装饰上，不大面积铺色；鎏金色的文字用 `accent-ink`。
+- **首页**：网页版是左右两栏，左边是问候卡（带星图装饰、提问框、三个数字）、生活舱三张小卡、重点通知；右边是天气卡（浑仪线描插画、穿衣建议、三天预报）、近期日程、论文入口。手机宽度下变成一栏。
+- **色块**：暖金、雾蓝、浅红三种语气（带轻微渐变）突出重要数字（生活舱、天气、校园卡面），一页里最多用两三块。
+- **形状**：按钮和标签页是小圆角（网页约 10px，小程序 18rpx），筛选标签小圆角，卡片大圆角（网页 18px，小程序 28rpx），相关度是圆环，头像是圆形。
 - **字体**：系统中文字体（苹方、鸿蒙、微软雅黑）。网页正文 15px，小程序正文 28rpx（约 14px）。
 - **语义色**：红 = 截止 / 欠费 / 电量低，琥珀 = 提醒，绿 = 正常 / 课程，蓝 = 通知来源 / 链接，青 = 活动。
+- **对比度**：正文、辅助文字、各色块上的文字都在 4.5:1 以上；改颜色后可以照第 6 节检查。
 
 ---
 
@@ -93,15 +99,16 @@
 | 网页版 | 小程序 | 说明 |
 | --- | --- | --- |
 | `.sp-panel` | `.card` | 白色大圆角卡片 |
-| `.sp-btn`、`.sp-btn.primary` | `.btn`、`.btn.primary` | 胶囊按钮 |
-| `.sp-tabs button.on` | `.tabs .tab.on` | 选中的标签页：主色底、白字；计数用明黄小胶囊 |
+| `.sp-btn`、`.sp-btn.primary` | `.btn`、`.btn.primary` | 小圆角按钮，主按钮是砚墨到藏青的渐变 |
+| `.sp-tabs button.on` | `.tabs .tab.on` | 选中的标签页：砚墨渐变底、白字；计数用暖金小胶囊 |
 | `.sp-chips button.on` | `.chip.on` | 选中的筛选标签：深色区域配色 |
 | `.sp-stat-tile.tone-*` | `.tile.tone-*` | 大数字色块，语气类名两端相同 |
-| `.sp-hero` | `pages/index` 的 `.hero` | 首页深色卡片 |
-| `.sp-weather` | `pages/index` 的 `.weather` | 天气卡（提示语气） |
-| `.sp-score` | `pages/notices` 的 `.score` | 相关度：墨色方块、黄字 |
-| `.sp-avatar` | `pages/me` 的 `.avatar` | 头像：墨色底、黄字 |
+| `.sp-hero` | `pages/index` 的 `.hero` | 首页问候卡（砚墨渐变 + 星图） |
+| `.sp-weather` | `pages/index` 的 `.weather` | 天气卡（雾蓝，网页版带浑仪线描插画） |
+| `.sp-score`、`.sp-ring` | `pages/notices` 的 `.score` | 相关度：圆环，70 分以上用主色强调 |
+| `.sp-avatar` | `pages/me` 的 `.avatar` | 头像：深色圆形底、金色字 |
 | `.sp-cc`（`--cc-i` 序号） | `theme.courseStyle(i)` | 课程配色 |
+| `.sp-life-tickets`、`.sp-ticket` | `pages/index` 的生活舱卡片 | 首页生活舱小卡 |
 | `.k-<类型>` | `.k-<类型>` | 日程类型标签，类名两端相同 |
 
 ---
@@ -156,7 +163,7 @@
 - 不写死颜色，一律用 `var(--sp-*)`；测试会检查。
 - 深色区域上的文字用 `on-inverse` 系列，不要写 `#fff`；彩色块上的文字用对应的 `on-tone-*`。
 - 生成的文件（`web/src/tokens.css`、`miniprogram/styles/tokens.wxss`、`miniprogram/utils/tokens.js`）不要手改，下次生成会被覆盖。
-- 文字和背景的对比度：正文至少 4.5:1。改 `inverse`、`tone-*` 这些颜色时要检查。
+- 文字和背景的对比度：正文和小字至少 4.5:1，只做装饰的图标、星点不受这个限制。改 `faint`、`red`、`amber`、`inverse`、`tone-*` 这些颜色时要检查（可以用浏览器开发者工具或任何对比度计算器）。
 - 示例和截图里不要出现真实的学号、姓名、宿舍号；需要演示数据时用生活舱的“看看示例”和本地演示账号。
 - 界面改动不需要改后端接口。需要新数据时先看后端已有的接口（`/api/docs`）。
 
