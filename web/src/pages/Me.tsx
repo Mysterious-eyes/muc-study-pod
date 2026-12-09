@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {BellRing, CheckCircle2, CircleAlert, FileUp, GraduationCap, Library, LogOut, Save, Send, Trash2, Unlink} from 'lucide-react';
-import {api, getToken, TOKEN_HEADER, type CampusAccount, type Platform, type Profile, type User} from '../api';
+import {api, getToken, profileText, TOKEN_HEADER, type CampusAccount, type Platform, type Profile, type User} from '../api';
 import ProfileFields from '../components/ProfileFields';
 import CampusLogin from '../components/CampusLogin';
 
@@ -19,8 +19,18 @@ export default function Me({user, platform, onChange, onLogout}: {user: User; pl
     await onChange(); setSaved(true); setTimeout(() => setSaved(false), 2500);
   }
   return <div className="sp-page sp-me-page">
-    <header className="sp-page-head"><div><h1>我的</h1><p>画像只用于给通知打分排序，保存在本平台，不会上传到别处。</p></div>
-      <button className="sp-btn" onClick={onLogout}><LogOut size={16}/>退出登录</button></header>
+    <section className="sp-panel sp-me-banner">
+      <span className="sp-avatar sp-avatar-lg">{user.display.slice(0, 1)}</span>
+      <div className="sp-me-info">
+        <div className="sp-me-title">
+          <h1>{user.display}</h1>
+          {user.admin && <span className="sp-pill ok">管理员</span>}
+          {user.campus && <span className={'sp-pill ' + (user.campus === 'ok' ? 'ok' : 'warn')}>{user.campus === 'ok' ? '校园账号已连接' : '登录已过期'}</span>}
+        </div>
+        <p>{profileText(user.profile) || '尚未完善个人画像'} · 画像仅保存在本平台用于通知个性化排序</p>
+      </div>
+      <button className="sp-btn" onClick={onLogout}><LogOut size={16}/>退出登录</button>
+    </section>
 
     <Campus user={user} onChange={onChange}/>
     <div className="sp-grid">

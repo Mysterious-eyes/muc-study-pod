@@ -67,7 +67,11 @@
     <view wx:if="{{v.cardError}}" class="alert warn">{{v.cardError}}</view>
     <view wx:if="{{!v.card}}" class="muted">还没有数据。</view>
     <block wx:else>
-      <view class="cardface"><view class="faint face-sub">校园卡余额</view><view class="big">{{v.card.balance}}<text class="u face-sub">元</text></view></view>
+      <view class="cardface">
+        <view class="cardhead">校园一卡通 · MUC CAMPUS CARD</view>
+        <view class="faint face-sub">当前可用余额</view>
+        <view class="big">{{v.card.balance}}<text class="u face-sub">元</text></view>
+      </view>
       <view class="row">
         <view class="stat"><view class="faint">本月消费</view><view class="v small">{{v.card.expense}}</view></view>
         <view class="stat"><view class="faint">本月入账</view><view class="v small">{{v.card.income}}</view></view>

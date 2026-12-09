@@ -1,5 +1,6 @@
 <view class="page">
   <view class="hero">
+    <view class="kicker">✦ MUC STUDY POD · 书院星穹工作台</view>
     <view class="brand">民大智学舱</view>
     <view class="slogan">把学校的消息、你的课表和论文，放在一个地方。</view>
   </view>

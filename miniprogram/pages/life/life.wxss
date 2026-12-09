@@ -5,20 +5,31 @@
 .quota progress { margin: 10rpx 0 6rpx; }
 .b { font-weight: 600; color: var(--sp-ink); }
 .v.small { font-size: 30rpx; }
-.kwh { font-size: 88rpx; font-weight: 600; line-height: 1.1; color: var(--sp-green); }
+.kwh { font-size: 84rpx; font-weight: 750; line-height: 1.1; color: var(--sp-green); font-variant-numeric: tabular-nums; }
 .kwh .u { font-size: 28rpx; color: var(--sp-muted); font-weight: 400; margin-left: 6rpx; }
 .kwh.l-warning { color: var(--sp-amber); }
 .kwh.l-critical { color: var(--sp-red); }
-.scale { height: 18rpx; border-radius: 999rpx; margin: 18rpx 0 6rpx; overflow: hidden;
+.scale { height: 16rpx; border-radius: 999rpx; margin: 18rpx 0 6rpx; overflow: hidden;
   background: linear-gradient(90deg, var(--sp-red-soft) 0 25%, var(--sp-amber-soft) 25% 50%, var(--sp-green-soft) 50% 100%); }
 .scale-bar { height: 100%; border-radius: 999rpx; background: var(--sp-green); }
 .scale-bar.l-warning { background: var(--sp-amber); }
 .scale-bar.l-critical { background: var(--sp-red); }
-.ticks { font-size: 20rpx; color: var(--sp-faint); margin-bottom: 16rpx; }
-.cardface { border-radius: var(--sp-radius-sm); padding: 24rpx; margin-bottom: 16rpx; background: var(--sp-tone-info); color: var(--sp-on-tone-info); }
-.face-sub { color: inherit; opacity: .8; }
-.big { font-size: 56rpx; font-weight: 600; }
-.trade { display: flex; justify-content: space-between; align-items: center; padding: 14rpx 0; border-top: 2rpx dashed var(--sp-line); }
+.ticks { font-size: 20rpx; color: var(--sp-faint); margin-bottom: 16rpx; font-variant-numeric: tabular-nums; }
+.cardface {
+  position: relative; overflow: hidden;
+  border-radius: 24rpx; padding: 28rpx 30rpx; margin-bottom: 18rpx;
+  background: linear-gradient(135deg, var(--sp-inverse) 0%, var(--sp-hero-end) 100%);
+  border: 2rpx solid var(--sp-primary);
+  color: var(--sp-on-inverse);
+}
+.cardface::after {
+  content: ''; position: absolute; right: -50rpx; bottom: -70rpx; width: 220rpx; height: 220rpx; border-radius: 50%;
+  border: 2rpx dashed var(--sp-star-gold); opacity: .35; pointer-events: none;
+}
+.cardhead { font-size: 20rpx; font-weight: 650; letter-spacing: 2rpx; color: var(--sp-star-gold); margin-bottom: 12rpx; }
+.face-sub { color: var(--sp-on-inverse-muted); }
+.big { font-size: 56rpx; font-weight: 750; font-variant-numeric: tabular-nums; }
+.trade { display: flex; justify-content: space-between; align-items: center; padding: 14rpx 0; border-top: 2rpx solid var(--sp-line); }
 .t { font-size: 26rpx; color: var(--sp-ink); }
-.out { color: var(--sp-ink); }
-.in { color: var(--sp-green); }
+.out { color: var(--sp-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.in { color: var(--sp-green); font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -214,7 +214,11 @@ function EcardCard({slot, busy}: {slot: Utilities['ecard']; busy: boolean}) {
     <header><h2><CreditCard size={18}/>校园卡</h2>{busy && !d && <LoaderCircle size={16} className="sp-spin"/>}</header>
     {slot.error && <div className="sp-alert warn">{slot.error}</div>}
     {!d ? <p className="sp-empty-line">{busy ? '正在查询…' : '还没有数据。'}</p> : <>
-      <div className="sp-card-face"><small>校园卡余额</small><strong>{yuan(d.balance)}<em>元</em></strong></div>
+      <div className="sp-card-face">
+        <div className="sp-card-head"><span>校园一卡通 · MUC CAMPUS CARD</span><CreditCard size={18}/></div>
+        <small>当前可用余额</small>
+        <strong>{yuan(d.balance)}<em>元</em></strong>
+      </div>
       <div className="sp-power-now">
         <div><small>本月消费</small><strong>{yuan(d.month.expense)}<em>元</em></strong><span>{d.month.from.slice(5)} 起</span></div>
         <div><small>本月入账</small><strong>{yuan(d.month.income)}<em>元</em></strong><span>充值、补助等</span></div>

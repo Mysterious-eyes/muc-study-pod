@@ -13,22 +13,22 @@
   ],
   "window": {
     "navigationBarTitleText": "民大智学舱",
-    "navigationBarBackgroundColor": "#efeee9",
+    "navigationBarBackgroundColor": "#f6f5f0",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#efeee9",
+    "backgroundColor": "#f6f5f0",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#78716c",
-    "selectedColor": "#1c1f26",
-    "backgroundColor": "#ffffff",
+    "color": "#788290",
+    "selectedColor": "#121a2a",
+    "backgroundColor": "#fdfcfa",
     "borderStyle": "white",
     "list": [
-      {"pagePath": "pages/index/index", "text": "首页"},
-      {"pagePath": "pages/notices/notices", "text": "通知"},
-      {"pagePath": "pages/papers/papers", "text": "论文"},
-      {"pagePath": "pages/life/life", "text": "生活舱"},
-      {"pagePath": "pages/agent/agent", "text": "智能体"}
+      {"pagePath": "pages/index/index", "text": "首页", "iconPath": "images/tab-home.png", "selectedIconPath": "images/tab-home-on.png"},
+      {"pagePath": "pages/notices/notices", "text": "通知", "iconPath": "images/tab-notices.png", "selectedIconPath": "images/tab-notices-on.png"},
+      {"pagePath": "pages/papers/papers", "text": "论文", "iconPath": "images/tab-papers.png", "selectedIconPath": "images/tab-papers-on.png"},
+      {"pagePath": "pages/life/life", "text": "生活舱", "iconPath": "images/tab-life.png", "selectedIconPath": "images/tab-life-on.png"},
+      {"pagePath": "pages/agent/agent", "text": "智能体", "iconPath": "images/tab-agent.png", "selectedIconPath": "images/tab-agent-on.png"}
     ]
   },
   "style": "v2",
