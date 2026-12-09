@@ -42,7 +42,7 @@ bash scripts/deploy.sh root@服务器IP
 
 ## 小程序连服务器
 
-- 在 `miniprogram/` 里新建 `config.local.js`，内容 `module.exports = { API_BASE: 'http://服务器IP' }`，再在微信开发者工具里上传。这个文件在 `.gitignore` 里，服务器地址不会进公开仓库。登录页底部的“服务器”也能在单台手机上临时改。
+- 把 `miniprogram/config.js` 里的 `API_BASE` 改成 `http://服务器IP`，再在微信开发者工具里上传。仓库是公开的，不想让服务器地址进仓库时，改完运行一次 `git update-index --skip-worktree miniprogram/config.js`，之后 git 不会提交它。登录页底部的“服务器”也能在单台手机上临时改，“恢复默认”回到 `config.js` 里的地址。
 - 用 IP + HTTP 时，微信只允许开发版和体验版在**打开调试**后连接：手机上打开小程序，右上角“···”→“开发调试”→“打开调试”，重新进入。
 - 要让别人不开调试就能用（以及正式发布），需要一个**已备案的域名**配上 HTTPS，并在小程序后台“开发管理 → 开发设置 → 服务器域名”里把它加进 request 合法域名和 downloadFile 合法域名。
 
