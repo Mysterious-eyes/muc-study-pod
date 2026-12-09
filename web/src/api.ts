@@ -14,7 +14,7 @@ export async function api<T = any>(path: string, method = 'GET', body?: unknown)
   if (!res.ok) {
     let message = '请求失败，请稍后再试';
     try { const d = await res.json(); message = typeof d.detail === 'string' ? d.detail : message; } catch { /* 非 JSON */ }
-    if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('xueban:unauthorized'));
+    if (res.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('studypod:unauthorized'));
     throw new ApiError(message, res.status);
   }
   return res.json();

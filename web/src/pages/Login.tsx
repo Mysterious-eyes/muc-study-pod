@@ -32,33 +32,33 @@ export default function Login({onDone}: {onDone: () => Promise<void>}) {
     } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   }
 
-  return <div className="xb-login">
-    <section className="xb-login-hero">
-      <div className="xb-login-brand"><Logo size={44}/><div><strong>民大智学舱</strong><small>中央民族大学学生的学习平台</small></div></div>
+  return <div className="sp-login">
+    <section className="sp-login-hero">
+      <div className="sp-login-brand"><Logo size={44}/><div><strong>民大智学舱</strong><small>中央民族大学学生的学习平台</small></div></div>
       <h1>把学校的消息、<br/>你的课表和论文，<br/>放在一个地方。</h1>
       <ul>{FEATURES.map(f => <li key={f.title}><span><f.icon size={18}/></span><div><strong>{f.title}</strong><p>{f.text}</p></div></li>)}</ul>
-      <p className="xb-login-note">非官方学生项目。通知来自信息门户和学校各部门网站，以原文为准。</p>
+      <p className="sp-login-note">非官方学生项目。通知来自信息门户和学校各部门网站，以原文为准。</p>
     </section>
-    <section className="xb-login-card">
-      <div className="xb-seg" role="tablist">
+    <section className="sp-login-card">
+      <div className="sp-seg" role="tablist">
         <button role="tab" aria-selected={mode === 'campus'} className={mode === 'campus' ? 'on' : ''} onClick={() => { setMode('campus'); setError(''); }}>学号登录</button>
         <button role="tab" aria-selected={mode !== 'campus'} className={mode !== 'campus' ? 'on' : ''} onClick={() => { setMode('login'); setError(''); }}>本地账号</button>
       </div>
       {mode === 'campus' ? <>
         <h2>用统一身份认证登录</h2>
-        <p className="xb-muted">登录后自动读取信息门户通知、课表、网费电费和校园卡。</p>
+        <p className="sp-muted">登录后自动读取信息门户通知、课表、网费电费和校园卡。</p>
         <CampusLogin onDone={() => onDone()}/>
       </> : <>
         <h2>{register ? '创建本地账号' : '本地账号登录'}</h2>
-        <p className="xb-muted">{register ? '不绑定学校账号也能用：只看公开网站的通知，网费和课表需要之后在“我的”页面绑定。' : '演示或不方便用学号时使用。'}</p>
-        {error && <div className="xb-alert" role="alert">{error}</div>}
+        <p className="sp-muted">{register ? '不绑定学校账号也能用：只看公开网站的通知，网费和课表需要之后在“我的”页面绑定。' : '演示或不方便用学号时使用。'}</p>
+        {error && <div className="sp-alert" role="alert">{error}</div>}
         <form onSubmit={submit}>
-          <label className="xb-field">用户名<input autoComplete="username" required maxLength={24} value={name} onChange={e => setName(e.target.value)} placeholder="2–24 位"/></label>
-          <label className="xb-field">密码<input type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : 1} value={password} onChange={e => setPassword(e.target.value)} placeholder={register ? '至少 8 位，别用统一认证密码' : ''}/></label>
+          <label className="sp-field">用户名<input autoComplete="username" required maxLength={24} value={name} onChange={e => setName(e.target.value)} placeholder="2–24 位"/></label>
+          <label className="sp-field">密码<input type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : 1} value={password} onChange={e => setPassword(e.target.value)} placeholder={register ? '至少 8 位，别用统一认证密码' : ''}/></label>
           {register && <ProfileFields value={profile} onChange={setProfile}/>}
-          <button className="xb-btn primary block" disabled={busy}>{busy ? '请稍候…' : register ? '注册并进入' : '登录'}</button>
+          <button className="sp-btn primary block" disabled={busy}>{busy ? '请稍候…' : register ? '注册并进入' : '登录'}</button>
         </form>
-        <button className="xb-link" onClick={() => { setMode(register ? 'login' : 'register'); setError(''); }}>{register ? '已有本地账号？去登录' : '没有账号？注册一个本地账号'}</button>
+        <button className="sp-link" onClick={() => { setMode(register ? 'login' : 'register'); setError(''); }}>{register ? '已有本地账号？去登录' : '没有账号？注册一个本地账号'}</button>
       </>}
     </section>
   </div>;

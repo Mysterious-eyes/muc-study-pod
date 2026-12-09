@@ -24,7 +24,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 
 from . import campus, db
 
-COOKIE = 'xueban_session'
+COOKIE = 'studypod_session'
 TOKEN_HEADER = 'x-hub-token'
 SESSION_DAYS = 30
 LEVELS = ('本科', '硕士', '博士')

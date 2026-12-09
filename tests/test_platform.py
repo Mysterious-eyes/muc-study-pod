@@ -1,16 +1,16 @@
 """平台端到端测试：不联网，用 tests/fixtures 里保存的学校网页。
 
-    ~/.venvs/minda-xueban/bin/python -m pytest -q tests
+    ~/.venvs/muc-study-pod/bin/python -m pytest -q tests
 """
 import os
 import tempfile
 from pathlib import Path
 
-os.environ['XUEBAN_DATA'] = tempfile.mkdtemp(prefix='xueban-tests-')
-os.environ['XUEBAN_CRAWL_ON_START'] = '0'
-os.environ['XUEBAN_CRAWL_MINUTES'] = '0'
-os.environ.pop('XUEBAN_LLM_API_KEY', None)
-os.environ['XUEBAN_DOTENV'] = '0'
+os.environ['STUDYPOD_DATA'] = tempfile.mkdtemp(prefix='studypod-tests-')
+os.environ['STUDYPOD_CRAWL_ON_START'] = '0'
+os.environ['STUDYPOD_CRAWL_MINUTES'] = '0'
+os.environ.pop('STUDYPOD_LLM_API_KEY', None)
+os.environ['STUDYPOD_DOTENV'] = '0'
 
 import pytest
 from fastapi.testclient import TestClient

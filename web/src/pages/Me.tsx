@@ -18,17 +18,17 @@ export default function Me({user, platform, onChange, onLogout}: {user: User; pl
     await api('/auth/profile', 'PUT', profile);
     await onChange(); setSaved(true); setTimeout(() => setSaved(false), 2500);
   }
-  return <div className="xb-page xb-me-page">
-    <header className="xb-page-head"><div><h1>我的</h1><p>画像只用于给通知打分排序，保存在本平台，不会上传到别处。</p></div>
-      <button className="xb-btn" onClick={onLogout}><LogOut size={16}/>退出登录</button></header>
+  return <div className="sp-page sp-me-page">
+    <header className="sp-page-head"><div><h1>我的</h1><p>画像只用于给通知打分排序，保存在本平台，不会上传到别处。</p></div>
+      <button className="sp-btn" onClick={onLogout}><LogOut size={16}/>退出登录</button></header>
 
     <Campus user={user} onChange={onChange}/>
-    <div className="xb-grid">
-      <section className="xb-panel span-2">
+    <div className="sp-grid">
+      <section className="sp-panel span-2">
         <header><h2>身份与偏好</h2></header>
         <ProfileFields value={profile} onChange={setProfile}/>
-        <button className="xb-btn primary" onClick={save}>{saved ? <><CheckCircle2 size={16}/>已保存</> : <><Save size={16}/>保存</>}</button>
-        <div className="xb-howto">
+        <button className="sp-btn primary" onClick={save}>{saved ? <><CheckCircle2 size={16}/>已保存</> : <><Save size={16}/>保存</>}</button>
+        <div className="sp-howto">
           <h3>通知是怎么筛选的？</h3>
           <ol>
             <li><b>来源先验</b>：教务处、研究生院、就业网加分；学校主站“通知公告”以采购和人事为主，减分。</li>
@@ -42,19 +42,19 @@ export default function Me({user, platform, onChange, onLogout}: {user: User; pl
         </div>
       </section>
 
-      <section className="xb-panel">
+      <section className="sp-panel">
         <header><h2>平台状态</h2></header>
-        <ul className="xb-status">
+        <ul className="sp-status">
           <li>{platform?.llm.available ? <CheckCircle2 size={16} className="ok"/> : <CircleAlert size={16} className="warn"/>}
-            <span><b>大模型</b>{platform?.llm.available ? `已接入 ${platform.llm.model}` : '未配置，智能体使用离线规则模式；通知 AI 要点不可用。在项目根目录的 .env 里填 XUEBAN_LLM_BASE_URL / _API_KEY / _MODEL 后重启即可'}</span></li>
+            <span><b>大模型</b>{platform?.llm.available ? `已接入 ${platform.llm.model}` : '未配置，智能体使用离线规则模式；通知 AI 要点不可用。在项目根目录的 .env 里填 STUDYPOD_LLM_BASE_URL / _API_KEY / _MODEL 后重启即可'}</span></li>
           {platform?.modules.map(m => <li key={m.id}><CheckCircle2 size={16} className="ok"/><span><b>{m.name}</b>{m.description}</span></li>)}
         </ul>
-        <h3 className="xb-sub">通知来源</h3>
-        <ul className="xb-status small">{sources.map(s => <li key={s.id}>
+        <h3 className="sp-sub">通知来源</h3>
+        <ul className="sp-status small">{sources.map(s => <li key={s.id}>
           {s.run?.status === 'ok' ? <CheckCircle2 size={14} className="ok"/> : <CircleAlert size={14} className="warn"/>}
           <span><a href={s.url} target="_blank" rel="noreferrer"><b>{s.name}</b></a>{s.run ? (s.run.status === 'ok' ? `解析 ${s.run.found} 条` : s.run.message || s.run.status) : s.restricted ? '有同学绑定校园账号后读取' : '尚未抓取'}</span>
         </li>)}</ul>
-        <p className="xb-muted small">{platform?.notice}</p>
+        <p className="sp-muted small">{platform?.notice}</p>
       </section>
     </div>
     {platform?.modules.some(m => m.id === 'alerts') && <Alerts/>}
@@ -73,24 +73,24 @@ function Campus({user, onChange}: {user: User; onChange: () => Promise<void>}) {
   }
   if (acct === undefined) return null;
   const done = async () => { setRelogin(false); await load(); await onChange(); };
-  return <section className="xb-panel xb-section xb-campus" id="campus">
+  return <section className="sp-panel sp-section sp-campus" id="campus">
     <header><h2><GraduationCap size={18}/>校园账号</h2>
-      {acct && <span className={'xb-pill ' + (acct.status === 'ok' ? 'ok' : 'warn')}>{acct.status === 'ok' ? '已连接' : '登录已过期'}</span>}</header>
-    {acct && !relogin ? <div className="xb-campus-row">
-      <dl className="xb-kv">
+      {acct && <span className={'sp-pill ' + (acct.status === 'ok' ? 'ok' : 'warn')}>{acct.status === 'ok' ? '已连接' : '登录已过期'}</span>}</header>
+    {acct && !relogin ? <div className="sp-campus-row">
+      <dl className="sp-kv">
         <div><dt>学号</dt><dd>{acct.student_id}</dd></div>
         <div><dt>姓名</dt><dd>{acct.real_name || '—'}</dd></div>
         <div><dt>学院</dt><dd>{acct.college || '—'}</dd></div>
         <div><dt>最近一次访问学校系统</dt><dd>{acct.checked ? new Date(acct.checked).toLocaleString('zh-CN') : '—'}</dd></div>
       </dl>
-      <p className="xb-muted small">{acct.status === 'ok' ? '平台用这个登录状态读取信息门户通知、研究生课表、网费、宿舍电量和校园卡。学校的登录状态过期后需要你重新登录一次（平台不保存密码，无法自动续期）。'
+      <p className="sp-muted small">{acct.status === 'ok' ? '平台用这个登录状态读取信息门户通知、研究生课表、网费、宿舍电量和校园卡。学校的登录状态过期后需要你重新登录一次（平台不保存密码，无法自动续期）。'
         : '学校的登录状态已过期，门户通知、课表、网费电费和校园卡暂停更新。重新登录一次即可恢复。'}</p>
-      <div className="xb-actions"><button className="xb-btn primary" onClick={() => setRelogin(true)}><GraduationCap size={16}/>{acct.status === 'ok' ? '重新登录' : '重新登录恢复'}</button>
-        <button className="xb-btn" onClick={unlink}><Unlink size={15}/>解除绑定</button></div>
-    </div> : <div className="xb-campus-bind">
-      <p className="xb-muted">{acct ? '输入统一认证密码，刷新学校登录状态。' : '用学号绑定统一身份认证后，平台可以读取信息门户里只有登录才能看到的通知栏、研究生课表、校园网流量、丰台宿舍剩余电量和校园卡余额。'}</p>
+      <div className="sp-actions"><button className="sp-btn primary" onClick={() => setRelogin(true)}><GraduationCap size={16}/>{acct.status === 'ok' ? '重新登录' : '重新登录恢复'}</button>
+        <button className="sp-btn" onClick={unlink}><Unlink size={15}/>解除绑定</button></div>
+    </div> : <div className="sp-campus-bind">
+      <p className="sp-muted">{acct ? '输入统一认证密码，刷新学校登录状态。' : '用学号绑定统一身份认证后，平台可以读取信息门户里只有登录才能看到的通知栏、研究生课表、校园网流量、丰台宿舍剩余电量和校园卡余额。'}</p>
       <CampusLogin onDone={done} submitLabel={acct ? '重新登录' : '绑定校园账号'} defaultId={acct?.student_id || (/^\d{6,}$/.test(user.name) ? user.name : '')}/>
-      {relogin && <button className="xb-link" onClick={() => setRelogin(false)}>取消</button>}
+      {relogin && <button className="sp-link" onClick={() => setRelogin(false)}>取消</button>}
     </div>}
   </section>;
 }
@@ -111,24 +111,24 @@ function Alerts() {
   }
   async function test() {
     const r = await api<Record<string, string>>('/alerts/test', 'POST');
-    window.dispatchEvent(new Event('xueban:alerts'));
+    window.dispatchEvent(new Event('studypod:alerts'));
     setMsg('测试结果：' + Object.entries(r).map(([k, v]) => `${({inapp: '站内', email: '邮件', wecom: '企业微信'} as Record<string, string>)[k] || k} ${v === 'ok' ? '✓' : v}`).join('，'));
   }
-  return <section className="xb-panel xb-section" id="alerts">
+  return <section className="sp-panel sp-section" id="alerts">
     <header><h2><BellRing size={18}/>订阅与推送</h2>
-      <label className="xb-switch"><input type="checkbox" checked={rule.enabled} onChange={e => setRule({...rule, enabled: e.target.checked})}/><span/>{rule.enabled ? '已开启' : '已关闭'}</label></header>
-    <p className="xb-muted small">每次抓到新通知，按下面的规则匹配，命中的汇总成一条提醒（不会刷屏）。教职工通知不会推送。</p>
-    <div className="xb-field">关心的分类（不选 = 不限分类，只看相关度）
-      <div className="xb-chips tight">{TAGS.map(t => <button type="button" key={t} className={rule.tags.includes(t) ? 'on' : ''} onClick={() => toggle(t)}>{t}</button>)}</div></div>
-    <div className="xb-row2">
-      <label className="xb-field">关键词（命中就推送，逗号分隔）<input value={kw} onChange={e => setKw(e.target.value)} placeholder="如：保研，挑战杯，四六级"/></label>
-      <label className="xb-field">最低相关度：{rule.min_score}<input type="range" min={0} max={100} step={5} value={rule.min_score} onChange={e => setRule({...rule, min_score: Number(e.target.value)})}/></label>
+      <label className="sp-switch"><input type="checkbox" checked={rule.enabled} onChange={e => setRule({...rule, enabled: e.target.checked})}/><span/>{rule.enabled ? '已开启' : '已关闭'}</label></header>
+    <p className="sp-muted small">每次抓到新通知，按下面的规则匹配，命中的汇总成一条提醒（不会刷屏）。教职工通知不会推送。</p>
+    <div className="sp-field">关心的分类（不选 = 不限分类，只看相关度）
+      <div className="sp-chips tight">{TAGS.map(t => <button type="button" key={t} className={rule.tags.includes(t) ? 'on' : ''} onClick={() => toggle(t)}>{t}</button>)}</div></div>
+    <div className="sp-row2">
+      <label className="sp-field">关键词（命中就推送，逗号分隔）<input value={kw} onChange={e => setKw(e.target.value)} placeholder="如：保研，挑战杯，四六级"/></label>
+      <label className="sp-field">最低相关度：{rule.min_score}<input type="range" min={0} max={100} step={5} value={rule.min_score} onChange={e => setRule({...rule, min_score: Number(e.target.value)})}/></label>
     </div>
-    <div className="xb-row2">
-      <label className="xb-field">邮件提醒（可选）<input type="email" value={rule.email} onChange={e => setRule({...rule, email: e.target.value})} placeholder={emailOk ? '你的邮箱' : '管理员尚未配置邮件服务'} disabled={!emailOk && !rule.email}/></label>
-      <label className="xb-field">企业微信群机器人（可选）<input value={rule.wecom} onChange={e => setRule({...rule, wecom: e.target.value})} placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…"/></label>
+    <div className="sp-row2">
+      <label className="sp-field">邮件提醒（可选）<input type="email" value={rule.email} onChange={e => setRule({...rule, email: e.target.value})} placeholder={emailOk ? '你的邮箱' : '管理员尚未配置邮件服务'} disabled={!emailOk && !rule.email}/></label>
+      <label className="sp-field">企业微信群机器人（可选）<input value={rule.wecom} onChange={e => setRule({...rule, wecom: e.target.value})} placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…"/></label>
     </div>
-    <div className="xb-actions"><button className="xb-btn primary" onClick={save}><Save size={16}/>保存订阅</button><button className="xb-btn" onClick={test}><Send size={15}/>发送测试</button>{msg && <span className="xb-muted small">{msg}</span>}</div>
+    <div className="sp-actions"><button className="sp-btn primary" onClick={save}><Save size={16}/>保存订阅</button><button className="sp-btn" onClick={test}><Send size={15}/>发送测试</button>{msg && <span className="sp-muted small">{msg}</span>}</div>
   </section>;
 }
 
@@ -149,16 +149,16 @@ function Knowledge({admin}: {admin: boolean}) {
     } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
   }
   async function remove(id: string) { await api('/knowledge/docs/' + id, 'DELETE'); load(); }
-  return <section className="xb-panel xb-section">
+  return <section className="sp-panel sp-section">
     <header><h2><Library size={18}/>问答知识库</h2></header>
-    <p className="xb-muted small">智能体回答“条件、流程、材料、时间”类问题时，从这里检索原文段落并注明出处。抓到的学生相关通知会自动加入（信息门户的通知只给绑定了校园账号的同学检索）；学生手册、学籍管理办法等文档由管理员上传。</p>
-    {data && <div className="xb-kb-stats"><span><b>{data.stats.notices}</b>篇通知{data.stats.portal ? `（含门户 ${data.stats.portal} 篇，仅绑定校园账号可检索）` : ''}</span><span><b>{data.stats.uploads}</b>份文档</span><span><b>{data.stats.chunks}</b>个段落</span></div>}
-    {data && data.docs.length > 0 && <ul className="xb-status small">{data.docs.map(d => <li key={d.id}><CheckCircle2 size={14} className="ok"/>
+    <p className="sp-muted small">智能体回答“条件、流程、材料、时间”类问题时，从这里检索原文段落并注明出处。抓到的学生相关通知会自动加入（信息门户的通知只给绑定了校园账号的同学检索）；学生手册、学籍管理办法等文档由管理员上传。</p>
+    {data && <div className="sp-kb-stats"><span><b>{data.stats.notices}</b>篇通知{data.stats.portal ? `（含门户 ${data.stats.portal} 篇，仅绑定校园账号可检索）` : ''}</span><span><b>{data.stats.uploads}</b>份文档</span><span><b>{data.stats.chunks}</b>个段落</span></div>}
+    {data && data.docs.length > 0 && <ul className="sp-status small">{data.docs.map(d => <li key={d.id}><CheckCircle2 size={14} className="ok"/>
       <span><b>{d.title}</b>{d.chunks} 段 · {new Date(d.created).toLocaleDateString('zh-CN')}</span>
-      {admin && <button className="xb-icon" onClick={() => remove(d.id)} aria-label="删除"><Trash2 size={14}/></button>}</li>)}</ul>}
-    {admin ? <label className="xb-btn xb-upload"><FileUp size={16}/>{busy ? '上传中…' : '上传文档（txt / md / pdf / docx，≤10MB）'}
+      {admin && <button className="sp-icon" onClick={() => remove(d.id)} aria-label="删除"><Trash2 size={14}/></button>}</li>)}</ul>}
+    {admin ? <label className="sp-btn sp-upload"><FileUp size={16}/>{busy ? '上传中…' : '上传文档（txt / md / pdf / docx，≤10MB）'}
       <input type="file" accept=".txt,.md,.pdf,.docx" hidden disabled={busy} onChange={e => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }}/></label>
-      : <p className="xb-muted small">只有管理员可以上传文档。</p>}
-    {msg && <p className="xb-muted small">{msg}</p>}
+      : <p className="sp-muted small">只有管理员可以上传文档。</p>}
+    {msg && <p className="sp-muted small">{msg}</p>}
   </section>;
 }

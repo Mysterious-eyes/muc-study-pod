@@ -10,10 +10,10 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 
-os.environ.setdefault('XUEBAN_CRAWL_ON_START', '0')
-os.environ.setdefault('XUEBAN_CRAWL_MINUTES', '0')
-os.environ.pop('XUEBAN_LLM_API_KEY', None)
-os.environ['XUEBAN_DOTENV'] = '0'
+os.environ.setdefault('STUDYPOD_CRAWL_ON_START', '0')
+os.environ.setdefault('STUDYPOD_CRAWL_MINUTES', '0')
+os.environ.pop('STUDYPOD_LLM_API_KEY', None)
+os.environ['STUDYPOD_DOTENV'] = '0'
 
 import httpx
 import pytest
@@ -43,7 +43,7 @@ def school():
 
 @pytest.fixture(scope='module')
 def app(school):
-    return create_app(Settings(data_dir=Path(tempfile.mkdtemp(prefix='xueban-campus-'))))
+    return create_app(Settings(data_dir=Path(tempfile.mkdtemp(prefix='studypod-campus-'))))
 
 
 def new_client(app) -> TestClient:

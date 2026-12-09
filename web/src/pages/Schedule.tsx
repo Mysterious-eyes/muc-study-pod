@@ -70,33 +70,33 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
   }
   const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
 
-  return <div className="xb-page xb-schedule">
-    <header className="xb-page-head">
+  return <div className="sp-page sp-schedule">
+    <header className="sp-page-head">
       <div><h1>日程中心</h1><p>课表、自己的待办、作业、考试，和通知里识别出的截止日期，放在同一个日历里。也可以对智能体说“提醒我周五交作业”。</p></div>
-      <div className="xb-actions">
-        {user.campus ? <button className="xb-btn" onClick={sync} disabled={syncing}>{syncing ? <LoaderCircle size={16} className="xb-spin"/> : <RefreshCw size={16}/>}同步课表</button>
-          : <button className="xb-btn" onClick={() => nav('/me')}><GraduationCap size={16}/>绑定校园账号以同步课表</button>}
-        <a className="xb-btn" href="/api/schedule/calendar.ics"><CalendarPlus size={16}/>导入手机日历</a></div>
+      <div className="sp-actions">
+        {user.campus ? <button className="sp-btn" onClick={sync} disabled={syncing}>{syncing ? <LoaderCircle size={16} className="sp-spin"/> : <RefreshCw size={16}/>}同步课表</button>
+          : <button className="sp-btn" onClick={() => nav('/me')}><GraduationCap size={16}/>绑定校园账号以同步课表</button>}
+        <a className="sp-btn" href="/api/schedule/calendar.ics"><CalendarPlus size={16}/>导入手机日历</a></div>
     </header>
-    {error && <div className="xb-alert" role="alert">{error}</div>}
-    {tt && (tt.synced ? <p className="xb-tt-line"><GraduationCap size={15}/>{tt.term?.name} · 已同步 {tt.courses.length} 门课：{tt.courses.map(c => <span key={c.code + c.name} className={'xb-course' + courseClass(c.name)}>{c.name}</span>)}
+    {error && <div className="sp-alert" role="alert">{error}</div>}
+    {tt && (tt.synced ? <p className="sp-tt-line"><GraduationCap size={15}/>{tt.term?.name} · 已同步 {tt.courses.length} 门课：{tt.courses.map(c => <span key={c.code + c.name} className={'sp-course' + courseClass(c.name)}>{c.name}</span>)}
       <span>（{new Date(tt.synced).toLocaleString('zh-CN', {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'})} 从研究生教育管理系统同步）</span></p>
-      : tt.message ? <p className="xb-tt-line warn"><GraduationCap size={15}/>课表还没同步：{tt.message}</p> : null)}
-    <div className="xb-cal-wrap">
-      <section className="xb-panel xb-cal">
+      : tt.message ? <p className="sp-tt-line warn"><GraduationCap size={15}/>课表还没同步：{tt.message}</p> : null)}
+    <div className="sp-cal-wrap">
+      <section className="sp-panel sp-cal">
         <header>
           <h2>{month.getFullYear()} 年 {month.getMonth() + 1} 月</h2>
-          <div className="xb-actions">
-            <button className="xb-icon" onClick={() => shift(-1)} aria-label="上个月"><ChevronLeft size={18}/></button>
-            <button className="xb-btn ghost" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); setSelected(todayIso()); }}>今天</button>
-            <button className="xb-icon" onClick={() => shift(1)} aria-label="下个月"><ChevronRight size={18}/></button>
+          <div className="sp-actions">
+            <button className="sp-icon" onClick={() => shift(-1)} aria-label="上个月"><ChevronLeft size={18}/></button>
+            <button className="sp-btn ghost" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); setSelected(todayIso()); }}>今天</button>
+            <button className="sp-icon" onClick={() => shift(1)} aria-label="下个月"><ChevronRight size={18}/></button>
           </div>
         </header>
-        <div className="xb-cal-grid">
-          {WEEK.map(w => <span key={w} className="xb-cal-week">周{w}</span>)}
+        <div className="sp-cal-grid">
+          {WEEK.map(w => <span key={w} className="sp-cal-week">周{w}</span>)}
           {grid.map(d => {
             const k = iso(d); const list = byDay[k] || [];
-            return <button key={k} className={'xb-cal-day' + (d.getMonth() !== month.getMonth() ? ' out' : '') + (k === today ? ' today' : '') + (k === selected ? ' on' : '')}
+            return <button key={k} className={'sp-cal-day' + (d.getMonth() !== month.getMonth() ? ' out' : '') + (k === today ? ' today' : '') + (k === selected ? ' on' : '')}
               onClick={() => setSelected(k)} aria-label={`${d.getMonth() + 1}月${d.getDate()}日，${list.length} 项`}>
               <b>{d.getDate()}</b>
               {list.slice(0, 3).map(i => <i key={i.id} className={kindClass(i) + (i.done ? ' done' : '')} title={(i.time ? i.time + ' ' : '') + i.title + (i.note ? ' · ' + i.note : '')}>{i.title}</i>)}
@@ -106,32 +106,32 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
         </div>
       </section>
 
-      <aside className="xb-cal-side">
-        <section className="xb-panel">
+      <aside className="sp-cal-side">
+        <section className="sp-panel">
           <header><h2>{dayLabel(selected)}</h2></header>
-          {day.length === 0 ? <p className="xb-empty-line">这天还没有安排。</p> :
-            <ul className="xb-day-list">{day.map(i => <li key={i.id} className={i.done ? 'done' : ''}>
-              {i.origin === 'mine' && i.kind !== 'class' ? <input type="checkbox" checked={!!i.done} onChange={() => toggle(i)} aria-label="完成"/> : <span className={'xb-dot ' + kindClass(i)}/>}
-              <div><strong>{i.title}</strong><small><span className={'xb-kind ' + kindClass(i)}>{KIND[i.kind] || '待办'}</span>{i.time && ` ${i.time}`}{i.note && ` · ${i.note}`}</small></div>
-              <span className="xb-day-acts">
-                {i.url && <a className="xb-icon" href={i.url} target="_blank" rel="noreferrer" aria-label="原文"><ExternalLink size={15}/></a>}
-                {i.origin === 'notice' ? <button className="xb-link" onClick={() => adopt(i)} title="加入后可以勾选完成">加入我的</button>
-                  : i.kind === 'class' ? null : <button className="xb-icon" onClick={() => remove(i)} aria-label="删除"><Trash2 size={15}/></button>}
+          {day.length === 0 ? <p className="sp-empty-line">这天还没有安排。</p> :
+            <ul className="sp-day-list">{day.map(i => <li key={i.id} className={i.done ? 'done' : ''}>
+              {i.origin === 'mine' && i.kind !== 'class' ? <input type="checkbox" checked={!!i.done} onChange={() => toggle(i)} aria-label="完成"/> : <span className={'sp-dot ' + kindClass(i)}/>}
+              <div><strong>{i.title}</strong><small><span className={'sp-kind ' + kindClass(i)}>{KIND[i.kind] || '待办'}</span>{i.time && ` ${i.time}`}{i.note && ` · ${i.note}`}</small></div>
+              <span className="sp-day-acts">
+                {i.url && <a className="sp-icon" href={i.url} target="_blank" rel="noreferrer" aria-label="原文"><ExternalLink size={15}/></a>}
+                {i.origin === 'notice' ? <button className="sp-link" onClick={() => adopt(i)} title="加入后可以勾选完成">加入我的</button>
+                  : i.kind === 'class' ? null : <button className="sp-icon" onClick={() => remove(i)} aria-label="删除"><Trash2 size={15}/></button>}
               </span>
             </li>)}</ul>}
-          <form className="xb-add" onSubmit={add}>
+          <form className="sp-add" onSubmit={add}>
             <input value={form.title} onChange={e => setForm({...form, title: e.target.value})} placeholder="添加事项，如：交课程报告" required maxLength={120}/>
-            <div className="xb-add-row">
+            <div className="sp-add-row">
               <select value={form.kind} onChange={e => setForm({...form, kind: e.target.value})} aria-label="类型">
                 {['todo', 'homework', 'exam', 'paper'].map(k => <option key={k} value={k}>{KIND[k]}</option>)}</select>
               <input type="time" value={form.time} onChange={e => setForm({...form, time: e.target.value})} aria-label="时间（可选）"/>
-              <button className="xb-btn primary"><Plus size={16}/>添加</button>
+              <button className="sp-btn primary"><Plus size={16}/>添加</button>
             </div>
           </form>
         </section>
-        {overdue.length > 0 && <section className="xb-panel xb-overdue">
+        {overdue.length > 0 && <section className="sp-panel sp-overdue">
           <header><h2>逾期未完成 · {overdue.length}</h2></header>
-          <ul className="xb-day-list">{overdue.map(i => <li key={i.id}><input type="checkbox" checked={false} onChange={() => toggle(i)} aria-label="完成"/>
+          <ul className="sp-day-list">{overdue.map(i => <li key={i.id}><input type="checkbox" checked={false} onChange={() => toggle(i)} aria-label="完成"/>
             <div><strong>{i.title}</strong><small>{dayLabel(i.due)}</small></div></li>)}</ul>
         </section>}
       </aside>

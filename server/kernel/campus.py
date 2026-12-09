@@ -5,7 +5,7 @@
 
 安全约定（README 里同样写明）：
 - 密码只在登录这一次请求中使用：按登录页公布的 SM2 公钥加密后提交给学校，不落盘、不写日志；
-- 只保存学校颁发的会话 Cookie，用 Fernet 加密后存库，密钥在数据目录 secret.key（或 XUEBAN_SECRET_KEY）；
+- 只保存学校颁发的会话 Cookie，用 Fernet 加密后存库，密钥在数据目录 secret.key（或 STUDYPOD_SECRET_KEY）；
 - 会话过期后不会自动重登，只把状态标成“已过期”，等学生自己再登录一次；
 - 验证码、短信二次验证都交给学生本人在页面上完成，平台不识别验证码；
 - 只跟随跳转到 *.muc.edu.cn，Cookie 不会被带到校外。
@@ -30,7 +30,7 @@ from gmssl import sm2, sm3
 
 from . import db
 
-log = logging.getLogger('xueban.campus')
+log = logging.getLogger('studypod.campus')
 CAS = 'https://ca.muc.edu.cn'
 # 信息门户在统一认证登记的服务地址；登录时以它为目标，成功后顺带拿到门户会话
 PORTAL_SSO = 'http://my.muc.edu.cn/user/simpleSSOLogin'
@@ -69,7 +69,7 @@ class SessionExpired(CampusError):
 # ---------- 密钥与存储 ----------
 def init(data_dir: Path) -> None:
     global _fernet
-    key = os.environ.get('XUEBAN_SECRET_KEY', '').encode()
+    key = os.environ.get('STUDYPOD_SECRET_KEY', '').encode()
     if not key:
         path = data_dir / 'secret.key'
         if not path.exists():

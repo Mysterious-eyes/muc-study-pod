@@ -5,7 +5,7 @@
 同一天同一门课的连续节次合并成一条日程，如“第6-7节”。
 
 民大的节次对应的钟点各校区不同、官网也没有统一公布，所以默认只显示“第几节”；
-部署者可以用 XUEBAN_PERIOD_TIMES="1=08:00,2=08:50,..." 配置钟点，配置后日程会带上开始时间。
+部署者可以用 STUDYPOD_PERIOD_TIMES="1=08:00,2=08:50,..." 配置钟点，配置后日程会带上开始时间。
 同时读本人的学籍记录（培养层次、校区），用于补全个人画像，让通知筛选和天气按本人情况来。
 本科生课表在教务系统，暂未接入。
 """
@@ -28,7 +28,7 @@ ENTRY = 'http://ca.muc.edu.cn/zfca?yhlx=student&login=0122579031373493777&url=ht
 
 def period_times() -> dict[int, str]:
     out = {}
-    for part in os.environ.get('XUEBAN_PERIOD_TIMES', '').split(','):
+    for part in os.environ.get('STUDYPOD_PERIOD_TIMES', '').split(','):
         m = re.fullmatch(r'\s*(\d{1,2})\s*=\s*([01]\d|2[0-3]):([0-5]\d)\s*', part)
         if m:
             out[int(m.group(1))] = f'{m.group(2)}:{m.group(3)}'

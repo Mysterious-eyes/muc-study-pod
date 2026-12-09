@@ -6,7 +6,7 @@
 # 把源码同步到家目录下的构建镜像（那里装 node_modules），构建完再把 dist 拷回项目。
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
-MIRROR="${XUEBAN_BUILD_MIRROR:-$HOME/.cache/minda-xueban-build}"
+MIRROR="${STUDYPOD_BUILD_MIRROR:-$HOME/.cache/muc-study-pod-build}"
 mkdir -p "$MIRROR"
 cp "$SRC/package.json" "$SRC/vite.config.ts" "$SRC/tsconfig.json" "$MIRROR/"
 [ -f "$SRC/package-lock.json" ] && cp "$SRC/package-lock.json" "$MIRROR/"

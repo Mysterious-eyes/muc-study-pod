@@ -39,29 +39,29 @@ npm install && npm run build                       # 构建前端到 web/dist
 把 `.env.example` 复制为同目录的 `.env`，去掉下面三行开头的 `#` 并填上你的接口，然后重启平台：
 
 ```ini
-XUEBAN_LLM_BASE_URL=https://api.deepseek.com
-XUEBAN_LLM_API_KEY=sk-你的密钥
-XUEBAN_LLM_MODEL=deepseek-chat
+STUDYPOD_LLM_BASE_URL=https://api.deepseek.com
+STUDYPOD_LLM_API_KEY=sk-你的密钥
+STUDYPOD_LLM_MODEL=deepseek-chat
 ```
 
 任何 OpenAI 兼容接口（`/chat/completions`，支持函数调用）都可以，如通义千问 `https://dashscope.aliyuncs.com/compatible-mode/v1` + `qwen-plus`、Kimi `https://api.moonshot.cn/v1` + `moonshot-v1-8k`、智谱 `https://open.bigmodel.cn/api/paas/v4` + `glm-4-flash`。也可以不用 `.env`，直接设成环境变量（环境变量优先）。配好后“我的 → 平台状态”会显示“已接入”。同一个模型全平台共用：校园智能体改用函数调用回答，通知抓取后自动做大模型复核，通知详情里可以生成 AI 要点，论文研读（PaperNest）的翻译、概览、全文解读和导图也用它；`.env` 已在 `.gitignore` 里，密钥不会被提交。
 
-> 本机开发记录：项目放在挂载盘 `/d` 上时该盘不能执行二进制、不支持符号链接，所以 venv 放在 `~/.venvs/minda-xueban`，前端用 `scripts/build-web.sh` 在 `~/.cache/minda-xueban-build` 里构建后拷回。本地测试账号见 `.env.example` 末尾注释。
+> 本机开发记录：项目放在挂载盘 `/d` 上时该盘不能执行二进制、不支持符号链接，所以 venv 放在 `~/.venvs/muc-study-pod`，前端用 `scripts/build-web.sh` 在 `~/.cache/muc-study-pod-build` 里构建后拷回。本地测试账号见 `.env.example` 末尾注释。
 
 ### 配置（环境变量，或写进项目根目录的 `.env`）
 
 | 变量 | 默认 | 说明 |
 | --- | --- | --- |
-| `XUEBAN_DATA` | `./data` | 数据目录（SQLite、PaperNest 的 PDF 与个人库） |
-| `XUEBAN_PORT` / `XUEBAN_HOST` | `8780` / `127.0.0.1` | 监听地址 |
-| `XUEBAN_PUBLIC_ORIGIN` | 空 | 部署到域名时填 `https://你的域名`（开启 Secure Cookie、放行该 Origin） |
-| `XUEBAN_MODULES` | `notices,schedule,utilities,weather,papers,agent,knowledge,alerts` | 启用哪些模块，去掉某项即可裁剪 |
-| `XUEBAN_SECRET_KEY` | 自动生成 | 加密保存学校登录状态的 Fernet 密钥；不设则在数据目录生成 `secret.key`（权限 600）。多机部署时设成同一个值 |
-| `XUEBAN_PERIOD_TIMES` | 空 | 节次对应的上课时间，如 `1=08:00,2=08:50,3=10:00`；不设则课表只显示“第几节” |
-| `XUEBAN_SMTP_HOST` / `_PORT` / `_USER` / `_PASSWORD` / `_SENDER` | 空 | 订阅推送的邮件渠道（不配则只有站内提醒和企业微信） |
-| `XUEBAN_CRAWL_MINUTES` | `120` | 抓取间隔；`0` 表示只在手动刷新时抓 |
-| `XUEBAN_LLM_BASE_URL` / `_API_KEY` / `_MODEL` | 空 | 任意 OpenAI 兼容接口，如 DeepSeek `https://api.deepseek.com` + `deepseek-chat`，通义千问 `https://dashscope.aliyuncs.com/compatible-mode/v1` + `qwen-plus` |
-| `XUEBAN_PAPERNEST_FEATURES` | 见 `.env.example` | 论文模块开启的功能；默认关掉 Zotero、备份恢复、科研小组 |
+| `STUDYPOD_DATA` | `./data` | 数据目录（SQLite、PaperNest 的 PDF 与个人库） |
+| `STUDYPOD_PORT` / `STUDYPOD_HOST` | `8780` / `127.0.0.1` | 监听地址 |
+| `STUDYPOD_PUBLIC_ORIGIN` | 空 | 部署到域名时填 `https://你的域名`（开启 Secure Cookie、放行该 Origin） |
+| `STUDYPOD_MODULES` | `notices,schedule,utilities,weather,papers,agent,knowledge,alerts` | 启用哪些模块，去掉某项即可裁剪 |
+| `STUDYPOD_SECRET_KEY` | 自动生成 | 加密保存学校登录状态的 Fernet 密钥；不设则在数据目录生成 `secret.key`（权限 600）。多机部署时设成同一个值 |
+| `STUDYPOD_PERIOD_TIMES` | 空 | 节次对应的上课时间，如 `1=08:00,2=08:50,3=10:00`；不设则课表只显示“第几节” |
+| `STUDYPOD_SMTP_HOST` / `_PORT` / `_USER` / `_PASSWORD` / `_SENDER` | 空 | 订阅推送的邮件渠道（不配则只有站内提醒和企业微信） |
+| `STUDYPOD_CRAWL_MINUTES` | `120` | 抓取间隔；`0` 表示只在手动刷新时抓 |
+| `STUDYPOD_LLM_BASE_URL` / `_API_KEY` / `_MODEL` | 空 | 任意 OpenAI 兼容接口，如 DeepSeek `https://api.deepseek.com` + `deepseek-chat`，通义千问 `https://dashscope.aliyuncs.com/compatible-mode/v1` + `qwen-plus` |
+| `STUDYPOD_PAPERNEST_FEATURES` | 见 `.env.example` | 论文模块开启的功能；默认关掉 Zotero、备份恢复、科研小组 |
 
 ## 架构
 
@@ -69,7 +69,7 @@ XUEBAN_LLM_MODEL=deepseek-chat
 
 | 风格 | 体现在哪 |
 | --- | --- |
-| **微内核（插件）** | 内核只管身份、校园统一认证会话、配置、事件总线、模型网关和模块装配；通知、日程、生活舱、天气、论文、智能体、知识库、推送都是插件，`XUEBAN_MODULES` 增删即可 |
+| **微内核（插件）** | 内核只管身份、校园统一认证会话、配置、事件总线、模型网关和模块装配；通知、日程、生活舱、天气、论文、智能体、知识库、推送都是插件，`STUDYPOD_MODULES` 增删即可 |
 | **管道-过滤器** | 通知抓取：列表页 → 解析 → 去重 → 详情页 → 规则打分 → 截止日期抽取 → 入库 → 发布事件 →（可选）大模型复核，每一步可单独替换、可拆下 |
 | **事件驱动（发布-订阅）** | 通知模块只发布 `notices.new`，订阅推送和问答知识库各自订阅；同学用学号登录时内核发布 `campus.linked`，通知（读门户）、日程（同步课表）、生活舱（查网费、电量、校园卡）各自响应；生活舱发 `notify`（电量低、网费欠费、校园卡余额不足），由订阅推送投递。模块之间互不 import |
 
@@ -97,6 +97,7 @@ papernest/  舍友的独立仓库，可单独运行
 ```
 
 - **模块契约**（`server/kernel/module.py`）：`router`（挂到 `/api/<id>`）、`tools`（给智能体的函数）、`brief`（每日简报片段）、`startup/shutdown`。新增功能 = 新增一个模块包，不改内核。
+- **界面样式**：网页版的样式都在 `web/src/styles.css`，配色、圆角、阴影、字体是文件开头 `:root` 里的 `--sp-*` 设计变量（design tokens），组件只引用变量。改界面直接改源码、走 Git 提交；换一套配色只改这些变量。论文模块（PaperNest）的主题变量是 `--pn-*`，在 `papernest/frontend/src/theme.css`。
 - **模块间不互相 import**：智能体和日程只通过内核的工具表调用其他模块；推送和知识库只通过事件总线收到新通知。事件主题列在 `server/kernel/bus.py`。
 - **通知流水线**：列表页 → 通用解析（博达 CMS 的 `line_uN_M` 条目 + 就业网 `<li>`）→ 去重 → 详情页（只取正文容器，跳到公众号的不取）→ 分类打分 → 截止日期抽取 → 入库。同一主机串行且间隔 1.5 秒。
 
@@ -135,7 +136,7 @@ papernest/  舍友的独立仓库，可单独运行
 - 移植结果与 Node.js 原实现逐字节一致（`tests/test_campus.py` 里有对照向量），测试用的模拟缴费平台会逐个校验签名。
 - 相对原实现的改进：统一认证错误按学校返回的错误码解析（原实现按字符串解析，只能报“登录失败”，也不能把验证码交给本人）；校园卡“本月消费”翻页统计全月（原实现只取第一页 50 条）；校园网先取 JSON、失败再解析页面；会话按用户加密保存在数据库里，重启不丢，原实现放在内存里；三个数据源在同一个会话里依次查询，避免并发写坏 Cookie。
 
-部署提醒：学生把统一认证密码交给平台，前提是信任部署者。请只在自己或可信的服务器上部署，务必走 HTTPS（`XUEBAN_PUBLIC_ORIGIN=https://...`），数据目录里的 `secret.key` 和数据库不要外传。
+部署提醒：学生把统一认证密码交给平台，前提是信任部署者。请只在自己或可信的服务器上部署，务必走 HTTPS（`STUDYPOD_PUBLIC_ORIGIN=https://...`），数据目录里的 `secret.key` 和数据库不要外传。
 
 ## PaperNest 的改动（`papernest/`，分支 `embeddable-redesign`）
 

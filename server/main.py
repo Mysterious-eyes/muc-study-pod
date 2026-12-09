@@ -2,7 +2,7 @@
 
     python -m server.main            # 默认 http://127.0.0.1:8780
 
-按 XUEBAN_MODULES 装配模块；每个模块都是 server/modules/<id> 下的一个包，导出 create() -> Module。
+按 STUDYPOD_MODULES 装配模块；每个模块都是 server/modules/<id> 下的一个包，导出 create() -> Module。
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from .kernel.config import PLATFORM_NAME, ROOT, Settings
 from .kernel.llm import LLM
 from .kernel.module import Kernel
 
-log = logging.getLogger('xueban')
+log = logging.getLogger('studypod')
 PUBLIC_API = {'/api/auth/session', '/api/auth/login', '/api/auth/register', '/api/auth/campus', '/api/platform'}
 
 

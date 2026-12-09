@@ -1,6 +1,6 @@
 /** 平台标志：墨色底上翻开的书 + 一点明黄（学习伙伴）。不使用学校校徽，避免被误认为官方产品。 */
 export default function Logo({size = 36}: {size?: number}) {
-  return <svg className="xb-logo" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+  return <svg className="sp-logo" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
     <rect width="64" height="64" rx="18" fill="#1c1f26"/>
     <path d="M14 22c7-3 13-3 18 1v24c-5-4-11-4-18-1z" fill="#fff" opacity=".95"/>
     <path d="M50 22c-7-3-13-3-18 1v24c5-4 11-4 18-1z" fill="#fff" opacity=".72"/>
