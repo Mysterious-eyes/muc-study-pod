@@ -13,3 +13,4 @@
 .paper.dim { opacity: .75; }
 .tag.ai { background: var(--sp-primary-soft); color: var(--sp-primary-dark); }
 .center { text-align: center; }
+.model-link { margin: -6rpx 0 16rpx 8rpx; font-size: 24rpx; color: var(--sp-text); }

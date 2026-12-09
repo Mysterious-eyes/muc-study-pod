@@ -1,0 +1,10 @@
+.msg { padding: 18rpx 24rpx; border-radius: var(--sp-radius-sm); font-size: 24rpx; margin-bottom: 20rpx; }
+.msg.ok { background: var(--sp-green-soft); color: var(--sp-green); }
+.msg.err { background: var(--sp-red-soft); color: var(--sp-red); }
+.now { background: var(--sp-primary-soft); }
+.now.own { background: var(--sp-amber-soft); border-color: var(--sp-yellow); }
+.now-name { font-size: 32rpx; font-weight: 700; color: var(--sp-ink); margin: 6rpx 0 8rpx; }
+.center { line-height: 82rpx; margin-top: 18rpx; }
+.label { margin-top: 6rpx; }
+.top { margin-top: 16rpx; }
+.btn.danger { color: var(--sp-red); }

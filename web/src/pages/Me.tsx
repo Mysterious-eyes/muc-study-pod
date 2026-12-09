@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {BellRing, CheckCircle2, CircleAlert, FileUp, GraduationCap, Library, LogOut, Save, Send, Trash2, Unlink} from 'lucide-react';
+import {BellRing, CheckCircle2, ChevronRight, CircleAlert, FileUp, GraduationCap, Library, LogOut, Save, Send, ShieldCheck, Trash2, Unlink, UserRound} from 'lucide-react';
 import {api, getToken, profileText, TOKEN_HEADER, type CampusAccount, type Platform, type Profile, type User} from '../api';
 import ProfileFields from '../components/ProfileFields';
 import CampusLogin from '../components/CampusLogin';
@@ -9,7 +9,7 @@ type KDoc = {id: string; title: string; chunks: number; created: string};
 const TAGS = ['考试成绩', '选课学籍', '奖助评优', '竞赛创新', '讲座活动', '就业实习', '升学深造', '学位论文', '交流留学', '生活服务', '安全健康', '志愿实践'];
 type SourceRow = {id: string; name: string; url: string; restricted?: boolean; run?: {status: string; found: number; added: number; finished: string; message: string}};
 
-export default function Me({user, platform, onChange, onLogout}: {user: User; platform?: Platform; onChange: () => Promise<void>; onLogout: () => void}) {
+export default function Me({user, platform, onChange, onLogout, onAdmin}: {user: User; platform?: Platform; onChange: () => Promise<void>; onLogout: () => void; onAdmin?: () => void}) {
   const [profile, setProfile] = useState<Profile>(user.profile);
   const [saved, setSaved] = useState(false);
   const [sources, setSources] = useState<SourceRow[]>([]);
@@ -24,7 +24,7 @@ export default function Me({user, platform, onChange, onLogout}: {user: User; pl
       <div className="sp-me-info">
         <div className="sp-me-title">
           <h1>{user.display}</h1>
-          {user.admin && <span className="sp-pill ok">管理员</span>}
+          {user.admin && <span className="sp-admin-badge small"><ShieldCheck size={12}/>管理员</span>}
           {user.campus && <span className={'sp-pill ' + (user.campus === 'ok' ? 'ok' : 'warn')}>{user.campus === 'ok' ? '校园账号已连接' : '登录已过期'}</span>}
         </div>
         <p>{profileText(user.profile) || '尚未完善个人画像'} · 画像仅保存在本平台用于通知个性化排序</p>
@@ -32,43 +32,51 @@ export default function Me({user, platform, onChange, onLogout}: {user: User; pl
       <button className="sp-btn" onClick={onLogout}><LogOut size={16}/>退出登录</button>
     </section>
 
-    <Campus user={user} onChange={onChange}/>
-    <div className="sp-grid">
-      <section className="sp-panel span-2">
-        <header><h2>身份与偏好</h2></header>
-        <ProfileFields value={profile} onChange={setProfile}/>
-        <button className="sp-btn primary" onClick={save}>{saved ? <><CheckCircle2 size={16}/>已保存</> : <><Save size={16}/>保存</>}</button>
-        <div className="sp-howto">
-          <h3>通知是怎么筛选的？</h3>
-          <ol>
-            <li><b>来源先验</b>：教务处、研究生院、就业网加分；学校主站“通知公告”以采购和人事为主，减分。</li>
-            <li><b>关键词信号</b>：标题里的“学生、选课、奖学金、竞赛、实习……”加分，“比选、采购、职称、经费、教职工……”减分；标题权重是正文的两倍。</li>
-            <li><b>称呼语</b>：正文开头写“全体教职工：”还是“各位同学：”，是最可靠的受众信号。</li>
-            <li><b>个人画像</b>：研究生院通知对本科生减分；“2027届”“2023级”与你匹配时加分；其他校区的通知减分；发布超过 4 个月的降权。</li>
-            <li><b>兴趣</b>：下面“兴趣”里填的词（如 民族学、考古）出现在标题里加 8 分。</li>
-            <li><b>大模型复核</b>（配置大模型后启用）：规则分在 30–75 之间、规则拿不准的通知交给大模型再看一眼，它给出“对学生的价值” 0–100 分和一句理由；修正值 = (模型分 − 规则分) × 0.6，最多 ±25 分，作为单独一行写进明细。规则决定大局，模型只在拿不准的地方纠偏。</li>
-            <li>相关度 ≥ 55 且不是教职工通知，就进入“为你筛选”。每条通知都能看到具体加减分；觉得不对就点“有用 / 与我无关”。感兴趣的通知点日历按钮，把截止或活动时间加入日程。</li>
-          </ol>
-        </div>
-      </section>
+    {user.admin && onAdmin && <button className="sp-admin-entry" onClick={onAdmin}>
+      <ShieldCheck size={22}/>
+      <span><b>管理后台</b><small>平台大模型接口 · 论文模块数据存储 · 问答知识库</small></span>
+      <ChevronRight size={18}/>
+    </button>}
 
-      <section className="sp-panel">
+    <div className="sp-me-layout">
+      <div className="sp-me-main">
+        <Campus user={user} onChange={onChange}/>
+        <section className="sp-panel sp-section">
+          <header><h2><UserRound size={18}/>身份与偏好</h2></header>
+          <ProfileFields value={profile} onChange={setProfile}/>
+          <button className="sp-btn primary" onClick={save}>{saved ? <><CheckCircle2 size={16}/>已保存</> : <><Save size={16}/>保存</>}</button>
+          <details className="sp-howto">
+            <summary>通知是怎么筛选的？</summary>
+            <ol>
+              <li><b>来源先验</b>：教务处、研究生院、就业网加分；学校主站“通知公告”以采购和人事为主，减分。</li>
+              <li><b>关键词信号</b>：标题里的“学生、选课、奖学金、竞赛、实习……”加分，“比选、采购、职称、经费、教职工……”减分；标题权重是正文的两倍。</li>
+              <li><b>称呼语</b>：正文开头写“全体教职工：”还是“各位同学：”，是最可靠的受众信号。</li>
+              <li><b>个人画像</b>：研究生院通知对本科生减分；“2027届”“2023级”与你匹配时加分；其他校区的通知减分；发布超过 4 个月的降权。</li>
+              <li><b>兴趣</b>：下面“兴趣”里填的词（如 民族学、考古）出现在标题里加 8 分。</li>
+              <li><b>大模型复核</b>（配置大模型后启用）：规则分在 30–75 之间、规则拿不准的通知交给大模型再看一眼，它给出“对学生的价值” 0–100 分和一句理由；修正值 = (模型分 − 规则分) × 0.6，最多 ±25 分，作为单独一行写进明细。规则决定大局，模型只在拿不准的地方纠偏。</li>
+              <li>相关度 ≥ 55 且不是教职工通知，就进入“为你筛选”。每条通知都能看到具体加减分；觉得不对就点“有用 / 与我无关”。感兴趣的通知点日历按钮，把截止或活动时间加入日程。</li>
+            </ol>
+          </details>
+        </section>
+        {platform?.modules.some(m => m.id === 'alerts') && <Alerts/>}
+        {!user.admin && platform?.modules.some(m => m.id === 'knowledge') && <Knowledge admin={false}/>}
+      </div>
+
+      <aside className="sp-panel sp-me-aside">
         <header><h2>平台状态</h2></header>
         <ul className="sp-status">
           <li>{platform?.llm.available ? <CheckCircle2 size={16} className="ok"/> : <CircleAlert size={16} className="warn"/>}
-            <span><b>大模型</b>{platform?.llm.available ? `已接入 ${platform.llm.model}` : '未配置，智能体使用离线规则模式；通知 AI 要点不可用。在项目根目录的 .env 里填 STUDYPOD_LLM_BASE_URL / _API_KEY / _MODEL 后重启即可'}</span></li>
-          {platform?.modules.map(m => <li key={m.id}><CheckCircle2 size={16} className="ok"/><span><b>{m.name}</b>{m.description}</span></li>)}
+            <span><b>大模型</b>{platform?.llm.available ? `已接入 ${platform.llm.model}` : user.admin ? '未配置，智能体使用离线规则模式。在“管理后台”里填写接口即可' : '未配置，智能体使用离线规则模式；通知 AI 要点不可用'}</span></li>
+          {platform?.modules.map(m => <li key={m.id} title={m.description}><CheckCircle2 size={16} className="ok"/><span><b>{m.name}</b><span className="sp-clamp">{m.description}</span></span></li>)}
         </ul>
         <h3 className="sp-sub">通知来源</h3>
-        <ul className="sp-status small">{sources.map(s => <li key={s.id}>
+        <ul className="sp-status small sp-sources">{sources.map(s => <li key={s.id} title={s.run?.message || ''}>
           {s.run?.status === 'ok' ? <CheckCircle2 size={14} className="ok"/> : <CircleAlert size={14} className="warn"/>}
           <span><a href={s.url} target="_blank" rel="noreferrer"><b>{s.name}</b></a>{s.run ? (s.run.status === 'ok' ? `解析 ${s.run.found} 条` : s.run.message || s.run.status) : s.restricted ? '有同学绑定校园账号后读取' : '尚未抓取'}</span>
         </li>)}</ul>
         <p className="sp-muted small">{platform?.notice}</p>
-      </section>
+      </aside>
     </div>
-    {platform?.modules.some(m => m.id === 'alerts') && <Alerts/>}
-    {platform?.modules.some(m => m.id === 'knowledge') && <Knowledge admin={user.admin}/>}
   </div>;
 }
 
@@ -98,9 +106,16 @@ function Campus({user, onChange}: {user: User; onChange: () => Promise<void>}) {
       <div className="sp-actions"><button className="sp-btn primary" onClick={() => setRelogin(true)}><GraduationCap size={16}/>{acct.status === 'ok' ? '重新登录' : '重新登录恢复'}</button>
         <button className="sp-btn" onClick={unlink}><Unlink size={15}/>解除绑定</button></div>
     </div> : <div className="sp-campus-bind">
-      <p className="sp-muted">{acct ? '输入统一认证密码，刷新学校登录状态。' : '用学号绑定统一身份认证后，平台可以读取信息门户里只有登录才能看到的通知栏、研究生课表、校园网流量、丰台宿舍剩余电量和校园卡余额。'}</p>
-      <CampusLogin onDone={done} submitLabel={acct ? '重新登录' : '绑定校园账号'} defaultId={acct?.student_id || (/^\d{6,}$/.test(user.name) ? user.name : '')}/>
-      {relogin && <button className="sp-link" onClick={() => setRelogin(false)}>取消</button>}
+      <div className="sp-campus-intro">
+        <p className="sp-muted">{acct ? '输入统一认证密码，刷新学校登录状态。' : '用学号绑定统一身份认证后，平台可以读取只有登录才能看到的信息：'}</p>
+        {!acct && <ul className="sp-campus-gets">
+          <li>信息门户通知栏</li><li>研究生课表，并自动补全入学年级和专业</li><li>校园网流量</li><li>丰台宿舍剩余电量</li><li>校园卡余额</li>
+        </ul>}
+      </div>
+      <div>
+        <CampusLogin onDone={done} submitLabel={acct ? '重新登录' : '绑定校园账号'} defaultId={acct?.student_id || (/^\d{6,}$/.test(user.name) ? user.name : '')}/>
+        {relogin && <button className="sp-link" onClick={() => setRelogin(false)}>取消</button>}
+      </div>
     </div>}
   </section>;
 }
@@ -142,7 +157,7 @@ function Alerts() {
   </section>;
 }
 
-function Knowledge({admin}: {admin: boolean}) {
+export function Knowledge({admin}: {admin: boolean}) {
   const [data, setData] = useState<{docs: KDoc[]; stats: {notices: number; portal?: number; uploads: number; chunks: number}}>();
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);

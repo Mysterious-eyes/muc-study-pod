@@ -1,0 +1,57 @@
+<view class="page">
+  <view wx:if="{{denied}}" class="alert">只有管理员可以打开管理后台。</view>
+  <block wx:else>
+    <view class="hero">
+      <text class="admin-badge">管理员专用</text>
+      <view class="hero-title">管理后台</view>
+      <view class="hero-sub">这里的设置作用于整个平台和所有同学。</view>
+    </view>
+    <view wx:if="{{msg}}" class="msg {{msgOk ? 'ok' : 'err'}}">{{msg}}</view>
+
+    <view class="card admin-card">
+      <view class="card-head"><text class="card-title">平台大模型接口</text>
+        <text wx:if="{{llm}}" class="badge {{llm.available ? 'green' : 'amber'}}">{{llm.available ? '已接入 ' + llm.model : '未配置'}}</text></view>
+      <view class="muted">智能体、通知复核、论文模块默认共用这一套。同学在论文模块里单独配了自己的模型时用他自己的。保存后立即生效。</view>
+      <view wx:if="{{llm}}" class="faint gap-top">当前配置来自：{{llm.sourceText}}{{llm.updatedText ? ' · ' + llm.updatedText + ' 保存' : ''}}</view>
+      <view class="label gap-top">接口地址</view>
+      <input class="input" value="{{form.base_url}}" data-field="base_url" bindinput="onField" placeholder="https://api.deepseek.com/v1"/>
+      <view class="label">模型名称</view>
+      <input class="input" value="{{form.model}}" data-field="model" bindinput="onField" placeholder="deepseek-chat"/>
+      <view class="label">API Key</view>
+      <input class="input" password value="{{form.api_key}}" data-field="api_key" bindinput="onField" placeholder="{{keyHint}}"/>
+      <view class="row gap wrap">
+        <button class="btn primary small" disabled="{{!!busy}}" bindtap="saveLlm">{{busy === 'save' ? '保存中…' : '保存并生效'}}</button>
+        <button class="btn small" disabled="{{!!busy}}" bindtap="testLlm">{{busy === 'test' ? '测试中…' : '测试连接'}}</button>
+        <button wx:if="{{llm.canReset}}" class="btn small" disabled="{{!!busy}}" bindtap="resetLlm">恢复 .env 配置</button>
+      </view>
+      <view class="faint gap-top">测试连接只测上面填的内容，不保存，会发起一次真实调用。密钥加密保存在服务器上。</view>
+    </view>
+
+    <view class="card admin-card">
+      <view class="card-head"><text class="card-title">论文模块数据存储</text></view>
+      <view class="muted">每位同学的论文库、笔记、研究方向、导图和 PDF 单独存放在服务器上。这里只统计数量和占用，不显示内容。</view>
+      <view wx:if="{{stats}}" class="row wrap stats">
+        <view class="stat-chip"><text class="v">{{stats.users}}</text>位同学有数据</view>
+        <view class="stat-chip"><text class="v">{{stats.total}}</text>总占用</view>
+        <view class="stat-chip"><text class="v">{{stats.saved}}</text>篇收藏</view>
+        <view class="stat-chip"><text class="v">{{stats.notes}}</text>条笔记</view>
+        <view class="stat-chip"><text class="v">{{stats.pdfs}}</text>份 PDF</view>
+      </view>
+      <view wx:for="{{rows}}" wx:key="space" class="space {{item.has_data ? '' : 'idle'}}">
+        <view class="row between">
+          <view class="who"><text class="b">{{item.display}}</text><text wx:if="{{item.admin}}" class="admin-mark">管理员</text><text wx:if="{{item.showName}}" class="faint"> {{item.name}}</text></view>
+          <text wx:if="{{item.has_data}}" class="drop" data-i="{{index}}" bindtap="dropSpace">清空</text>
+        </view>
+        <view wx:if="{{item.has_data}}" class="faint">收藏 {{item.saved || 0}} / 论文 {{item.papers || 0}} · 笔记 {{item.notes || 0}} · 方向 {{item.directions || 0}} · 导图 {{item.boards || 0}} · PDF {{item.pdfs || 0}} · {{item.sizeText}} · {{item.when}}</view>
+        <view wx:else class="faint">还没用过论文模块</view>
+      </view>
+      <view class="sub">服务器备份</view>
+      <view class="muted">把所有同学的论文数据打成一个压缩包，存在服务器的 data/backups/ 里。磁盘剩余 {{freeText}}。下载备份和导出单人数据请用网页版。</view>
+      <button class="btn primary block gap-top" disabled="{{!!busy}}" bindtap="backupAll">{{busy === 'backup' ? '正在备份，请稍候…' : '立即备份全部'}}</button>
+      <view wx:for="{{backups}}" wx:key="name" class="row between backup">
+        <view class="flex"><view class="b small-text">{{item.name}}</view><view class="faint">{{item.sizeText}} · {{item.when}}</view></view>
+        <text class="drop" data-i="{{index}}" bindtap="removeBackup">删除</text>
+      </view>
+    </view>
+  </block>
+</view>

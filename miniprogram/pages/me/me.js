@@ -30,6 +30,7 @@ Page({
     this.setData({ unread: 0, notes: this.data.notes.map(n => ({ ...n, read: 1 })) })
   },
   relogin() { wx.navigateTo({ url: '/pages/login/login' }) },
+  openAdmin() { wx.navigateTo({ url: '/pages/admin/admin' }) },
   async logout() {
     await api.logout()
     wx.reLaunch({ url: '/pages/login/login' })

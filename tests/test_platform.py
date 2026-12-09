@@ -282,3 +282,88 @@ def test_miniprogram_token_session(client):
     assert 'session' not in web.post('/api/auth/login', json={'name': '小程序同学', 'password': 'password123'}, headers={'X-Hub-Token': t}).json()
     assert mp.post('/api/auth/logout', headers={**auth, 'X-Hub-Token': s['token']}).json()['ok']
     assert mp.get('/api/auth/session', headers=auth).json()['user'] is None  # 退出后令牌作废
+
+
+def _other_user(app, name):
+    other = TestClient(app)
+    t = other.get('/api/auth/session').json()['token']
+    other.post('/api/auth/register', json={'name': name, 'password': 'password123'}, headers={'X-Hub-Token': t})
+    other.headers['X-Hub-Token'] = other.get('/api/auth/session').json()['token']
+    return other
+
+
+def test_admin_platform_llm_and_paper_module_override(client, monkeypatch):
+    """管理员在后台填平台大模型，立即生效；论文模块默认跟着平台走，单独配了自己的接口就用自己的，清除后回到平台。"""
+    from backend import ai  # PaperNest
+    from server.kernel import db as platform_db
+    monkeypatch.setattr(ai, 'public_url', lambda url, allow_local=False: url)  # 测试不联网，不做域名解析
+    assert _other_user(client.app, '普通同学乙').get('/api/admin/llm').status_code == 403
+
+    view = client.get('/api/admin/llm').json()
+    assert not view['available'] and view['source'] == 'none'
+    assert client.put('/api/admin/llm', json={'base_url': 'ftp://x', 'model': 'm', 'api_key': 'k'}).status_code == 400
+    view = client.put('/api/admin/llm', json={'base_url': 'https://llm.example.com/v1/', 'model': 'demo-chat',
+                                              'api_key': 'sk-platform-123456789'}).json()
+    assert view['available'] and view['source'] == 'admin' and view['key_hint'] == '…6789'
+    assert view['base_url'] == 'https://llm.example.com/v1'
+    with platform_db.connect() as c:  # 密钥加密保存
+        assert 'sk-platform' not in c.execute("SELECT value FROM platform_settings WHERE key='llm'").fetchone()[0]
+    platform = client.get('/api/platform').json()['llm']
+    assert platform == {'available': True, 'model': 'demo-chat', 'source': 'admin'}
+    # 不换地址可以不重填密钥；换了地址必须重填
+    assert client.put('/api/admin/llm', json={'base_url': 'https://llm.example.com/v1', 'model': 'demo-pro'}).json()['has_key']
+    assert client.put('/api/admin/llm', json={'base_url': 'https://other.example.com/v1', 'model': 'x'}).status_code == 400
+
+    # 论文模块：默认用平台模型
+    s = client.get('/api/papernest/settings').json()
+    assert s['host_llm']['available'] and s['host_llm']['model'] == 'demo-pro'
+    assert s['in_use']['id'] == 'host' and not s['in_use']['own']
+    # 单独配置自己的接口：保存后论文模块改用它
+    assert client.put('/api/papernest/providers/deepseek', json={'api_key': 'sk-own-abcdefgh', 'model': 'deepseek-chat'}).status_code == 200
+    s = client.get('/api/papernest/settings').json()
+    assert s['in_use'] == {'id': 'deepseek', 'name': 'DeepSeek', 'model': 'deepseek-chat', 'own': True, 'ready': True}
+    # 清除密钥：回到平台模型
+    client.put('/api/papernest/providers/deepseek', json={'clear_key': True})
+    assert client.get('/api/papernest/settings').json()['in_use']['id'] == 'host'
+    # 选了一个没填密钥的服务商，也回落到平台模型，不会报“请填写密钥”
+    client.put('/api/papernest/settings', json={'active_provider': 'kimi'})
+    assert client.get('/api/papernest/settings').json()['in_use']['id'] == 'host'
+    assert ai.task_provider('translate')['id'] == 'host'
+    client.put('/api/papernest/settings', json={'active_provider': 'host'})
+
+    # 恢复 .env（测试里没配），论文模块同步变为不可用
+    view = client.delete('/api/admin/llm').json()
+    assert not view['available'] and view['source'] == 'none'
+    assert not client.get('/api/papernest/settings').json()['host_llm']['available']
+
+
+def test_admin_paper_storage_backup_export_and_clear(client):
+    import io
+    import zipfile
+    client.get('/api/papernest/bootstrap')
+    other = _other_user(client.app, '普通同学丙')
+    assert other.get('/api/papers/admin/storage').status_code == 403
+    other.post('/api/papernest/directions', json={'name': '丙的方向', 'description': '', 'keywords': ['graph'], 'excludes': [], 'categories': []})
+
+    data = client.get('/api/papers/admin/storage').json()
+    rows = {u['name']: u for u in data['users']}
+    mine, theirs = rows['测试同学'], rows['普通同学丙']
+    assert mine['has_data'] and theirs['has_data'] and theirs['directions'] == 1 and data['total_bytes'] > 0
+    assert 'title' not in theirs  # 只看数量，不读内容
+
+    exported = client.get(f"/api/papers/admin/storage/{theirs['space']}/export")
+    assert exported.status_code == 200
+    assert 'papernest.sqlite3' in zipfile.ZipFile(io.BytesIO(exported.content)).namelist()
+    assert client.get('/api/papers/admin/storage/h-../export').status_code == 404  # 只认 h-<字母数字>，防止拼出别的路径
+    assert client.get('/api/papers/admin/backups/secret.key').status_code == 404
+
+    backup = client.post('/api/papers/admin/backups').json()
+    assert backup['spaces'] >= 2 and backup['backups'][0]['name'] == backup['name']
+    names = zipfile.ZipFile(io.BytesIO(client.get('/api/papers/admin/backups/' + backup['name']).content)).namelist()
+    assert f"{theirs['space']}/papernest.sqlite3" in names
+    assert client.delete('/api/papers/admin/backups/' + backup['name']).json()['backups'] == []
+
+    assert client.delete(f"/api/papers/admin/storage/{theirs['space']}").json()['removed']
+    rows = {u['name']: u for u in client.get('/api/papers/admin/storage').json()['users']}
+    assert not rows['普通同学丙']['has_data']
+    assert other.get('/api/papernest/bootstrap').json()['directions'] == []  # 再打开论文页得到一个空的新空间

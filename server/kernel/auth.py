@@ -71,6 +71,20 @@ def all_user_ids() -> list[str]:
         return [r[0] for r in c.execute('SELECT id FROM users')]
 
 
+def users_brief() -> list[dict]:
+    """管理后台用：账号列表（不含密码和画像）。"""
+    with db.connect() as c:
+        return [{'id': r['id'], 'name': r['name'], 'display': r['display'] or r['name'], 'admin': bool(r['admin']),
+                 'created': r['created'] or ''} for r in c.execute('SELECT id, name, display, admin, created FROM users ORDER BY created')]
+
+
+def require_admin(request: Request) -> dict:
+    user = getattr(request.state, 'user', None) or identity(request)
+    if not user or not user.get('admin'):
+        raise HTTPException(403, '只有管理员可以使用管理后台')
+    return user
+
+
 def public_user(u: dict) -> dict:
     return {'id': u['id'], 'name': u['name'], 'display': u.get('display') or u['name'], 'admin': bool(u['admin']),
             'profile': json.loads(u['profile'] or '{}'), 'campus': u.get('campus_status') or ''}

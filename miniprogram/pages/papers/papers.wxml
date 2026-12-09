@@ -3,6 +3,7 @@
     <view wx:for="{{views}}" wx:key="id" class="tab {{view === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setView">{{item.label}}</view>
   </view>
   <view wx:if="{{error}}" class="alert">{{error}}</view>
+  <view wx:if="{{modelText}}" class="model-link" bindtap="openModel"><text class="faint">大模型：</text>{{modelText}}<text class="faint"> · 单独配置 ›</text></view>
 
   <block wx:if="{{view !== 'library'}}">
     <picker wx:if="{{multiDir}}" range="{{dirNames}}" value="{{dirIndex}}" bindchange="pickDirection">

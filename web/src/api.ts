@@ -34,7 +34,7 @@ export type NoticeFeed = {items: Notice[]; total: number; counts: {all: number; 
 export type Deadline = Notice & {due: string; due_kind: 'deadline' | 'event'};
 export type Card = {type: 'notice' | 'deadline' | 'paper' | 'doc' | 'schedule'; id: string; title: string; meta: string; url?: string; deadline?: string};
 export type AgentReply = {reply: string; steps: {tool: string; args: Record<string, unknown>; summary: string}[]; cards: Card[]; mode: 'llm' | 'rules'; notice?: string};
-export type Platform = {name: string; modules: {id: string; name: string; icon: string; description: string; apiBase?: string; features?: string[]}[]; llm: {available: boolean; model: string}; notice: string};
+export type Platform = {name: string; modules: {id: string; name: string; icon: string; description: string; apiBase?: string; features?: string[]}[]; llm: {available: boolean; model: string; source?: 'admin' | 'env' | 'none'}; notice: string};
 
 const WEEK = '日一二三四五六';
 export function dayLabel(iso: string) {

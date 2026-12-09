@@ -38,10 +38,12 @@ function card(p, view) {
 Page({
   data: {
     views: VIEWS, view: 'today', modes: MODES.today, mode: 'recommended', statuses: STATUSES, status: '', q: '',
-    directions: [], dirNames: [], dirIndex: 0, multiDir: false, items: [], loading: false, daily: '', error: '', emptyText: '', ready: false
+    directions: [], dirNames: [], dirIndex: 0, multiDir: false, items: [], loading: false, daily: '', error: '', emptyText: '', ready: false,
+    modelText: ''
   },
   async onShow() {
     if (!(await api.requireUser().catch(() => null))) return
+    this.refreshModel()
     if (this.data.ready) return this.load()
     try {
       const boot = await api.call('/papernest/bootstrap')
@@ -52,6 +54,15 @@ Page({
     } catch (e) { this.setData({ error: e.message }) }
   },
   async onPullDownRefresh() { await this.load(); wx.stopPullDownRefresh() },
+  async refreshModel() {
+    // 论文模块正在用哪个大模型：平台的，还是自己单独配置的
+    try {
+      const s = await api.call('/papernest/settings')
+      const u = s.in_use
+      this.setData({ modelText: !u ? '未配置' : u.own ? `自己配置的 ${u.name}` : s.host_llm && s.host_llm.available ? `平台模型 ${u.model}` : '平台未配置' })
+    } catch (e) { /* 读不到时不显示 */ }
+  },
+  openModel() { wx.navigateTo({ url: '/pages/papermodel/papermodel' }) },
   direction() {
     const d = this.data.directions[this.data.dirIndex]
     return d ? d.id : ''
