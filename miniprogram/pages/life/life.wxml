@@ -1,0 +1,74 @@
+<view class="page" wx:if="{{v}}">
+  <view wx:if="{{v.demo}}" class="alert warn">正在看示例数据（数值虚构）。</view>
+  <view wx:if="{{!v.linked && !v.demo}}" class="card">
+    <view class="muted">网费、电量、校园卡要用你的统一身份认证读取。先用学号登录校园账号。</view>
+    <view class="row gap top-gap"><button class="btn small primary" bindtap="goMe">去绑定校园账号</button><button class="btn small" bindtap="demo">看看示例</button></view>
+  </view>
+  <view wx:if="{{v.expired}}" class="alert warn">校园账号登录已过期，下面是上次查到的数据。到“我的”重新登录一次即可。</view>
+  <view wx:if="{{busy}}" class="faint center">正在从学校系统读取…</view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">校园网</text><text class="faint">{{v.net.updated}}</text></view>
+    <view wx:if="{{v.netError}}" class="alert warn">{{v.netError}}</view>
+    <view wx:if="{{!v.net}}" class="muted">还没有数据。</view>
+    <block wx:else>
+      <view class="row">
+        <view class="stat"><view class="faint">余额</view><view class="v">{{v.net.balance}}<text class="u">元</text></view></view>
+        <view class="stat"><view class="faint">状态</view><view class="v small">{{v.net.status}}</view></view>
+        <view class="stat"><view class="faint">欠费</view><view class="v small">{{v.net.arrears}}</view></view>
+      </view>
+      <view wx:if="{{v.net.freeGb}}" class="quota">
+        <view class="row between"><text>免费额度 {{v.net.freeGb}} GB</text><text>剩 <text class="b">{{v.net.freeLeft}} GB</text></text></view>
+        <progress percent="{{v.net.freePct}}" stroke-width="8" activeColor="{{v.net.freeColor}}" backgroundColor="#eef0fd" border-radius="8"/>
+        <view class="faint">本期已用 {{v.net.used}}{{v.net.overText}}</view>
+      </view>
+      <view wx:for="{{v.net.packages}}" wx:key="name" class="quota">
+        <view class="row between"><text>流量包 {{item.name}}</text><text>剩 <text class="b">{{item.remain}}</text> / {{item.total}}</text></view>
+        <progress percent="{{item.pct}}" stroke-width="8" activeColor="#4459e6" backgroundColor="#eef0fd" border-radius="8"/>
+      </view>
+      <view wx:if="{{v.net.mode === 'default_free'}}" class="faint">没有购买其他流量包，按默认免费额度计费。</view>
+      <view wx:if="{{v.net.mode === 'with_packages'}}" class="faint">流量包和免费额度分开显示，学校的统计口径里两者可能重叠，不能直接相加。</view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">宿舍电量</text><text class="faint">{{v.power.room}}</text></view>
+    <view wx:if="{{v.power.error && v.power.auto}}" class="alert warn">{{v.power.error}}</view>
+    <view wx:if="{{v.power.kwh === null}}" class="muted">{{v.power.auto ? (v.power.hasRoom ? '还没有查到，下拉刷新试试。' : '先在网页版“生活舱”设置宿舍号。') : '缴费平台目前只有丰台校区的电费项目，其他校区可以在下面手动记一笔。'}}</view>
+    <block wx:else>
+      <view class="kwh l-{{v.power.level}}">{{v.power.kwh}}<text class="u">度</text></view>
+      <view class="faint">{{v.power.when}}</view>
+      <view class="scale"><view class="scale-bar l-{{v.power.level}}" style="width: {{v.power.scale}}%"></view></view>
+      <view class="row between ticks"><text>0</text><text>20</text><text>50</text><text>100</text><text>200+</text></view>
+      <view class="row">
+        <view class="stat"><view class="faint">日均用电</view><view class="v small">{{v.power.daily}}<text class="u">度</text></view></view>
+        <view class="stat"><view class="faint">还能用</view><view class="v small">{{v.power.left}}<text class="u">天</text></view></view>
+        <view class="stat"><view class="faint">提醒线</view><view class="v small">{{v.power.threshold}}<text class="u">度</text></view></view>
+      </view>
+    </block>
+    <view wx:if="{{v.power.low}}" class="alert top-gap">电量已低于提醒线，记得充电费。</view>
+    <view wx:if="{{!v.demo}}" class="row gap top-gap">
+      <input class="input flex" type="digit" value="{{kwh}}" bindinput="onKwh" placeholder="手动记一笔剩余电量（度）"/>
+      <button class="btn small" bindtap="record">记一笔</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">校园卡</text><text class="faint">{{v.card.updated}}</text></view>
+    <view wx:if="{{v.cardError}}" class="alert warn">{{v.cardError}}</view>
+    <view wx:if="{{!v.card}}" class="muted">还没有数据。</view>
+    <block wx:else>
+      <view class="cardface"><view class="faint white">校园卡余额</view><view class="big">{{v.card.balance}}<text class="u white">元</text></view></view>
+      <view class="row">
+        <view class="stat"><view class="faint">本月消费</view><view class="v small">{{v.card.expense}}</view></view>
+        <view class="stat"><view class="faint">本月入账</view><view class="v small">{{v.card.income}}</view></view>
+        <view class="stat"><view class="faint">笔数</view><view class="v small">{{v.card.count}}</view></view>
+      </view>
+      <view wx:for="{{v.card.recent}}" wx:key="index" class="trade">
+        <view><view class="t">{{item.merchant || item.summary}}</view><view class="faint">{{item.when}}</view></view>
+        <text class="{{item.cls}}">{{item.amountText}}</text>
+      </view>
+    </block>
+  </view>
+  <view class="faint center">下拉立即刷新 · 明细只有你自己能看到</view>
+</view>

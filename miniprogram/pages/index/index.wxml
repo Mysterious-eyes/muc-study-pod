@@ -1,0 +1,65 @@
+<view class="hero">
+  <view class="row between">
+    <text class="date">{{today}}</text>
+    <view class="avatar" bindtap="goMe">{{user.display ? user.display[0] : '我'}}</view>
+  </view>
+  <view class="hello">{{hello}}，{{user.display || user.name}}</view>
+  <view class="ask row">
+    <input class="ask-input" value="{{ask}}" bindinput="onAsk" confirm-type="send" bindconfirm="send" placeholder="问问校园智能体：明天有什么课？"/>
+    <button class="btn small primary" bindtap="send">发送</button>
+  </view>
+  <view class="row stats">
+    <view class="hstat" bindtap="goNotices"><view class="hv">{{brief.forMe}}</view><view class="hl">为你筛选的通知</view></view>
+    <view class="hstat" bindtap="goNotices"><view class="hv">{{brief.filtered}}</view><view class="hl">已过滤的教职工公告</view></view>
+  </view>
+</view>
+
+<view class="page">
+  <view wx:if="{{weather}}" class="card weather">
+    <view class="row between">
+      <view>
+        <view class="temp">{{weather.now.temp}}°<text class="wtext">{{weather.now.text}} · 体感 {{weather.now.feels}}°</text></view>
+        <view class="muted">{{weather.place}} · 湿度 {{weather.now.humidity}}% · {{weather.now.wind_level}} 级风</view>
+      </view>
+      <view wx:if="{{weather.aqi}}" class="aqi aqi-{{weather.aqi.slug}}"><view>AQI {{weather.aqi.value}}</view><view>{{weather.aqi.level}}</view></view>
+    </view>
+    <view class="dress"><text class="badge amber">{{weather.dress.level}}</text>{{weather.dress.wear}}</view>
+    <view wx:for="{{weather.dress.tips}}" wx:key="*this" class="tip">· {{item}}</view>
+  </view>
+
+  <view wx:if="{{fees}}" class="card" bindtap="goLife">
+    <view class="card-head"><text class="card-title">生活舱</text><text class="faint">详情 ›</text></view>
+    <view class="row">
+      <view class="stat"><view class="faint">校园网</view><view class="v small">{{fees.net}}</view><view class="faint">{{fees.netNote}}</view></view>
+      <view class="stat"><view class="faint">宿舍电量</view><view class="v small {{fees.powerLow ? 'low' : ''}}">{{fees.power}}</view></view>
+      <view class="stat"><view class="faint">校园卡</view><view class="v small">{{fees.card}}</view></view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goSchedule">
+    <view class="card-head"><text class="card-title">近期日程</text><text class="faint">日历 ›</text></view>
+    <view wx:if="{{classes.length}}" class="classes">
+      <view class="faint green">今天的课</view>
+      <view wx:for="{{classes}}" wx:key="id" class="class-item"><text class="b">{{item.title}}</text><text class="faint"> {{item.note}}</text></view>
+    </view>
+    <view wx:if="{{!upcoming.length}}" class="muted">7 天内没有课以外的安排。在通知上点“加入日程”，或对智能体说“提醒我周五交作业”。</view>
+    <view wx:for="{{upcoming}}" wx:key="id" class="line"><view class="faint">{{item.when}}</view><view>{{item.label}} · {{item.title}}</view></view>
+  </view>
+
+  <view class="card" bindtap="goPapers">
+    <view class="card-head"><text class="card-title">论文研读</text><text class="faint">工作台 ›</text></view>
+    <view wx:if="{{!reading.length && !toRead.length}}" class="muted">还没有论文。在“论文”页设置研究方向，每天会推荐值得读的论文。</view>
+    <view wx:for="{{reading}}" wx:key="id" class="line" catchtap="openPaper" data-id="{{item.id}}"><view class="faint green">继续读{{item.read_page ? ' · 第 ' + item.read_page + ' 页' : ''}}</view><view class="b">{{item.title}}</view></view>
+    <view wx:for="{{toRead}}" wx:key="id" class="line" catchtap="openPaper" data-id="{{item.id}}"><view class="faint">待读</view><view>{{item.title}}</view></view>
+  </view>
+
+  <view class="card">
+    <view class="card-head"><text class="card-title">值得关注</text><text class="faint" bindtap="goNotices">全部 ›</text></view>
+    <view wx:if="{{!brief.news.length}}" class="muted">近 7 天没有新的、与你相关的通知。</view>
+    <view wx:for="{{brief.news}}" wx:key="id" class="news" data-id="{{item.id}}" bindtap="openNotice">
+      <view class="b">{{item.title}}</view>
+      <view class="faint">{{item.source_name}} · {{item.published || '日期待补充'}}</view>
+    </view>
+  </view>
+  <view class="faint center">非官方学生项目 · 信息以学校官网为准</view>
+</view>

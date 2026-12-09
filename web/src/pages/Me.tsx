@@ -133,7 +133,7 @@ function Alerts() {
 }
 
 function Knowledge({admin}: {admin: boolean}) {
-  const [data, setData] = useState<{docs: KDoc[]; stats: {notices: number; uploads: number; chunks: number}}>();
+  const [data, setData] = useState<{docs: KDoc[]; stats: {notices: number; portal?: number; uploads: number; chunks: number}}>();
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const load = () => api('/knowledge/docs').then(setData).catch(() => {});
@@ -151,8 +151,8 @@ function Knowledge({admin}: {admin: boolean}) {
   async function remove(id: string) { await api('/knowledge/docs/' + id, 'DELETE'); load(); }
   return <section className="xb-panel xb-section">
     <header><h2><Library size={18}/>问答知识库</h2></header>
-    <p className="xb-muted small">智能体回答“条件、流程、材料、时间”类问题时，从这里检索原文段落并注明出处。抓到的学生相关通知会自动加入；学生手册、学籍管理办法等文档由管理员上传。</p>
-    {data && <div className="xb-kb-stats"><span><b>{data.stats.notices}</b>篇通知</span><span><b>{data.stats.uploads}</b>份文档</span><span><b>{data.stats.chunks}</b>个段落</span></div>}
+    <p className="xb-muted small">智能体回答“条件、流程、材料、时间”类问题时，从这里检索原文段落并注明出处。抓到的学生相关通知会自动加入（信息门户的通知只给绑定了校园账号的同学检索）；学生手册、学籍管理办法等文档由管理员上传。</p>
+    {data && <div className="xb-kb-stats"><span><b>{data.stats.notices}</b>篇通知{data.stats.portal ? `（含门户 ${data.stats.portal} 篇，仅绑定校园账号可检索）` : ''}</span><span><b>{data.stats.uploads}</b>份文档</span><span><b>{data.stats.chunks}</b>个段落</span></div>}
     {data && data.docs.length > 0 && <ul className="xb-status small">{data.docs.map(d => <li key={d.id}><CheckCircle2 size={14} className="ok"/>
       <span><b>{d.title}</b>{d.chunks} 段 · {new Date(d.created).toLocaleDateString('zh-CN')}</span>
       {admin && <button className="xb-icon" onClick={() => remove(d.id)} aria-label="删除"><Trash2 size={14}/></button>}</li>)}</ul>}

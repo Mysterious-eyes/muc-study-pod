@@ -1,0 +1,6 @@
+{
+  "name": "muc-study-pod-miniprogram",
+  "private": true,
+  "type": "commonjs",
+  "description": "民大智学舱微信小程序，无第三方依赖"
+}

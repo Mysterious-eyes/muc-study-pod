@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="hero">
+    <view class="brand">民大智学舱</view>
+    <view class="slogan">把学校的消息、你的课表和论文，放在一个地方。</view>
+  </view>
+
+  <view class="card">
+    <view class="tabs">
+      <view class="tab {{mode === 'campus' ? 'on' : ''}}" data-mode="campus" bindtap="switchMode">学号登录</view>
+      <view class="tab {{mode === 'local' ? 'on' : ''}}" data-mode="local" bindtap="switchMode">本地账号</view>
+    </view>
+    <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+    <block wx:if="{{mode === 'campus'}}">
+      <view class="label">学号 / 工号</view>
+      <input class="input" type="number" value="{{sid}}" data-field="sid" bindinput="onInput" placeholder="统一身份认证账号"/>
+      <view class="label">统一认证密码</view>
+      <input class="input" password value="{{password}}" data-field="password" bindinput="onInput" placeholder="与信息门户相同"/>
+      <view wx:if="{{captchaImage}}" class="captcha">
+        <image src="{{captchaImage}}" mode="aspectFit" class="captcha-img"/>
+        <input class="input captcha-input" value="{{captcha}}" data-field="captcha" bindinput="onInput" placeholder="验证码（本人输入）"/>
+      </view>
+      <button class="btn primary block" bindtap="submitCampus" disabled="{{busy}}">{{busy ? '正在连接学校统一认证…' : '登录'}}</button>
+      <view class="privacy">密码只用于这一次登录，按学校登录页的方式加密后直接交给统一认证，平台不保存密码；只加密保存学校返回的登录状态，用来读取你本人的门户通知、课表、网费、电量和校园卡。</view>
+    </block>
+
+    <block wx:else>
+      <view class="label">用户名</view>
+      <input class="input" value="{{name}}" data-field="name" bindinput="onInput" placeholder="网页版注册的本地账号"/>
+      <view class="label">密码</view>
+      <input class="input" password value="{{localPassword}}" data-field="localPassword" bindinput="onInput"/>
+      <button class="btn primary block" bindtap="submitLocal" disabled="{{busy}}">{{busy ? '请稍候…' : '登录'}}</button>
+    </block>
+  </view>
+
+  <view class="server">
+    <text class="faint" bindtap="toggleServer">服务器：{{server}}（点此修改，仅开发时使用）</text>
+    <view wx:if="{{showServer}}" class="row gap">
+      <input class="input flex" value="{{server}}" data-field="server" bindinput="onInput" placeholder="https://你的域名"/>
+      <button class="btn small" bindtap="saveServer">保存</button>
+    </view>
+  </view>
+  <view class="faint center">非官方学生项目 · 信息以学校官网为准</view>
+</view>

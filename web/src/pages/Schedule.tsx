@@ -7,6 +7,8 @@ export type SItem = {id: string; title: string; due: string; time: string; kind:
 const KIND: Record<string, string> = {class: '课程', todo: '待办', homework: '作业', exam: '考试', paper: '读论文', notice: '通知截止', event: '活动'};
 type Timetable = {term: {name: string; start: string; end: string} | null; courses: {code: string; name: string; when: string; room: string; teacher: string}[]; synced: string | null; message: string};
 const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
+/** 课程配色数量，和 styles.css 里的 .cc-0 … .cc-9 对应 */
+const COURSE_COLORS = 10;
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const todayIso = () => iso(new Date());
 
@@ -43,6 +45,14 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
   useEffect(() => { load().catch(e => setError(e.message)); }, [grid]);
 
   const byDay = useMemo(() => items.reduce<Record<string, SItem[]>>((acc, i) => { (acc[i.due] ||= []).push(i); return acc; }, {}), [items]);
+  // 不同课程用不同颜色：先按同步到的课表顺序编号，课表里没有的课再按名字排在后面，保证同一门课颜色固定、不同课不撞色
+  const courseOrder = useMemo(() => {
+    const names = tt?.courses.map(c => c.name) ?? [];
+    const extra = [...new Set(items.filter(i => i.kind === 'class').map(i => i.title))].filter(t => !names.includes(t)).sort();
+    return [...names, ...extra];
+  }, [tt, items]);
+  const courseClass = (title: string) => { const n = courseOrder.indexOf(title); return n >= 0 ? ' cc-' + (n % COURSE_COLORS) : ''; };
+  const kindClass = (i: SItem) => 'k-' + i.kind + (i.kind === 'class' ? courseClass(i.title) : '');
   const today = todayIso();
   const overdue = items.filter(i => i.origin === 'mine' && !i.done && i.due < today && i.kind !== 'class');
   const day = byDay[selected] || [];
@@ -69,7 +79,7 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
         <a className="xb-btn" href="/api/schedule/calendar.ics"><CalendarPlus size={16}/>导入手机日历</a></div>
     </header>
     {error && <div className="xb-alert" role="alert">{error}</div>}
-    {tt && (tt.synced ? <p className="xb-tt-line"><GraduationCap size={15}/>{tt.term?.name} · 已同步 {tt.courses.length} 门课：{tt.courses.map(c => c.name).join('、')}
+    {tt && (tt.synced ? <p className="xb-tt-line"><GraduationCap size={15}/>{tt.term?.name} · 已同步 {tt.courses.length} 门课：{tt.courses.map(c => <span key={c.code + c.name} className={'xb-course' + courseClass(c.name)}>{c.name}</span>)}
       <span>（{new Date(tt.synced).toLocaleString('zh-CN', {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'})} 从研究生教育管理系统同步）</span></p>
       : tt.message ? <p className="xb-tt-line warn"><GraduationCap size={15}/>课表还没同步：{tt.message}</p> : null)}
     <div className="xb-cal-wrap">
@@ -89,7 +99,7 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
             return <button key={k} className={'xb-cal-day' + (d.getMonth() !== month.getMonth() ? ' out' : '') + (k === today ? ' today' : '') + (k === selected ? ' on' : '')}
               onClick={() => setSelected(k)} aria-label={`${d.getMonth() + 1}月${d.getDate()}日，${list.length} 项`}>
               <b>{d.getDate()}</b>
-              {list.slice(0, 3).map(i => <i key={i.id} className={'k-' + i.kind + (i.done ? ' done' : '')} title={(i.time ? i.time + ' ' : '') + i.title + (i.note ? ' · ' + i.note : '')}>{i.title}</i>)}
+              {list.slice(0, 3).map(i => <i key={i.id} className={kindClass(i) + (i.done ? ' done' : '')} title={(i.time ? i.time + ' ' : '') + i.title + (i.note ? ' · ' + i.note : '')}>{i.title}</i>)}
               {list.length > 3 && <em>+{list.length - 3}</em>}
             </button>;
           })}
@@ -101,8 +111,8 @@ export default function Schedule({user, nav}: {user: User; nav: Nav}) {
           <header><h2>{dayLabel(selected)}</h2></header>
           {day.length === 0 ? <p className="xb-empty-line">这天还没有安排。</p> :
             <ul className="xb-day-list">{day.map(i => <li key={i.id} className={i.done ? 'done' : ''}>
-              {i.origin === 'mine' && i.kind !== 'class' ? <input type="checkbox" checked={!!i.done} onChange={() => toggle(i)} aria-label="完成"/> : <span className={'xb-dot k-' + i.kind}/>}
-              <div><strong>{i.title}</strong><small><span className={'xb-kind k-' + i.kind}>{KIND[i.kind] || '待办'}</span>{i.time && ` ${i.time}`}{i.note && ` · ${i.note}`}</small></div>
+              {i.origin === 'mine' && i.kind !== 'class' ? <input type="checkbox" checked={!!i.done} onChange={() => toggle(i)} aria-label="完成"/> : <span className={'xb-dot ' + kindClass(i)}/>}
+              <div><strong>{i.title}</strong><small><span className={'xb-kind ' + kindClass(i)}>{KIND[i.kind] || '待办'}</span>{i.time && ` ${i.time}`}{i.note && ` · ${i.note}`}</small></div>
               <span className="xb-day-acts">
                 {i.url && <a className="xb-icon" href={i.url} target="_blank" rel="noreferrer" aria-label="原文"><ExternalLink size={15}/></a>}
                 {i.origin === 'notice' ? <button className="xb-link" onClick={() => adopt(i)} title="加入后可以勾选完成">加入我的</button>

@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">添加事项</text>
+      <button wx:if="{{campus}}" class="btn small" bindtap="sync" disabled="{{syncing}}">{{syncing ? '同步中…' : '同步课表'}}</button>
+    </view>
+    <view wx:if="{{timetable}}" class="faint green">{{timetable.name}} · 已同步 {{timetable.count}} 门课</view>
+    <input class="input" value="{{form.title}}" bindinput="onTitle" placeholder="如：交课程报告" maxlength="120"/>
+    <view class="row gap">
+      <picker mode="date" value="{{form.due}}" bindchange="onDate" class="pick"><view class="input center">{{form.due}}</view></picker>
+      <picker mode="time" value="{{form.time}}" bindchange="onTime" class="pick"><view class="input center">{{form.time || '时间（可选）'}}</view></picker>
+      <picker range="{{kinds}}" value="{{form.kindIndex}}" bindchange="onKind" class="pick"><view class="input center">{{kinds[form.kindIndex]}}</view></picker>
+    </view>
+    <button class="btn primary block" bindtap="add">添加</button>
+  </view>
+
+  <view wx:if="{{overdue.length}}" class="card overdue">
+    <view class="card-title">逾期未完成 · {{overdue.length}}</view>
+    <view wx:for="{{overdue}}" wx:key="id" class="item" data-item="{{item}}" bindtap="itemActions">
+      <view class="k k-{{item.kind}}">{{item.label}}</view>
+      <view class="body"><view class="t">{{item.title}}</view><view class="faint">{{item.when}}</view></view>
+    </view>
+  </view>
+
+  <view wx:if="{{!days.length}}" class="empty">30 天内没有安排。在通知上点“加入日程”，或在上面添加。</view>
+  <view wx:for="{{days}}" wx:for-item="day" wx:key="date" class="card">
+    <view class="day">{{day.label}}</view>
+    <view wx:for="{{day.items}}" wx:key="id" class="item {{item.done ? 'done' : ''}}" data-item="{{item}}" bindtap="itemActions">
+      <view class="k k-{{item.kind}}">{{item.label}}</view>
+      <view class="body">
+        <view class="t">{{item.title}}</view>
+        <view class="faint">{{item.time}}{{item.time && item.note ? ' · ' : ''}}{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="faint center-text">点一条事项可以标记完成、删除或从日程移除</view>
+</view>

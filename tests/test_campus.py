@@ -125,6 +125,9 @@ def test_portal_notices_only_for_linked_students(app, school):
         assert item['url'].startswith('https://my.muc.edu.cn/#/print?type=32&notice_id=900001')
         staff = c.get('/api/notices?scope=all&source=portal-5').json()['items'][0]
         assert not staff['for_me']  # “各位老师：”开头的个税通知被过滤
+        # 门户通知进入知识库，但只有绑定了校园账号的同学检索得到
+        assert wait_for(lambda: any('长跑' in r['title'] for r in c.get('/api/knowledge/search?q=长跑比赛报名').json()['results']))
+        assert c.get('/api/knowledge/docs').json()['stats']['portal'] >= 1
     finally:
         c.__exit__(None, None, None)
     other = new_client(app)  # 没绑定校园账号的本地账号看不到门户通知
@@ -133,6 +136,7 @@ def test_portal_notices_only_for_linked_students(app, school):
         other.headers['X-Hub-Token'] = other.get('/api/auth/session').json()['token']
         assert other.get('/api/notices?scope=all&source=portal-32').json()['total'] == 0
         assert other.get(f'/api/notices/{item["id"]}').status_code == 404
+        assert not any('长跑' in r['title'] for r in other.get('/api/knowledge/search?q=长跑比赛报名').json()['results'])
     finally:
         other.__exit__(None, None, None)
 

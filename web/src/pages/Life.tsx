@@ -54,11 +54,29 @@ export default function Life({nav}: {nav: Nav}) {
       <p>这些数据要用你的统一身份认证读取。先在“我的”页面用学号登录校园账号；没绑定时也可以手动记电量读数。</p>
       <button className="xb-btn primary" onClick={() => nav('/me')}>去绑定校园账号</button></div>}
     {view?.status === 'expired' && <div className="xb-alert warn">校园账号登录已过期，下面是上次查到的数据。去“我的”页面重新登录一次即可。</div>}
+    {view && <LifeStats u={view}/>}
     {!view ? <LoaderCircle className="xb-spin"/> : <div className="xb-life-grid">
       <NetworkCard slot={view.network} url={view.urls.network} busy={busy}/>
       <PowerCard u={view} busy={busy} onChange={setU} onRefresh={() => refresh(true, ['power'])}/>
       <EcardCard slot={view.ecard} busy={busy}/>
     </div>}
+  </div>;
+}
+
+/** 页面顶部的四个大数字：只读取下面三张卡片已经在用的数据，不额外请求接口 */
+function LifeStats({u}: {u: Utilities}) {
+  const net = u.network.data;
+  const p = net?.products[0];
+  const kwh = u.power.data?.kwh ?? u.power.last?.kwh;
+  const level = u.power.data?.level ?? (kwh === undefined ? '' : kwh < 20 ? 'critical' : kwh < 50 ? 'warning' : 'healthy');
+  const est = u.power.estimate;
+  const card = u.ecard.data;
+  if (!net && kwh === undefined && !card) return null;
+  return <div className="xb-life-stats">
+    {net && <div className="xb-stat-tile dark"><small>校园网余额</small><strong>{yuan(net.balance)}<em>元</em></strong><span>状态 {net.status || '未知'}{net.arrears ? ` · ${net.arrears === '否' ? '未欠费' : '欠费'}` : ''}</span></div>}
+    {kwh !== undefined && <div className={'xb-stat-tile ' + (level === 'critical' || u.power.low ? 'red' : 'yellow')}><small>宿舍剩余电量</small><strong>{kwh}<em>度</em></strong><span>{est && est.days_left !== null ? `约还能用 ${est.days_left} 天` : '多查几天就能估算还能用几天'}</span></div>}
+    {card && <div className="xb-stat-tile blue"><small>校园卡余额</small><strong>{yuan(card.balance)}<em>元</em></strong><span>本月消费 {yuan(card.month.expense)} 元</span></div>}
+    {p && p.mode !== 'unlimited' && p.free_gb !== null && <div className="xb-stat-tile"><small>免费额度剩余</small><strong>{p.free_left_gb ?? '–'}<em>GB</em></strong><span>共 {p.free_gb} GB{p.checkout_date ? ` · ${p.checkout_date} 结算` : ''}</span></div>}
   </div>;
 }
 

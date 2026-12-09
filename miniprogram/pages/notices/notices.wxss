@@ -1,0 +1,10 @@
+.count { margin-left: 6rpx; font-size: 20rpx; background: #fff; color: var(--primary-dark); padding: 0 10rpx; border-radius: 999rpx; }
+.notice.dim { opacity: .72; }
+.top { align-items: flex-start; }
+.meta { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8rpx; }
+.score { width: 64rpx; height: 64rpx; border-radius: 50%; border: 6rpx solid var(--primary-soft); display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 600; color: var(--primary-dark); flex-shrink: 0; margin-left: 12rpx; }
+.title { font-size: 30rpx; font-weight: 600; color: var(--ink); margin: 12rpx 0 8rpx; line-height: 1.5; }
+.title.read { color: var(--muted); }
+.tag.ai { background: var(--primary-soft); color: var(--primary-dark); }
+.summary { font-size: 24rpx; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 10rpx; }

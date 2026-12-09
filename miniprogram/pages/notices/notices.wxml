@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="tabs">
+    <view wx:for="{{scopes}}" wx:key="id" class="tab {{scope === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="setScope">
+      {{item.label}}<text wx:if="{{item.id === 'for_me' && counts.for_me !== undefined}}" class="count">{{counts.for_me}}</text><text wx:if="{{item.id === 'filtered' && counts.filtered !== undefined}}" class="count">{{counts.filtered}}</text>
+    </view>
+  </view>
+  <input class="input" confirm-type="search" bindconfirm="onSearch" placeholder="搜索标题和正文，如 奖学金、讲座"/>
+  <view wx:if="{{scope === 'filtered'}}" class="alert warn">这些通知被判断为面向教职工（采购、招聘、职称、项目申报等），或与你的身份、年级、校区关系不大。点开可以标记“有用”。</view>
+
+  <view wx:if="{{!items.length && !loading}}" class="empty">没有匹配的通知</view>
+  <view wx:for="{{items}}" wx:key="id" class="card notice {{item.forMe ? '' : 'dim'}}" data-id="{{item.id}}" bindtap="open">
+    <view class="row between top">
+      <view class="meta">
+        <text class="badge blue">{{item.src}}</text><text class="faint">{{item.published}}</text>
+        <text wx:if="{{item.staff}}" class="badge gray">教职工</text>
+        <text wx:if="{{item.due}}" class="badge {{item.urgent ? 'red' : 'amber'}}">{{item.due}}</text>
+        <text wx:if="{{item.event}}" class="badge blue">{{item.event}}</text>
+      </view>
+      <view class="score">{{item.score}}</view>
+    </view>
+    <view class="title {{item.read ? 'read' : ''}}">{{item.title}}</view>
+    <view wx:if="{{item.summary}}" class="summary">{{item.summary}}</view>
+    <view class="row wrap"><text wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this" class="tag">{{t}}</text><text wx:if="{{item.llm}}" class="tag ai">大模型已复核</text></view>
+  </view>
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{noMore}}" class="empty">没有更多了</view>
+</view>
