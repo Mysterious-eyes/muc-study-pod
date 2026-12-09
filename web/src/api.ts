@@ -20,7 +20,7 @@ export async function api<T = any>(path: string, method = 'GET', body?: unknown)
   return res.json();
 }
 
-export type Profile = {level?: string; grade?: string; campus?: string; college?: string; interests?: string[]};
+export type Profile = {level?: string; grade?: string; campus?: string; college?: string; major?: string; interests?: string[]};
 export type User = {id: string; name: string; display: string; admin: boolean; profile: Profile; campus: '' | 'ok' | 'expired'};
 export type CampusAccount = {student_id: string; real_name: string; college: string; status: 'ok' | 'expired'; linked: string; checked: string; message: string};
 export type Reason = {kind: string; text: string; delta: number};
@@ -49,7 +49,7 @@ export function daysUntil(iso: string) {
   const d = new Date(iso + 'T00:00:00'); const t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((d.getTime() - t.getTime()) / 86400000);
 }
-export const profileText = (p: Profile) => [p.level, p.grade && `${p.grade}级`, p.campus && `${p.campus}校区`, p.college].filter(Boolean).join(' · ');
+export const profileText = (p: Profile) => [p.level, p.grade && `${p.grade}级`, p.campus && `${p.campus}校区`, p.college, p.major].filter(Boolean).join(' · ');
 
 export type Weather = {ok: boolean; message?: string; campus: string; place: string; updated: string; stale?: boolean;
   now: {temp: number; feels: number; humidity: number; wind_level: number; text: string; icon: string; is_day: boolean};

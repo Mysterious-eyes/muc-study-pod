@@ -6,7 +6,7 @@
 
 民大的节次对应的钟点各校区不同、官网也没有统一公布，所以默认只显示“第几节”；
 部署者可以用 STUDYPOD_PERIOD_TIMES="1=08:00,2=08:50,..." 配置钟点，配置后日程会带上开始时间。
-同时读本人的学籍记录（培养层次、校区），用于补全个人画像，让通知筛选和天气按本人情况来。
+同时读本人的学籍记录（培养层次、校区、入学年级、专业、学院），用于补全个人画像，让通知筛选和天气按本人情况来。
 本科生课表在教务系统，暂未接入。
 """
 from __future__ import annotations
@@ -130,10 +130,21 @@ async def fetch(user_id: str, student_id: str, today: date | None = None) -> dic
             'items': items, 'courses': courses, 'profile': profile_hints(me)}
 
 
+def _first(me: dict, *keys: str) -> str:
+    return next((str(me[k]).strip() for k in keys if str(me.get(k) or '').strip()), '')
+
+
 def profile_hints(me: dict) -> dict:
-    """学籍记录 → 画像提示：只取培养层次和校区两项。"""
+    """学籍记录 → 画像提示：培养层次、校区、入学年级、专业、学院。
+    字段名取自研究生系统网页自己的列定义：年级 grade、入学时间 rxsj、专业 lqzymc（录取专业）/ zymc、
+    学院 lqyxsmc（录取院系所）/ deptName；按顺序取第一个有值的。"""
     hints = {'level': LEVELS.get(str(me.get('pycc') or ''), '')}
     xq = str(me.get('xq') or '').replace('校区', '').strip()
     if xq in ('海淀', '丰台', '海南'):
         hints['campus'] = xq
+    year = re.search(r'20\d{2}', _first(me, 'grade', 'nj')) or re.search(r'20\d{2}', _first(me, 'rxsj', 'rxny'))
+    if year:
+        hints['grade'] = year.group()
+    hints['major'] = _first(me, 'lqzymc', 'zymc', 'zy', 'subjectName')[:40]
+    hints['college'] = _first(me, 'lqyxsmc', 'deptName', 'yxmc', 'yxsmc')[:40]
     return {k: v for k, v in hints.items() if v}

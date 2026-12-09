@@ -123,6 +123,9 @@ def clean_profile(raw: dict) -> dict:
     college = str(raw.get('college') or '').strip()[:40]
     if college:
         p['college'] = college
+    major = str(raw.get('major') or '').strip()[:40]
+    if major:
+        p['major'] = major
     interests = raw.get('interests') or []
     if isinstance(interests, list):
         p['interests'] = [str(i).strip()[:12] for i in interests if str(i).strip()][:12]
@@ -130,7 +133,7 @@ def clean_profile(raw: dict) -> dict:
 
 
 def suggest_profile(user_id: str, **hints) -> dict:
-    """模块从学校系统读到的身份信息（校区、学院、培养层次）只用来补全画像里的空缺项，不覆盖同学自己填的。"""
+    """模块从学校系统读到的身份信息（校区、学院、专业、入学年级、培养层次）只用来补全画像里的空缺项，不覆盖同学自己填的。"""
     with db.connect() as c:
         r = c.execute('SELECT profile FROM users WHERE id=?', (user_id,)).fetchone()
         if not r:

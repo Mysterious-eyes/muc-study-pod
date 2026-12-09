@@ -154,6 +154,9 @@ def test_timetable_synced_into_schedule(app, school):
         assert not any('没选的课' in i['title'] for i in items)
         info = c.get('/api/schedule/timetable').json()['timetable']
         assert len(info['courses']) == 2 and info['term']['name'] == '本学期'
+        # 学籍记录里的入学年级、专业、学院补进个人画像
+        profile = c.get('/api/auth/session').json()['user']['profile']
+        assert profile.get('grade') == '2025' and profile.get('major') == '计算机技术' and profile.get('college')
         # 手动再同步不会重复
         c.post('/api/schedule/timetable/sync')
         again = [i for i in c.get(f'/api/schedule?start={day}&end={day}').json()['items'] if i['kind'] == 'class']
@@ -288,3 +291,14 @@ def test_utilities_demo(app):
         assert c.get('/api/utilities/demo').json()['network']['data']['products'][0]['mode'] == 'default_free'
     finally:
         c.__exit__(None, None, None)
+
+
+def test_profile_hints_read_grade_major_and_college_from_student_record():
+    """研究生系统学籍记录的字段名以网页自己的列定义为准；常见的几种写法都能读到，没有的项不填。"""
+    from server.modules.schedule.timetable import profile_hints
+    assert profile_hints({'pycc': '2', 'xq': '海淀校区', 'grade': '2024', 'lqzymc': '民族学', 'lqyxsmc': '民族学与社会学学院'}) == {
+        'level': '硕士', 'campus': '海淀', 'grade': '2024', 'major': '民族学', 'college': '民族学与社会学学院'}
+    assert profile_hints({'nj': '2023级', 'zymc': '计算机技术', 'deptName': '信息工程学院'}) == {
+        'grade': '2023', 'major': '计算机技术', 'college': '信息工程学院'}
+    assert profile_hints({'rxsj': '2022-09-01 00:00:00'}) == {'grade': '2022'}
+    assert profile_hints({}) == {}

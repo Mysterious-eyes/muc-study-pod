@@ -180,6 +180,10 @@
 **网页版特有**
 
 - 论文研读页嵌入的是舍友的 PaperNest（`papernest/` 子模块，另一个仓库）。平台在 `styles.css` 的 `.sp-papers .pn-root` 里把 `--pn-*` 映射到 `--sp-*`，所以平台换配色论文页会跟着变。论文页**内部**的组件样式在 `papernest/frontend/src/`，要改得在那个仓库提交、走它的 PR。
+- 论文模块的样式在构建时会自动加上 `.pn-root` 前缀（`vite.config.ts` 里的 `scopePaperNest`），只在论文区域里生效。以前它的 `button`、`input` 这类全局写法会在进过论文页之后影响平台其他页面（截止提醒的内容被居中、复选框被拉宽）。所以：
+  - 在 `papernest/frontend/src/` 里写样式照常写，不用自己加前缀；
+  - 平台的样式不要依赖论文模块的样式，平台自己的按钮、列表要把 `justify-content`、`text-align` 这些写全；
+  - 想覆盖论文模块里的某个样式，选择器要写成 `.sp-papers .pn-root .xxx`，否则优先级不够。
 - 宽度 ≤ 860px 是手机布局，≤ 1100px 有一些两列变一列的调整，改布局时两个断点都要看。
 
 ---

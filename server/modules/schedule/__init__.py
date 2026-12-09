@@ -100,7 +100,8 @@ async def sync_timetable(user_id: str) -> dict:
         raise campus.CampusError('先在“我的”页面用学号登录校园账号，才能同步课表')
     data = await timetable.fetch(user_id, acct['student_id'])
     added = save_timetable(user_id, data)
-    auth.suggest_profile(user_id, college=acct.get('college', ''), **data.get('profile', {}))
+    # 学院：研究生系统的学籍记录优先，没有再用统一认证账号里的
+    auth.suggest_profile(user_id, **{'college': acct.get('college', ''), **data.get('profile', {})})
     return {'added': added, 'term': data['term'], 'courses': data['courses']}
 
 

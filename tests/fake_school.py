@@ -240,7 +240,8 @@ class FakeSchool:
             return httpx.Response(200, json={'code': 0, 'rows': rows, 'term': self.term})
         if path == '/mucgrs-service/mucgrs/studentInfo/list':
             assert body['xh'] == STUDENT
-            return httpx.Response(200, json={'code': 0, 'total': 1, 'rows': [{'xh': STUDENT, 'pycc': '2', 'xq': '丰台校区'}]})
+            return httpx.Response(200, json={'code': 0, 'total': 1, 'rows': [{'xh': STUDENT, 'pycc': '2', 'xq': '丰台校区', 'grade': '2025',
+                                                                               'rxsj': '2025-09-01', 'lqzymc': '计算机技术', 'lqyxsmc': '信息工程学院'}]})
         if path == '/mucgrs-service/mucgrs/offerCourse/listChooseByHomePage':
             return httpx.Response(200, json={'code': 0, 'rows': [
                 {'course': {'kcbh': 'A-001', 'kcmc': '高级软件体系结构'}, 'courseTimeInfo': '星期四 1-18周 3-4节',
