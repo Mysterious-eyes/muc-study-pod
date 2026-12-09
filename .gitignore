@@ -7,3 +7,7 @@ __pycache__/
 .env
 .pytest_cache/
 # papernest/ 是舍友的独立仓库，作为 git 子模块引用（见 .gitmodules）
+# 小程序的个人配置：自己的 AppID 写在这里（开发者工具“详情 → 基本信息”改 AppID 会自动写进这个文件），不进仓库
+miniprogram/project.private.config.json
+# 小程序连哪台服务器（含服务器地址），每人自己写，不进公开仓库
+miniprogram/config.local.js
