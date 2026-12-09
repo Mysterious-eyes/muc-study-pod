@@ -44,7 +44,7 @@ export default function Home({user, nav, platform, bell}: {user: User; nav: Nav;
             <div className="sp-hero-top">
               <span className="sp-chip light"><StarSpark size={11}/>{today}</span>
               <span className="sp-hero-tools">
-                <span className="sp-hero-ready">规则引擎 + AI 检索就绪</span>
+                <span className="sp-hero-ready">{platform?.llm.available ? '规则筛选 + 大模型已接入' : '规则筛选模式'}</span>
                 {bell}
                 <button className="sp-hero-me" onClick={() => nav('/me')} aria-label="我的">{user.display.slice(0, 1)}</button>
               </span>
@@ -52,7 +52,7 @@ export default function Home({user, nav, platform, bell}: {user: User; nav: Nav;
             <h1>{hello}，{user.display}</h1>
             <p>
               {profileText(user.profile) ? `${profileText(user.profile)} · ` : ''}
-              {n ? <>近 7 天共筛选出 <b className="sp-gold">{n.counts.for_me} 条</b> 学生相关通知（新增 {n.new_notices.length} 条）</> : '正在整理今天的校园动态…'}
+              {n ? <>共筛选出 <b className="sp-gold">{n.counts.for_me} 条</b> 学生相关通知（近 7 天新增 {n.new_notices.length} 条）</> : '正在整理今天的校园动态…'}
               {n && n.counts.filtered ? <>，已自动过滤 <b>{n.counts.filtered} 条</b> 采购及教职工行政公告</> : ''}。
             </p>
             <form className="sp-hero-ask" onSubmit={e => { e.preventDefault(); go(ask); }}>
@@ -87,7 +87,7 @@ export default function Home({user, nav, platform, bell}: {user: User; nav: Nav;
               : <><b>{u.network.linked ? '待查询' : '未绑定'}</b><small>{u.network.linked ? '点击查询校园网' : '绑定校园账号后自动查询'}</small></>}
           </button>
           <button className={'sp-ticket' + (u.power.low || (u.power.kwh != null && u.power.kwh < 20) ? ' low' : '')} onClick={() => nav('/life')}>
-            <span className="sp-ticket-head">丰台宿舍电量</span>
+            <span className="sp-ticket-head">宿舍电量</span>
             {u.power.kwh != null || u.power.last
               ? <><b>{u.power.kwh ?? u.power.last!.kwh}<em>度</em></b><small>{u.power.estimate?.days_left != null ? `预计可用约 ${u.power.estimate.days_left} 天` : `宿舍 ${u.power.room || '状态正常'}`}</small></>
               : <><b>{u.power.room ? '待查询' : '设置宿舍'}</b><small>{u.power.room ? `宿舍 ${u.power.room}` : '丰台校区可自动查询电量'}</small></>}

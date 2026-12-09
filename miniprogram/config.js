@@ -5,6 +5,6 @@
  * 大模型 API Key、学校登录状态都只保存在后端，小程序代码里不出现任何密钥。
  */
 module.exports = {
-  API_BASE: 'http://127.0.0.1:9780',
+  API_BASE: 'http://127.0.0.1:8780',
   APP_NAME: '民大智学舱'
 }

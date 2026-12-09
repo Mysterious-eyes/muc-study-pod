@@ -7,7 +7,7 @@
   --sp-ink: #121a2a;
   --sp-text: #1e242b;
   --sp-muted: #5a6472;
-  --sp-faint: #788290;
+  --sp-faint: #646d7c;
   --sp-line: #ebe8df;
   --sp-line-2: #dfdcd2;
   --sp-primary: #18253d;
@@ -16,6 +16,7 @@
   --sp-primary-soft: #eef1f5;
   --sp-primary-soft-2: #dfe5ee;
   --sp-accent: #b08442;
+  --sp-accent-ink: #8b6834;
   --sp-accent-soft: #faf4e8;
   --sp-yellow: #e6c280;
   --sp-yellow-ink: #422e0e;
@@ -24,9 +25,9 @@
   --sp-sky: #e3ecf5;
   --sp-sky-soft: #eef3f8;
   --sp-sky-ink: #172b47;
-  --sp-red: #c4453c;
+  --sp-red: #be433a;
   --sp-red-soft: #fbf0ef;
-  --sp-amber: #9a6722;
+  --sp-amber: #956421;
   --sp-amber-soft: #fbf4e6;
   --sp-green: #286b5f;
   --sp-green-soft: #eaf4f1;
@@ -59,9 +60,9 @@
   --sp-tone-info: #e3ecf5;
   --sp-tone-info-end: #eef3f8;
   --sp-on-tone-info: #172b47;
-  --sp-tone-danger: #f3dad8;
-  --sp-tone-danger-end: #f8e9e8;
-  --sp-on-tone-danger: #722823;
+  --sp-tone-danger: #f2d9d8;
+  --sp-tone-danger-end: #f7e8e7;
+  --sp-on-tone-danger: #6e2722;
   --sp-surface-soft: #f8f7f2;
   --sp-surface-glass: rgba(253, 252, 250, 0.9);
   --sp-card-border: #e5e2d9;

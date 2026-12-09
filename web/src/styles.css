@@ -223,7 +223,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transition: background .15s ease, border-color .15s ease;
 }
 .sp-hero-stats button:hover { background: var(--sp-inverse-overlay); border-color: var(--sp-inverse-overlay-strong); }
-.sp-hero-stats span { font-size: 11.5px; color: var(--sp-on-inverse-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.sp-hero-stats span { font-size: 11.5px; line-height: 1.35; color: var(--sp-on-inverse-muted); max-width: 100%; }
 .sp-hero-stats strong { font-size: 21px; line-height: 1.15; font-weight: 750; color: var(--sp-on-inverse); font-variant-numeric: tabular-nums; }
 .sp-hero-stats strong.sp-gold { color: var(--sp-star-gold); }
 .sp-hero-stats strong em { font-style: normal; font-size: 12px; font-weight: 400; color: var(--sp-on-inverse-faint); }
@@ -435,7 +435,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sp-src.src-grs { background: var(--sp-violet-soft); color: var(--sp-violet); }
 .sp-src.src-career { background: var(--sp-green-soft); color: var(--sp-green); }
 .sp-src.src-oir { background: var(--sp-teal-soft); color: var(--sp-teal); }
-.sp-src.src-met { background: var(--sp-accent-soft); color: var(--sp-accent); }
+.sp-src.src-met { background: var(--sp-accent-soft); color: var(--sp-accent-ink); }
 .sp-src.src-muc { background: var(--sp-surface-2); color: var(--sp-muted); }
 .sp-notice-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .sp-why { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: 4px; }
