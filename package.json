@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "民大学伴：中央民族大学学生学习平台（非官方学生项目）",
+  "description": "民大智学舱：中央民族大学学生学习平台（非官方学生项目）",
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js",
     "build": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/vite/bin/vite.js build",

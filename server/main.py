@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib
 import logging
+import mimetypes
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -23,6 +24,9 @@ from .kernel.llm import LLM
 from .kernel.module import Kernel
 
 log = logging.getLogger('studypod')
+# Windows 会从注册表读扩展名类型，有的电脑上 .js 被登记成 text/plain，浏览器会拒绝执行模块脚本、页面空白，这里固定下来
+for _ext in ('.js', '.mjs'):
+    mimetypes.add_type('text/javascript', _ext)
 PUBLIC_API = {'/api/auth/session', '/api/auth/login', '/api/auth/register', '/api/auth/campus', '/api/platform'}
 
 

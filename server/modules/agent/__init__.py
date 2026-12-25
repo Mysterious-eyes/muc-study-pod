@@ -15,7 +15,6 @@ from fastapi import APIRouter, HTTPException, Request
 from server.kernel.llm import LLMError
 from server.kernel.module import Kernel, Module
 
-from ..notices.classify import CATEGORIES
 
 router = APIRouter(prefix='/api/agent')
 _kernel: Kernel | None = None
@@ -96,9 +95,16 @@ def parse_day(text: str, today: date | None = None) -> tuple[str, str, str]:
             time, rest = f'{h:02d}:{"30" if t.group(3) else "00"}', rest[:t.start()] + rest[t.end():]
     return (day.isoformat() if day else ''), time, rest
 FILLER = re.compile(r'(请问|帮我|帮忙|麻烦|查一下|查查|看看|看一下|搜一下|找一下|最近|近期|有没有|有什么|有哪些|什么时候|关于|相关|的|通知|消息|公告|吗|呢|吧|了|一下|我想|想知道|知道|学校|民大|[？?。，,！!\s])')
-KNOWN_WORDS = sorted({w for _, ws in CATEGORIES for w in ws if w not in ('维修', '工程', '招聘', '申报', '经费', '报销', '审计', '聘任', '比选', '招标', '采购', '中选', '中标')}
-                     | {'六级', '四级', '英语', '计算机', '保研', '奖学金', '讲座', '宣讲', '双选会', '选课', '补考', '缓考', '答辩', '校园网', '停水', '停电'},
-                     key=len, reverse=True)
+STAFF_WORDS = ('维修', '工程', '招聘', '申报', '经费', '报销', '审计', '聘任', '比选', '招标', '采购', '中选', '中标')
+BASE_WORDS = {'六级', '四级', '英语', '计算机', '保研', '奖学金', '讲座', '宣讲', '双选会', '选课', '补考', '缓考', '答辩', '校园网', '停水', '停电'}
+_categories: list[tuple[str, tuple[str, ...]]] = []  # 各模块通过 Module.vocab 提供的分类词表，启动时汇总
+_known_words: list[str] = sorted(BASE_WORDS, key=len, reverse=True)
+
+
+def _load_vocab(kernel: Kernel) -> None:
+    global _categories, _known_words
+    _categories = [(name, words) for m in kernel.ordered() for name, words in m.vocab.items()]
+    _known_words = sorted({w for _, ws in _categories for w in ws if w not in STAFF_WORDS} | BASE_WORDS, key=len, reverse=True)
 
 
 # 口语 → (检索词, 分类)
@@ -116,8 +122,8 @@ def _intent(text: str) -> str:
 
 def _terms(text: str) -> tuple[str, str]:
     """→ (检索词, 分类)。优先用已知的校园词汇，否则用去掉虚词后的剩余部分。"""
-    hits = [w for w in KNOWN_WORDS if w in text]
-    tag = next((name for name, ws in CATEGORIES if any(w in text for w in ws) and name != '行政事务'), '')
+    hits = [w for w in _known_words if w in text]
+    tag = next((name for name, ws in _categories if any(w in text for w in ws) and name != '行政事务'), '')
     for word, (term, syn_tag) in SYNONYMS.items():
         if word in text:
             tag = tag or syn_tag
@@ -414,6 +420,7 @@ async def suggestions(request: Request):
 async def startup(kernel: Kernel):
     global _kernel
     _kernel = kernel
+    _load_vocab(kernel)
 
 
 def create() -> Module:

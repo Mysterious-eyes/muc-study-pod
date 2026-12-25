@@ -16,9 +16,33 @@
 | **管理后台** | 只有管理员看得到（侧栏金色虚线的“管理后台”，或“我的”页顶部入口）：填写或更改整个平台的大模型接口（保存后立即生效，密钥加密存库，优先于 `.env`）；论文模块数据存储（每位同学的论文、笔记、PDF 数量和占用，导出单人数据、清空单人数据、在服务器上备份全部）；问答知识库文档管理 |
 | **校园智能体** | 调用以上所有模块的“工具”：查通知、问政策（引用原文）、记待办（“提醒我下周三下午 3 点交作业”）、看日程和课表（“明天有什么课”）、问天气穿衣、查网费电费和校园卡、找自己的论文和笔记；每日简报。配置大模型时走函数调用，没配置时走离线规则路由，答案都来自真实数据 |
 
-## 快速开始
+## 本地一键启动（课程验收用）
 
-需要 Python 3.11+、Node.js 20+。
+只需要 Python 3.10 或更高版本。压缩包里已经带了构建好的网页（`web/dist`），不用装 Node.js；从 Git 克隆的要先按下一节构建前端。
+
+| 系统 | 做法 |
+| --- | --- |
+| Windows | 双击 `start-windows.bat` |
+| macOS / Linux | `bash start-mac-linux.sh` |
+
+脚本会新建 `.venv`、安装依赖、初始化本地账号和示例数据，然后启动服务并打开 `http://127.0.0.1:8780`。登录页选“本地账号”：
+
+| 账号 | 密码 | 身份 |
+| --- | --- | --- |
+| `teacher` | `Teacher2026` | 管理员，可进“管理后台” |
+| `student` | `Student2026` | 普通同学 |
+
+这两个账号只用于本机演示，不要用在公网服务器上。小程序端用同样的账号，导入步骤见 [miniprogram/README.md](miniprogram/README.md)；手机真机预览时用 `python start.py --lan` 启动。
+
+一键验证（临时目录里起全新服务，跑通端到端流程并实测质量属性，不联网、不碰 `data/`）：
+
+```bash
+.venv/bin/python scripts/verify.py          # Windows: .venv\Scripts\python scripts\verify.py
+```
+
+## 从源码开始
+
+需要 Python 3.10+、Node.js 20+。
 
 ```bash
 git clone --recurse-submodules https://github.com/Mysterious-eyes/muc-study-pod.git
@@ -156,7 +180,7 @@ papernest/  舍友的独立仓库，可单独运行
 ## 测试
 
 ```bash
-.venv/bin/python -m pytest -q tests                 # 平台 26 项：解析器、分类、截止日期、鉴权、嵌入隔离、事件驱动、日程、智能体、学号登录、门户通知、网费、课表、电费、校园卡、天气
+.venv/bin/python -m pytest -q tests                 # 平台 33 项：解析器、分类、截止日期、鉴权、嵌入隔离、事件驱动、日程、智能体、学号登录、门户通知、网费、课表、电费、校园卡、天气
 cd papernest && ../.venv/bin/python -m pytest -q tests   # PaperNest 原有测试
 ```
 
