@@ -38,6 +38,8 @@ class Module:
     shutdown: Callable[[], Awaitable[None]] | None = None
     # 交给智能体的“状态摘要”，例如“今天有 3 条新通知”，用于每日简报
     brief: Callable[[dict], Awaitable[dict | None]] | None = None
+    # 本模块的词表（分类 → 关键词），智能体的离线规则模式用它听懂用户的说法；其他模块要用词表就从这里取，不 import 本模块
+    vocab: dict[str, tuple[str, ...]] = field(default_factory=dict)
     # 需要往宿主 FastAPI 应用上挂异常处理器等时使用
     on_app: Callable[[Any], None] | None = None
     extra: dict = field(default_factory=dict)

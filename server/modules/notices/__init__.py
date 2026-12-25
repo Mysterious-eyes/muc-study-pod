@@ -14,7 +14,7 @@ from server.kernel.llm import LLMError
 from server.kernel.module import AgentTool, Kernel, Module
 
 from . import crawler, portal, review, store
-from .classify import TAGS, classify, find_times
+from .classify import CATEGORIES, TAGS, classify, find_times
 from .sources import OFFICIAL_LINKS, PORTAL_SOURCES, SOURCES
 
 log = logging.getLogger('studypod.notices')
@@ -261,7 +261,7 @@ def create() -> Module:
     return Module(
         id='notices', name='校园通知', icon='megaphone', order=10,
         description='从教务处、研究生院、就业网等部门网站和信息门户通知栏汇总通知，过滤掉采购、人事等面向教职工的公告。',
-        router=router, startup=startup, shutdown=shutdown, brief=brief,
+        router=router, startup=startup, shutdown=shutdown, brief=brief, vocab=dict(CATEGORIES),
         tools=[
             AgentTool('search_notices', '按关键词/分类检索与当前学生相关的校园通知（来自学校各部门官网）。',
                       {'type': 'object', 'properties': {
